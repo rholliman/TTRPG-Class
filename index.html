@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTRPG Character Creation Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121622;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #7c3aed;
+      --brand-glow: rgba(124, 58, 237, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(230, 57, 70, 0.1), transparent 45%);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .semester-pill {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 50%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(124, 58, 237, 0.25);
+      border-color: rgba(167, 139, 250, 0.65);
+      color: #fff;
+    }
+
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .system-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 205px;
+      padding: 1.4rem;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .system-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, var(--accent-glow), transparent 65%);
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .system-card:not(.locked):hover {
+      transform: translateY(-5px);
+      border-color: var(--card-accent);
+      box-shadow: 0 14px 36px -10px var(--accent-glow);
+    }
+
+    .system-card:not(.locked):hover::before {
+      opacity: 0.65;
+    }
+
+    .system-card.locked {
+      opacity: 0.45;
+      filter: grayscale(0.55);
+      cursor: not-allowed;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .system-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 16px -4px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--card-accent);
+      color: var(--card-accent);
+    }
+
+    .system-card.locked .status-badge {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #cbd5e1;
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .system-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+
+    .system-genre {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--card-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .system-tagline {
+      font-size: 0.88rem;
+      color: rgba(241, 245, 249, 0.8);
+    }
+
+    .card-footer {
+      margin-top: 1.15rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .instructor-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .instructor-toggle input {
+      accent-color: #a78bfa;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="semester-pill" id="semesterBadge">Spring 2027</div>
+      <h1 id="courseTitle">TTRPG Character Creation Studio</h1>
+      <p class="subtitle" id="courseSubtitle"></p>
+    </header>
+
+    <div class="controls" id="categoryFilters"></div>
+
+    <main class="systems-grid" id="systemsGrid"></main>
+
+    <footer>
+      <div>Edit <code>systems-config.js</code> to enable or restrict systems each semester.</div>
+      <label class="instructor-toggle" title="Temporarily preview all 22 configured systems">
+        <input type="checkbox" id="previewAllToggle" />
+        <span>Instructor Preview: Show All 22 Systems</span>
+      </label>
+    </footer>
+  </div>
+
+  <script src="systems-config.js"></script>
+  <script>
+    const grid = document.getElementById("systemsGrid");
+    const filtersEl = document.getElementById("categoryFilters");
+    const previewToggle = document.getElementById("previewAllToggle");
+
+    document.getElementById("courseTitle").textContent = SITE_SETTINGS.courseTitle;
+    document.getElementById("courseSubtitle").textContent = SITE_SETTINGS.courseSubtitle;
+    document.getElementById("semesterBadge").textContent = SITE_SETTINGS.semesterLabel;
+
+    let activeCategory = "All";
+    let showLocked = SITE_SETTINGS.showLockedSystems;
+    previewToggle.checked = showLocked;
+
+    function getVisibleSystems() {
+      return TTRPG_SYSTEMS.filter((sys) => {
+        if (!showLocked && !sys.enabled) return false;
+        if (activeCategory !== "All" && sys.category !== activeCategory) return false;
+        return true;
+      });
+    }
+
+    function renderFilters() {
+      const pool = showLocked ? TTRPG_SYSTEMS : TTRPG_SYSTEMS.filter((s) => s.enabled);
+      const categories = ["All", ...new Set(pool.map((s) => s.category))];
+      if (categories.length <= 2) {
+        filtersEl.innerHTML = "";
+        return;
+      }
+      filtersEl.innerHTML = categories.map((cat) => `
+        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join("");
+
+      filtersEl.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const list = getVisibleSystems();
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">No systems enabled in this category.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((sys) => {
+        const tag = sys.enabled ? "a" : "div";
+        const hrefAttr = sys.enabled ? `href="${sys.href}"` : "";
+        const lockClass = sys.enabled ? "" : "locked";
+        const badgeText = sys.enabled ? "Active" : "Inactive";
+        const ctaText = sys.enabled ? "Launch Character Creator →" : "Not Enabled This Semester";
+
+        return `
+          <${tag} ${hrefAttr} class="system-card ${lockClass}"
+            style="background: ${sys.bgGradient}; --card-accent: ${sys.accent}; --accent-glow: ${sys.accent};">
+            <div>
+              <div class="card-top">
+                <div class="system-icon">${sys.icon}</div>
+                <span class="status-badge">${badgeText}</span>
+              </div>
+              <div class="card-body">
+                <div class="system-genre">${sys.genre}</div>
+                <h2 class="system-name">${sys.name}</h2>
+                <p class="system-tagline">${sys.tagline}</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>${ctaText}</span>
+            </div>
+          </${tag}>
+        `;
+      }).join("");
+    }
+
+    previewToggle.addEventListener("change", (e) => {
+      showLocked = e.target.checked;
+      activeCategory = "All";
+      renderFilters();
+      renderGrid();
+    });
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
