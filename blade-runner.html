@@ -359,4 +359,779 @@ details.cat .items{padding:0 1rem 1rem; display:flex; flex-direction:column; gap
 .sh-ng .k{font-weight:700; font-size:11px; display:flex; align-items:center; padding-left:8px}
 .sh-ng .k:first-of-type{border-bottom:1px dotted #777}
 .sh-ng .f{display:flex; align-items:center; padding:3px 8px 3px 4px}
-.sh-ng .f div{width:100%; height:22px; border:
+.sh-ng .f div{width:100%; height:22px; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-weight:700; font-size:12.5px; line-height:20px; padding:0 6px; white-space:nowrap; overflow:hidden}
+.sh-chk{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-right:1.5px solid #2b2b2b; font-family:"Barlow Condensed", Arial, sans-serif; font-size:10px; letter-spacing:.24em; font-weight:600}
+.sh-chk:last-child{border-right:0}
+.sh-chk i{width:20px; height:20px; border:1px solid #7a7a7a; font-style:normal; font-family:"Courier Prime", monospace; font-weight:700; font-size:16px; line-height:18px; text-align:center}
+
+.sh-row{display:grid; border-bottom:1.5px solid #2b2b2b; flex:none}
+.sh-row.two{grid-template-columns:1fr 1fr}
+.sh-row.two > .sec:first-child,.sh-row.two > .col:first-child{border-right:1.5px solid #2b2b2b}
+.sec{display:flex; flex-direction:column; min-height:0}
+.bar{background:#d3d3d3; height:22px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 8px;
+  font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:11px; letter-spacing:.3em; color:#222}
+.bar .r{letter-spacing:.2em; font-size:9.5px}
+.box{border:1px solid #8a8a8a; margin:5px 6px; background:#fff; font-family:"Courier Prime", monospace; font-size:11.5px; line-height:18px; overflow:hidden; padding:2px 6px 0; color:#111; white-space:pre-wrap; word-wrap:break-word}
+.lined{background-image:linear-gradient(to bottom, transparent 17px, #cfcfcf 17px, #cfcfcf 18px); background-size:100% 18px; background-repeat:repeat}
+.grow{flex:1}
+.yrs{display:flex; align-items:center; justify-content:space-between; background:#d3d3d3; height:26px; padding:0 6px 0 8px; border-top:1.5px solid #2b2b2b;
+  font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:11px; letter-spacing:.3em}
+.yrs .yb{width:44px; height:19px; background:#fff; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-weight:700; letter-spacing:0; font-size:12px; text-align:center; line-height:17px}
+.yrs .cat{letter-spacing:.12em; font-size:9.5px; color:#444; margin-left:auto; margin-right:8px}
+
+/* attributes & skills */
+.sh-attr{display:grid; grid-template-columns:repeat(4, 1fr); border-bottom:1.5px solid #2b2b2b; flex:none}
+.ac{display:grid; grid-template-columns:1fr 28px 28px; gap:4px; align-items:center; height:23px; padding:0 7px 0 8px; font-size:11.5px; border-right:1px solid #9a9a9a}
+.ac.c4{border-right:0}
+.ac.hd{height:18px; font-family:"Barlow Condensed", Arial, sans-serif; font-size:7.5px; font-weight:700; letter-spacing:.12em; color:#444; text-align:center; align-items:end; padding-bottom:1px}
+.ac.hd span:first-child{text-align:left}
+.ac.attrrow{font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.02em; border-top:1px solid #9a9a9a; border-bottom:1px solid #9a9a9a}
+.ac.sk{background:#ededed; border-bottom:1px dotted #9a9a9a}
+.ac.sk.last{border-bottom:0}
+.ac .m{height:18px; background:#fff; border:1px solid #8a8a8a; text-align:center; font-family:"Courier Prime", monospace; font-weight:700; font-size:12px; line-height:16px}
+.ac.title{grid-column:span 3; display:flex; background:#d3d3d3; font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:11px; letter-spacing:.3em; border-right:1px solid #9a9a9a; height:22px}
+.ac.drv{background:#ededed}
+.ac.blank{background:#fff}
+
+/* middle block */
+.sh-mid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-bottom:1.5px solid #2b2b2b; flex:1; min-height:0}
+.sh-mid > .col{display:flex; flex-direction:column; border-right:1.5px solid #2b2b2b; min-height:0}
+.sh-mid > .col:last-child{border-right:0}
+.armor{display:grid; grid-template-columns:minmax(0,1fr) 46px; gap:4px; padding:5px 6px; flex:none}
+.armor div{height:22px; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-weight:700; font-size:11px; line-height:20px; padding:0 5px; overflow:hidden; white-space:nowrap}
+.armor div:last-child{text-align:center}
+.sig{height:24px; margin:5px 6px; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-size:11px; line-height:22px; padding:0 6px; white-space:nowrap; overflow:hidden; flex:none}
+.maxrow{display:flex; justify-content:space-between; align-items:center; background:#ececec; height:30px; padding:0 6px 0 8px; font-weight:700; font-size:11.5px; flex:none}
+.maxrow .mv{width:40px; height:22px; background:#fff; border:1px solid #8a8a8a; text-align:center; font-family:"Courier Prime", monospace; font-weight:700; font-size:14px; line-height:20px}
+.track{display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:3px; padding:5px 6px; flex:none}
+.track i{height:20px; border:1px solid #8a8a8a; background:#fff}
+.track i.off{background:#c9c9c9}
+.crit{margin:2px 6px 6px; border:1px solid #8a8a8a; flex:1; min-height:44px; position:relative}
+.crit span{position:absolute; top:3px; left:5px; font-family:"Barlow Condensed", Arial, sans-serif; font-size:8.5px; font-weight:600; letter-spacing:.2em}
+.crit::after{content:""; position:absolute; left:5px; right:5px; top:26px; border-top:1px solid #cfcfcf}
+
+/* weapons */
+.sh-weap{border-bottom:1.5px solid #2b2b2b; flex:none; padding-bottom:5px}
+.wgrid{display:grid; grid-template-columns:minmax(0,2.15fr) repeat(5, minmax(0,1fr))}
+.wgrid.hd{background:#d3d3d3; height:22px; align-items:center; gap:4px; padding:0 6px; font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:10px; letter-spacing:.24em}
+.wgrid.hd span{text-align:center}
+.wgrid.hd span:first-child{text-align:left; padding-left:2px; letter-spacing:.3em; font-size:11px}
+.wgrid.r{gap:4px; padding:4px 6px 0}
+.wgrid.r div{border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-size:10.5px; padding:0 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center}
+.wgrid.r div:first-child{text-align:left; font-weight:700}
+
+/* points */
+.sh-pts{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1.5px solid #2b2b2b; flex:none}
+.sh-pts > div{border-right:1.5px solid #2b2b2b}
+.sh-pts > div:last-child{border-right:0}
+.ptsbox{display:grid; grid-template-columns:repeat(10, 1fr); gap:3px; padding:6px 6px 7px}
+.ptsbox i{height:20px; border:1px solid #8a8a8a; font-style:normal; font-family:"Courier Prime", monospace; font-weight:700; font-size:13px; line-height:18px; text-align:center}
+.sh-foot{height:24px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-family:"Barlow Condensed", Arial, sans-serif; font-size:9px; font-weight:600; letter-spacing:.24em; color:#333; flex:none}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+@page{size:letter; margin:0}
+@media print{
+  body{background:#fff}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important}
+  #printArea .sheet{width:8.5in; height:11in}
+}
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="index.html">← All systems</a>
+  <div class="brand">
+    <h1>Blade Runner</h1>
+    <p>LAPD Rep-Detect · Officer Intake Terminal</p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn small ghost" data-act="saveJson" title="Download a file you can load later to keep editing">Save file</button>
+    <button type="button" class="btn small ghost" data-act="loadJson" title="Load a character file you saved earlier">Load file</button>
+    <button type="button" class="btn small pink" data-act="reset">Start over</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Character creation steps">
+    <h3>// INTAKE PROTOCOL</h3>
+    <ol id="rail"></ol>
+  </nav>
+
+  <main>
+    <div class="dossier" id="dossier" aria-live="polite"></div>
+    <section class="panel" id="panel"></section>
+    <nav class="stepnav" id="stepnav"></nav>
+  </main>
+</div>
+
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+<div id="exportStage" aria-hidden="true"></div>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   IMAGE SLOTS CONFIGURATION
+   ---------------------------------------------------------
+   HOW TO ADD YOUR OWN PICTURES:
+   1. Drop-in folder method (no code edits):
+      Create an `images/blade-runner/` folder in your repo and save images
+      using the `local` filenames below (e.g. `origin-human-1.jpg`,
+      `origin-human-2.jpg`, `arch-inspector-1.jpg`, `arch-inspector-2.jpg`).
+      Whenever a local file exists, it automatically overrides the web fallback!
+   2. Dual-portrait slots:
+      Each Origin and Archetype entry is an array of 2 portrait slots (`[slot1, slot2]`)
+      displayed side-by-side at a 4:5 portrait ratio so female and male examples
+      are both represented on every card.
+   3. Tip: Visit `blade-runner.html?slots=1` to display the exact filename badge
+      on every image panel while organizing your art.
+   ========================================================= */
+const SHOW_IMAGE_SLOT_PATHS = new URLSearchParams(window.location.search).get('slots') === '1';
+
+const IMAGE_SLOTS = {
+  // Step 01: Origin choice cards (2 portrait slots each: [woman, man])
+  origin: {
+    human: [
+      {
+        local: 'images/blade-runner/origin-human-1.jpg',
+        web: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+        label: 'HUMAN // OFFICER A',
+        accent: 'cyan',
+        fig: 'f',
+        pos: 'center 20%'
+      },
+      {
+        local: 'images/blade-runner/origin-human-2.jpg',
+        web: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+        label: 'HUMAN // OFFICER B',
+        accent: 'cyan',
+        fig: 'm',
+        pos: 'center 20%'
+      }
+    ],
+    replicant: [
+      {
+        local: 'images/blade-runner/origin-replicant-1.jpg',
+        web: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80',
+        label: 'NEXUS-9 // UNIT A',
+        accent: 'pink',
+        fig: 'f',
+        pos: 'center 20%'
+      },
+      {
+        local: 'images/blade-runner/origin-replicant-2.jpg',
+        web: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+        label: 'NEXUS-9 // UNIT B',
+        accent: 'pink',
+        fig: 'm',
+        pos: 'center 20%'
+      }
+    ]
+  },
+
+  // Step 02: Archetype choice cards (2 portrait slots each: [woman, man])
+  archetype: {
+    analyst: [
+      {
+        local: 'images/blade-runner/arch-analyst-1.jpg',
+        web: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+        label: 'ANALYST // A',
+        accent: 'cyan',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-analyst-2.jpg',
+        web: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+        label: 'ANALYST // B',
+        accent: 'cyan',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ],
+    cityspeaker: [
+      {
+        local: 'images/blade-runner/arch-cityspeaker-1.jpg',
+        web: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80',
+        label: 'CITYSPEAKER // A',
+        accent: 'pink',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-cityspeaker-2.jpg',
+        web: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+        label: 'CITYSPEAKER // B',
+        accent: 'pink',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ],
+    face: [
+      {
+        local: 'images/blade-runner/arch-face-1.jpg',
+        web: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+        label: 'FACE // A',
+        accent: 'pink',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-face-2.jpg',
+        web: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+        label: 'FACE // B',
+        accent: 'pink',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ],
+    enforcer: [
+      {
+        local: 'images/blade-runner/arch-enforcer-1.jpg',
+        web: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
+        label: 'ENFORCER // A',
+        accent: 'amber',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-enforcer-2.jpg',
+        web: 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80',
+        label: 'ENFORCER // B',
+        accent: 'amber',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ],
+    fixer: [
+      {
+        local: 'images/blade-runner/arch-fixer-1.jpg',
+        web: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+        label: 'FIXER // A',
+        accent: 'amber',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-fixer-2.jpg',
+        web: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80',
+        label: 'FIXER // B',
+        accent: 'amber',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ],
+    inspector: [
+      {
+        local: 'images/blade-runner/arch-inspector-1.jpg',
+        web: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80',
+        label: 'INSPECTOR // A',
+        accent: 'cyan',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-inspector-2.jpg',
+        web: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80',
+        label: 'INSPECTOR // B',
+        accent: 'cyan',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ],
+    skimmer: [
+      {
+        local: 'images/blade-runner/arch-skimmer-1.jpg',
+        web: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+        label: 'SKIMMER // A',
+        accent: 'pink',
+        fig: 'f',
+        pos: 'center 18%'
+      },
+      {
+        local: 'images/blade-runner/arch-skimmer-2.jpg',
+        web: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80',
+        label: 'SKIMMER // B',
+        accent: 'pink',
+        fig: 'm',
+        pos: 'center 18%'
+      }
+    ]
+  },
+
+  // Step 03: Years of Service choice cards
+  service: {
+    rookie: {
+      local: 'images/blade-runner/service-rookie.jpg',
+      web: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80',
+      label: 'ROOKIE // ACADEMY FRESH',
+      accent: 'cyan',
+      pos: 'center 30%'
+    },
+    seasoned: {
+      local: 'images/blade-runner/service-seasoned.jpg',
+      web: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=80',
+      label: 'SEASONED // PRECINCT VET',
+      accent: 'cyan',
+      pos: 'center 35%'
+    },
+    veteran: {
+      local: 'images/blade-runner/service-veteran.jpg',
+      web: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80',
+      label: 'VETERAN // HARDENED',
+      accent: 'amber',
+      pos: 'center 35%'
+    },
+    oldtimer: {
+      local: 'images/blade-runner/service-oldtimer.jpg',
+      web: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=700&q=80',
+      label: 'OLD-TIMER // LONG SHIFT',
+      accent: 'pink',
+      pos: 'center 40%'
+    }
+  },
+
+  // Step 10: Standard-issue gear & Sidearm choice cards
+  issue: {
+    badge: {
+      local: 'images/blade-runner/issue-badge.jpg',
+      web: 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=700&q=80',
+      label: 'LAPD REP-DETECT BADGE',
+      accent: 'cyan',
+      pos: 'center center'
+    },
+    kia: {
+      local: 'images/blade-runner/issue-kia.jpg',
+      web: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80',
+      label: 'KIA // MAINFRAME UPLINK',
+      accent: 'cyan',
+      pos: 'center center'
+    },
+    spinner: {
+      local: 'images/blade-runner/issue-spinner.jpg',
+      web: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=700&q=80',
+      label: 'LAPD PATROL SPINNER',
+      accent: 'amber',
+      pos: 'center 55%'
+    }
+  },
+  weapon: {
+    blaster: {
+      local: 'images/blade-runner/weapon-blaster.jpg',
+      web: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80',
+      label: 'PK-D 5223 BLASTER',
+      accent: 'amber',
+      pos: 'center center'
+    },
+    subcompact: {
+      local: 'images/blade-runner/weapon-subcompact.jpg',
+      web: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80',
+      label: '.357 SUBCOMPACT',
+      accent: 'cyan',
+      pos: 'center center'
+    }
+  },
+
+  // Optional atmospheric banners at the top of steps (set any step to null to hide)
+  banners: {
+    attributes: null,
+    vitals: null,
+    skills: null,
+    specialties: null,
+    memory: {
+      local: 'images/blade-runner/banner-memory.jpg',
+      web: 'https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=1200&q=80',
+      label: 'ARCHIVE // IMPLANTED OR LIVED MEMORY FRAGMENT',
+      accent: 'pink',
+      pos: 'center 45%'
+    },
+    relationship: {
+      local: 'images/blade-runner/banner-relationship.jpg',
+      web: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80',
+      label: 'LOS ANGELES 2037 // PERSONAL TIES & INFORMANTS',
+      accent: 'cyan',
+      pos: 'center 45%'
+    },
+    signature: {
+      local: 'images/blade-runner/banner-signature.jpg',
+      web: 'https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=1200&q=80',
+      label: 'PERSONAL EFFECTS // KEEPSAKE LOCKER',
+      accent: 'amber',
+      pos: 'center 50%'
+    },
+    appearance: {
+      local: 'images/blade-runner/banner-appearance.jpg',
+      web: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
+      label: 'SURVEILLANCE FEED // STREET SILHOUETTE',
+      accent: 'cyan',
+      pos: 'center 45%'
+    },
+    identity: {
+      local: 'images/blade-runner/banner-identity.jpg',
+      web: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80',
+      label: 'RESIDENTIAL SECTOR // LAPD ASSIGNED QUARTERS',
+      accent: 'pink',
+      pos: 'center 50%'
+    },
+    points: null
+  }
+};
+
+/* =========================================================
+   OFFLINE / FIREWALL SVG ART FALLBACK & SLOT RENDERERS
+   ========================================================= */
+function noirSvg(label, accent, fig){
+  const palette = {
+    cyan:  {a:'#00e5ff', b:'#13293d'},
+    pink:  {a:'#ff2fa0', b:'#2d112b'},
+    amber: {a:'#ffb347', b:'#2f1e0e'}
+  }[accent] || {a:'#00e5ff', b:'#13293d'};
+  const safe = String(label || 'LAPD ARCHIVE').replace(/[<>&"']/g, '');
+
+  if(fig === 'f' || fig === 'm'){
+    const bust = fig === 'f'
+      ? `<path d="M160 58 C118 58 96 92 98 138 C100 166 90 188 82 204 L124 204 C128 188 134 176 160 176 C186 176 192 188 196 204 L238 204 C230 188 220 166 222 138 C224 92 202 58 160 58 Z" fill="${palette.a}" fill-opacity="0.22"/>
+         <ellipse cx="160" cy="124" rx="34" ry="42" fill="#0c1220" stroke="${palette.a}" stroke-opacity="0.55" stroke-width="2"/>
+         <path d="M62 365 C68 262 110 232 160 232 C210 232 252 262 258 365 Z" fill="#0c1220" stroke="${palette.a}" stroke-opacity="0.5" stroke-width="2"/>
+         <path d="M122 236 L160 288 L198 236" fill="none" stroke="${palette.a}" stroke-opacity="0.65" stroke-width="2"/>`
+      : `<path d="M122 96 C122 68 198 68 198 96 L202 122 L118 122 Z" fill="${palette.a}" fill-opacity="0.22"/>
+         <rect x="124" y="82" width="72" height="86" rx="34" fill="#0c1220" stroke="${palette.a}" stroke-opacity="0.55" stroke-width="2"/>
+         <path d="M44 365 C52 252 98 224 160 224 C222 224 268 252 276 365 Z" fill="#0c1220" stroke="${palette.a}" stroke-opacity="0.5" stroke-width="2"/>
+         <path d="M114 228 L160 292 L206 228" fill="none" stroke="${palette.a}" stroke-opacity="0.65" stroke-width="2"/>`;
+    const svgP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${palette.b}"/>
+          <stop offset="100%" stop-color="#06040d"/>
+        </linearGradient>
+        <radialGradient id="gl" cx="50%" cy="28%" r="60%">
+          <stop offset="0%" stop-color="${palette.a}" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="${palette.a}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="320" height="400" fill="url(#bg)"/>
+      <rect width="320" height="400" fill="url(#gl)"/>
+      ${bust}
+      <text x="160" y="382" text-anchor="middle" fill="${palette.a}" font-family="monospace" font-size="13" letter-spacing="2">${safe}</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgP).replace(/'/g, '%27');
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${palette.b}"/>
+        <stop offset="100%" stop-color="#06040d"/>
+      </linearGradient>
+      <radialGradient id="gl" cx="75%" cy="22%" r="60%">
+        <stop offset="0%" stop-color="${palette.a}" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="${palette.a}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="640" height="380" fill="url(#bg)"/>
+    <rect width="640" height="380" fill="url(#gl)"/>
+    <g fill="#090614" opacity="0.88">
+      <rect x="0" y="220" width="68" height="160"/><rect x="62" y="165" width="54" height="215"/>
+      <rect x="122" y="205" width="76" height="175"/><rect x="204" y="128" width="48" height="252"/>
+      <rect x="258" y="184" width="84" height="196"/><rect x="348" y="146" width="58" height="234"/>
+      <rect x="412" y="196" width="88" height="184"/><rect x="506" y="138" width="62" height="242"/>
+      <rect x="574" y="190" width="66" height="190"/>
+    </g>
+    <g stroke="${palette.a}" stroke-opacity="0.35" stroke-width="1">
+      <line x1="24" y1="34" x2="180" y2="34"/><line x1="24" y1="34" x2="24" y2="70"/>
+      <circle cx="485" cy="96" r="34" fill="none" stroke-dasharray="6 4"/>
+      <circle cx="485" cy="96" r="14" fill="${palette.a}" fill-opacity="0.2"/>
+    </g>
+    <text x="28" y="346" fill="${palette.a}" font-family="monospace" font-size="16" letter-spacing="3">${safe}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg).replace(/'/g, '%27');
+}
+
+window.handleSlotImgError = function(img){
+  const stage = img.dataset.fbStage || '0';
+  if(stage === '0' && img.dataset.web){
+    img.dataset.fbStage = '1';
+    img.src = img.dataset.web;
+  } else if(stage !== '2'){
+    img.dataset.fbStage = '2';
+    img.onerror = null;
+    img.src = noirSvg(img.dataset.label, img.dataset.accent, img.dataset.fig);
+  }
+};
+
+function slotImgTag(s, defaultPos){
+  const initialSrc = s.local || s.web;
+  const webFallback = s.local ? (s.web || '') : '';
+  const pos = s.pos || defaultPos || 'center 20%';
+  const tag = SHOW_IMAGE_SLOT_PATHS && s.local
+    ? `<span class="slot-path-tag">${esc(s.local)}</span>`
+    : '';
+  return `<img src="${esc(initialSrc)}"
+         data-web="${esc(webFallback)}"
+         data-label="${esc(s.label || '')}"
+         data-accent="${esc(s.accent || 'cyan')}"
+         data-fig="${esc(s.fig || '')}"
+         alt="${esc(s.label || '')}"
+         loading="lazy"
+         style="object-position:${esc(pos)}"
+         onerror="handleSlotImgError(this)">${tag}`;
+}
+
+function choiceMediaHTML(slotCfg){
+  if(!slotCfg) return '';
+  if(Array.isArray(slotCfg)){
+    const valid = slotCfg.filter(s => s && (s.local || s.web));
+    if(!valid.length) return '';
+    if(valid.length === 1) return `<span class="choice-media">${slotImgTag(valid[0], 'center 20%')}</span>`;
+    return `<span class="choice-media dual">${valid.slice(0, 2).map(s => `<span class="choice-media-pane">${slotImgTag(s, 'center 18%')}</span>`).join('')}</span>`;
+  }
+  if(!slotCfg.local && !slotCfg.web) return '';
+  return `<span class="choice-media">${slotImgTag(slotCfg, 'center 25%')}</span>`;
+}
+
+function issueMediaHTML(slotCfg){
+  if(!slotCfg || (!slotCfg.local && !slotCfg.web)) return '';
+  return `<span class="it-media">${slotImgTag(slotCfg, 'center center')}</span>`;
+}
+
+function stepBannerHTML(stepId){
+  const slotCfg = IMAGE_SLOTS.banners && IMAGE_SLOTS.banners[stepId];
+  if(!slotCfg || (!slotCfg.local && !slotCfg.web)) return '';
+  return `<div class="step-banner">
+    ${slotImgTag(slotCfg, 'center 45%')}
+    ${slotCfg.label ? `<span class="step-banner-cap">${esc(slotCfg.label)}</span>` : ''}
+  </div>`;
+}
+
+/* =========================================================
+   GAME DATA  (descriptions written in plain language for class use)
+   ========================================================= */
+const GRADES = ['D','C','B','A'];
+const DIE = {D:6, C:8, B:10, A:12};
+
+const ATTRS = [
+  {id:'str', name:'Strength',     desc:'Raw power, toughness, and physical endurance.'},
+  {id:'agi', name:'Agility',      desc:'Speed, balance, coordination, and fine motor control.'},
+  {id:'int', name:'Intelligence', desc:'Perception, reasoning, and mental stability.'},
+  {id:'emp', name:'Empathy',      desc:'Social awareness, charisma, and emotional stability.'}
+];
+
+const SKILLS = [
+  {id:'force',        name:'Force',               sheet:'Force',            attr:'str', desc:'Lifting, pushing, or breaking things — any feat of raw strength.'},
+  {id:'h2h',          name:'Hand-to-Hand Combat', sheet:'Hand-to-Hand C.',  attr:'str', desc:'Attacking or defending up close with your body or a melee weapon.'},
+  {id:'stamina',      name:'Stamina',             sheet:'Stamina',          attr:'str', desc:'Enduring physical strain: holding your breath, fighting off poison, staying alive after a lethal injury.'},
+  {id:'firearms',     name:'Firearms',            sheet:'Firearms',         attr:'agi', desc:'Shooting any ranged weapon, from your sidearm to a rifle.'},
+  {id:'mobility',     name:'Mobility',            sheet:'Mobility',         attr:'agi', desc:'Climbing, jumping, dodging, and rooftop chases — anything that needs speed and body control.'},
+  {id:'stealth',      name:'Stealth',             sheet:'Stealth',          attr:'agi', desc:'Sneaking, hiding, and picking pockets. Opposed by the other side\'s Observation.'},
+  {id:'medical',      name:'Medical Aid',         sheet:'Medical Aid',      attr:'int', desc:'Getting a Broken character back on their feet and stabilizing critical injuries.'},
+  {id:'observation',  name:'Observation',         sheet:'Observation',      attr:'int', desc:'Spotting someone sneaking, and searching a scene for useful details.'},
+  {id:'tech',         name:'Tech',                sheet:'Tech',             attr:'int', desc:'Programming, hacking, repairing, or decrypting computers and communications tech.'},
+  {id:'connections',  name:'Connections',         sheet:'Connections',      attr:'emp', desc:'Working your network: street rumors, finding people, requesting LAPD resources, black-market gear.'},
+  {id:'insight',      name:'Insight',             sheet:'Insight',          attr:'emp', desc:'Reading someone\'s strongest emotion and spotting lies. Also resists Manipulation.'},
+  {id:'manipulation', name:'Manipulation',        sheet:'Manipulation',     attr:'emp', desc:'Persuading or outmaneuvering someone without violence. Opposed by their Insight.'},
+  {id:'driving',      name:'Driving',             sheet:'Driving',          attr:null,  desc:'Risky maneuvers in a Spinner, car, or motorcycle. Rolled with your vehicle\'s Maneuverability instead of an attribute.'}
+];
+
+const ARCHETYPES = [
+  {id:'analyst', name:'Analyst', tag:'Forensics specialist', origins:['human','replicant'], key:'int',
+   skills:['observation','medical','tech'], chinyen:8, specs:['Insider','Musician','Scientist'],
+   desc:'You live in the crime lab. Trace evidence, autopsy reports, and obsessive attention to detail let you pull the truth out of a scene other detectives walked right past.'},
+  {id:'cityspeaker', name:'Cityspeaker', tag:'Undercover street operative', origins:['human'], key:'emp',
+   skills:['mobility','connections','insight'], chinyen:8, specs:['Gutter Rat','Hardened','Origami'],
+   desc:'Years undercover have made the streets your second skin. Informants and street kids trust your face, not your badge — and the line between you and them blurred a long time ago.'},
+  {id:'face', name:'Face', tag:'Social operative & negotiator', origins:['replicant'], key:'agi',
+   skills:['h2h','mobility','manipulation'], chinyen:8, specs:['Fast Reflexes','Interrogator','Merciful'],
+   desc:'Micro-expressions, posture, cadence, and tone: every cue tells you what someone is hiding and how to reach them. You defuse standoffs, talk past locked doors, and read a room in seconds.'},
+  {id:'enforcer', name:'Enforcer', tag:'Combat veteran', origins:['human','replicant'], key:'str',
+   skills:['h2h','stamina','firearms'], chinyen:6, specs:['Fast Reflexes','Killer','Tough'],
+   desc:'Tours in the off-world wars put you through every violent situation imaginable, and you survived them all. Connecting with people outside a firefight is the hard part.'},
+  {id:'fixer', name:'Fixer', tag:'Department power broker', origins:['human','replicant'], key:'emp',
+   skills:['connections','manipulation','insight'], chinyen:10, specs:['Cashflow','Insider','Protected'],
+   desc:'Career politician or crusader — depends who you ask. You work the system, never play nice, and keep threats to the status quo in check, whether they come from outside the department or within it.'},
+  {id:'inspector', name:'Inspector', tag:'Hard-boiled detective', origins:['human','replicant'], key:'agi',
+   skills:['firearms','observation','connections'], chinyen:6, specs:['Hardened','Married to the Job','Smokes'],
+   desc:'Trench coat, bottle, sidearm. You can walk into the meanest bar in the city and everyone in it knows the law just arrived.'},
+  {id:'skimmer', name:'Skimmer', tag:'Dirty but effective', origins:['human'], key:'emp',
+   skills:['firearms','connections','manipulation'], chinyen:12, specs:['Cashflow','Kickbacks','Sycophant'],
+   desc:'Everyone knows you skim off the top, and Internal Affairs would love to prove it. But you still close cases — and when an ugly job needs doing, you\'re the one willing to get dirty.'}
+];
+
+const SERVICE = [
+  {id:'rookie',   name:'Rookie',    attr:4, skills:8,  spec:0, promo:3,  chin:-1, blurb:'Fresh out of the academy. Sharp body, thin résumé.'},
+  {id:'seasoned', name:'Seasoned',  attr:3, skills:10, spec:1, promo:6,  chin:0,  blurb:'A few years of cases behind you. You know how the precinct really works.'},
+  {id:'veteran',  name:'Veteran',   attr:2, skills:12, spec:2, promo:8,  chin:1,  blurb:'You\'ve seen the city at its worst and kept showing up.'},
+  {id:'oldtimer', name:'Old-Timer', attr:1, skills:14, spec:3, promo:10, chin:2,  blurb:'Decades on the job. Your body has slowed; your instincts haven\'t.'}
+];
+
+const SPECIALTIES = [
+  {name:'Bodyguard',         short:'Mobility roll to take a hit for an ally', desc:'When someone at Short range is hit, roll Mobility (not an action). With at least one success, you take the hit instead. You can push the roll.'},
+  {name:'Cashflow',          short:'+1 Chinyen at start of each Case File', desc:'An off-the-books income source gives you a Chinyen Point at the start of every Case File.'},
+  {name:'Controlled',        short:'Re-roll a critical stress effect once', desc:'When you roll a critical stress effect, you may re-roll it once — but you must keep the new result.'},
+  {name:'Counselor',         short:'Talk an ally down: heal 1 stress/Shift', desc:'Once per Shift, a few minutes of conversation heals one point of stress for another character (not yourself).'},
+  {name:'Fast Reflexes',     short:'Draw an extra initiative card', desc:'At the start of combat, draw an extra initiative card and keep the one you prefer.'},
+  {name:'Gutter Rat',        short:'Move around LA on foot, no roll', desc:'You can travel to a new location in LA on foot without rolling Connections.'},
+  {name:'Hardened',          short:'+1 max Resolve (max ×3)', desc:'Your maximum Resolve goes up by 1. You can take this up to three times.', max:3},
+  {name:'Hip Flask',         short:'Swig: heal 1 stress, once/Shift', desc:'Once per Shift, a burning swig from your flask heals one point of stress.'},
+  {name:'Insider',           short:'Adv. on Connections for LAPD resources', desc:'Advantage on Connections rolls to get gear or other resources from the LAPD.'},
+  {name:'Interrogator',      short:'Adv. on Manipulation to extract info', desc:'Advantage on Manipulation rolls to pull information out of a prisoner, or out of a witness in court.'},
+  {name:'Kickbacks',         short:'Adv. on black-market Connections', desc:'Advantage on Connections rolls to buy or sell on the black market.'},
+  {name:'Killer',            short:'Roll extra Crit Die, keep best', desc:'When you inflict a critical hit, you may roll an extra Crit Die and choose the result you prefer.'},
+  {name:'Married to the Job',short:'4 Shifts without Downtime, not 3', desc:'You can go four Shifts without Downtime before suffering stress, instead of the usual three.'},
+  {name:'Martial Arts',      short:'Adv. on unarmed Hand-to-Hand', desc:'Advantage on Hand-to-Hand Combat rolls when fighting unarmed.'},
+  {name:'Merciful',          short:'May lower your Crit Die', desc:'When you inflict a critical injury, you may lower the Crit Die to make it less lethal.'},
+  {name:'Musician',          short:'Adv. on Manipulation via music', desc:'Advantage on Manipulation rolls when singing or playing an instrument would help. The Game Runner has the final say.'},
+  {name:'Origami',           short:'Fold a figure: heal 1 stress/Shift', desc:'Folding a figure takes a few minutes and heals one point of stress, once per Shift.'},
+  {name:'People Person',     short:'A second key relationship', desc:'You gain a second key relationship, with the same rules effects as your first.'},
+  {name:'Protected',         short:'Connections roll to reduce PP loss', desc:'When you would lose Promotion Points for failing in your duties, roll Connections. Each success reduces the loss by one (minimum zero).'},
+  {name:'Scientist',         short:'Adv. on science-based Tech/Medical', desc:'Advantage on Tech or Medical Aid rolls for any assessment that needs natural-science knowledge — physics, biology, geology, forensics, and so on.'},
+  {name:'Smokes',            short:'Light up: heal 1 stress, once/Shift', desc:'Once per Shift, lighting up heals one point of stress. They\'ll kill you eventually.'},
+  {name:'Sniper',            short:'Adv. on hidden single shots at Long+', desc:'Advantage on Firearms rolls for a single shot (not full auto) at Long range or farther from a hidden position.'},
+  {name:'Sycophant',         short:'+1 Promotion Point each session', desc:'Constantly flattering your superiors earns you an extra Promotion Point at the end of each session.'},
+  {name:'Tough',             short:'+1 max Health (max ×3)', desc:'Your maximum Health goes up by 1. You can take this up to three times.', max:3}
+];
+
+/* Key memory tables */
+const MEM = {
+  when:[
+    {t:'When you were very small', n:'Now it\'s only a fleeting image.'},
+    {t:'In childhood', n:'You remember it as if it were yesterday.'},
+    {t:'As a young teen', n:'It shaped how you see the adult world.'},
+    {t:'As an older teen, on the edge of adulthood', n:''},
+    {t:'Some years ago', n:''},
+    {t:'Just a few weeks ago', n:''}
+  ],
+  where:[
+    {t:'on a rain-soaked street corner downtown'},
+    {t:'in a lavish penthouse above the Fashion District'},
+    {t:'among the synthetic fish tanks of Animoid Row'},
+    {t:'lost in the crowd of a loud, half-dark nightclub'},
+    {t:'inside a hushed, exclusive corporate headquarters'},
+    {t:'in the crumbling housing projects of the Los Angeles hills'},
+    {t:'off the grid, out in the Kipple wastelands'},
+    {t:'on a protein farm deep inside the Energy Empire'},
+    {t:'on a remote farmstead in the quiet countryside'},
+    {t:'in a winter landscape buried in snow'},
+    {t:'in a foreign country, surrounded by a language you didn\'t understand'},
+    {t:'somewhere in the off-world colonies'}
+  ],
+  who:[
+    {t:'Your parent(s)', p:'with your parent(s)'},
+    {t:'Your sibling', p:'with your sibling'},
+    {t:'A superior or authority figure', p:'with a superior or authority figure'},
+    {t:'Your partner', p:'with your partner'},
+    {t:'A trusted friend', p:'with a trusted friend'},
+    {t:'An LAPD cop', p:'with an LAPD cop'},
+    {t:'A Blade Runner', p:'with a Blade Runner'},
+    {t:'A crowd of faceless strangers', p:'among a crowd of faceless strangers'},
+    {t:'Masked killers', p:'with masked killers'},
+    {t:'A complete stranger', p:'with a complete stranger'},
+    {t:'A Replicant on the run', p:'with a Replicant on the run'},
+    {t:'No one but you', p:'alone'}
+  ],
+  what:[
+    {t:'you saw something extraordinary that you still can\'t explain'},
+    {t:'you took part in a violent crime, or witnessed one'},
+    {t:'you witnessed a force of nature'},
+    {t:'you fought in a battle or lived through a massacre'},
+    {t:'you were physically attacked or abused'},
+    {t:'you were psychologically abused'},
+    {t:'someone you trusted betrayed you'},
+    {t:'you made a compromise you can\'t forgive yourself for'},
+    {t:'you suffered or witnessed a horrible accident'},
+    {t:'you made — or witnessed — a selfless sacrifice'},
+    {t:'you had a moment of weakness'},
+    {t:'you witnessed a miracle'}
+  ]
+};
+
+/* Key relationship tables */
+const REL = {
+  who:[
+    {t:'Parent', p:'your parent'}, {t:'Sibling', p:'your sibling'}, {t:'Child', p:'your child'},
+    {t:'Spouse', p:'your spouse'}, {t:'Partner', p:'your partner'}, {t:'Old friend', p:'an old friend'},
+    {t:'Colleague', p:'a colleague'}, {t:'Superior', p:'your superior'}, {t:'Suspect', p:'a suspect'},
+    {t:'Neighbor', p:'your neighbor'}, {t:'Informant', p:'an informant'}, {t:'DiJi', p:'a DiJi'}
+  ],
+  like:['Friendly','Loving','Devoted','Trusting','Protective','Estranged','Volatile','Deceitful','One-sided','Hateful','Distant','Only in your head'].map(t=>({t})),
+  going:[
+    'You\'re fighting about something','They\'ve gone missing','They want something from you','They want you to quit the force',
+    'You suspect they\'re hiding something','They keep disappointing you','You keep disappointing them','They need your help with something',
+    'Their life is in danger','They\'re suspected of a crime','They know your deepest secret','They\'re threatening you with something'
+  ].map(t=>({t}))
+};
+
+const SIG_ITEMS = ['Photograph','Book','Ring','Necklace','Musical instrument','Old coat','Dog tag','Origami bird','Cheap souvenir','Second-hand animoid pet','A stool at your favorite bar','A tombstone'].map(t=>({t}));
+
+/* Weapons  (crit 'STR' = attacker's Strength die) */
+const WEAPONS = {
+  blaster:   {name:'PK-D 5223 Blaster', avail:'Standard', cost:'Special', note:'.222 rounds are single-shot; loading one counts as an action.', rows:[
+               {ammo:'.44 Special', dmg:2, crit:'D12', type:'Piercing', min:'Short',  max:'Medium'},
+               {ammo:'Sonic Round', dmg:1, crit:'D6',  type:'Crushing', min:'Short',  max:'Medium'},
+               {ammo:'.222 Rifle*', dmg:2, crit:'D10', type:'Piercing', min:'Medium', max:'Long'}]},
+  subcompact:{name:'.357 Subcompact', avail:'Standard', cost:'1', rows:[{dmg:1, crit:'D12', type:'Piercing', min:'Engaged', max:'Short'}]},
+  magnum:    {name:'.357 Magnum', avail:'Standard', cost:'1', rows:[{dmg:2, crit:'D10', type:'Piercing', min:'Short', max:'Medium'}]},
+  shotgun:   {name:'PK-D M1887 20 Gauge', avail:'Standard', cost:'2', rows:[{dmg:3, crit:'D10', type:'Piercing', min:'Short', max:'Medium'}]},
+  scope:     {name:'Ender Scope Rifle', avail:'Premium', cost:'2', rows:[{dmg:2, crit:'D12', type:'Piercing', min:'Medium', max:'Extreme'}]},
+  assault:   {name:'Ender Assault Rifle', avail:'Premium', cost:'3', rows:[{dmg:2, crit:'D10', type:'Piercing', min:'Medium', max:'Long'}]},
+  fkm:       {name:'PK-D FKM890 Blaster', avail:'Standard', cost:'2', rows:[
+               {ammo:'Sonic Round', dmg:1, crit:'D6',  type:'Crushing', min:'Short', max:'Long'},
+               {ammo:'Sonic Blast', dmg:2, crit:'D10', type:'Crushing', min:'Short', max:'Medium'}]},
+  truncheon: {name:'Police Truncheon', avail:'Standard', cost:'1', rows:[{dmg:2, crit:'STR', type:'Crushing', min:'Engaged', max:'Engaged'}]},
+  blunt:     {name:'Blunt Object', avail:'Incidental', cost:'—', note:'One use only.', rows:[{dmg:2, crit:'STR', type:'Crushing', min:'Engaged', max:'Engaged'}]},
+  fknife:    {name:'Folding Knife', avail:'Incidental', cost:'—', note:'Observation roll needed to spot it.', rows:[{dmg:1, crit:'D8', type:'Piercing', min:'Engaged', max:'Engaged'}]},
+  sknife:    {name:'Survival Knife', avail:'Standard', cost:'1', rows:[{dmg:1, crit:'D10', type:'Piercing', min:'Engaged', max:'Engaged'}]},
+  knuckles:  {name:'Brass Knuckles', avail:'Standard', cost:'1', note:'Observation roll needed to spot them.', rows:[{dmg:2, crit:'STR', type:'Crushing', min:'Engaged', max:'Engaged'}]},
+  pepper:    {name:'Pepper Spray', avail:'Standard', cost:'1', note:'Cannot inflict a critical injury.', rows:[{dmg:1, crit:'—', type:'—', min:'Engaged', max:'Engaged'}]}
+};
+
+/* Optional extra gear (Game Runner approval) */
+const EXTRAS = [
+  {group:'Firearms', items:['magnum','shotgun','scope','assault','fkm'].map(id=>({id, kind:'weapon'}))},
+  {group:'Close combat', items:['truncheon','blunt','fknife','sknife','knuckles','pepper'].map(id=>({id, kind:'weapon'}))},
+  {group:'Protective gear & restraints', items:[
+    {id:'streetgear', kind:'armor', name:'Police Heavy Duty Street Gear', armor:'B', avail:'Premium', cost:'2', desc:'Disadvantage to the wearer\'s Mobility, Stealth, Observation, Connections, and Manipulation.'},
+    {id:'undershirt', kind:'armor', name:'Police Undershirt Armor', armor:'C', avail:'Standard', cost:'1', desc:'Disadvantage to the wearer\'s Mobility and Stealth.'},
+    {id:'bracer',     kind:'armor', name:'Police Multi-Tool Bracer', armor:'D', avail:'Standard', cost:'1', desc:'Includes tools and a folding knife. Disadvantage to the wearer\'s Stealth.'},
+    {id:'shield',     kind:'gear',  name:'Police Shield', avail:'Standard', cost:'2', desc:'Close and ranged attacks against you from the front get disadvantage. Disadvantage to your Mobility, Stealth, Connections, and Manipulation.'},
+    {id:'zipties',    kind:'gear',  name:'Zip Ties', avail:'Incidental', cost:'—', desc:'One action to apply. A Force roll breaks free.'},
+    {id:'cuffs',      kind:'gear',  name:'Standard Handcuffs', avail:'Standard', cost:'1', desc:'One action to apply. Breaking free takes a Force roll with disadvantage.'}
+  ]},
+  {group:'Explosives & projectiles', items:[
+    {id:'grenade',   kind:'gear', name:'Grenade (Blast C)', avail:'Premium', cost:'1', desc:'Thrown up to Medium range. Piercing damage.'},
+    {id:'explosive', kind:'gear', name:'Explosive (Blast A–C)', avail:'Premium', cost:'1–4', desc:'Cannot be thrown. Piercing damage. Costs 1 at Blast C and doubles for each step up.'},
+    {id:'teargas',   kind:'gear', name:'Tear Gas Grenade', avail:'Standard', cost:'1', desc:'Thrown up to Medium range. Everyone in the zone rolls Stamina (no action) each turn or loses their action. Lingers D6 rounds.'},
+    {id:'flashbang', kind:'gear', name:'Flash-Bang Grenade', avail:'Standard', cost:'2', desc:'Thrown up to Medium range. Everyone in the zone rolls Observation (no action) or loses their next turn.'},
+    {id:'sonicgren', kind:'gear', name:'Sonic Grenade (Blast C)', avail:'Premium', cost:'2', desc:'Thrown up to Medium range. Crushing damage.'},
+    {id:'soniccharge', kind:'gear', name:'Sonic Charge (Blast B)', avail:'Premium', cost:'4', desc:'Cannot be thrown. Crushing damage.'}
+  ]},
+  {group:'Medical & consumables', items:[
+    {id:'glue',     kind:'gear', name:'Glue Medical Adhesive', avail:'Incidental', cost:'—', desc:'Advantage on Medical Aid for first aid on a Broken character.'},
+    {id:'fieldkit', kind:'gear', name:'Surgeon\'s Field Kit', avail:'Premium', cost:'3', desc:'Advantage on Medical Aid to stabilize a lethal critical injury.'},
+    {id:'instafix', kind:'gear', name:'Instant Fix', avail:'Standard', cost:'1', desc:'Health pill, decontaminant, and painkiller. Heals 1 Health immediately; once per Shift.'},
+    {id:'soviet',   kind:'gear', name:'Soviet', avail:'Standard', cost:'1', desc:'"Happy pills." Heals 1 Resolve immediately; once per Shift.'},
+    {id:'kokuma',   kind:'gear', name:'Ko-Kuma', avail:'Incidental', cost:'—', desc:'Energy drink.'},
+    {id:'beer',     kind:'gear', name:'Beer', avail:'Incidental', cost:'—', desc:'—'},
+    {id:'liquor',   kind:'gear', name:'Hard Alcohol', avail:'Incidental', cost:'—', desc:'—'},
+    {id:'experience', kind:'gear', name:'Experience', avail:'Incidental', cost:'—', desc:'Light narcotic.'},
+    {id:'zllsh',    kind:'gear', name:'ZLLSH', avail:'Standard', cost:'1', desc:'Hard narcotic. No skill rolls for a Shift after use.'}
+  ]},
+  {group:'Special LAPD equipment', items:[
+    {id:'vk', kind:'gear', name:'Voight-Kampff Machine', avail:'—', cost:'—', desc:'Briefcase-sized empathy-test rig. Tracks pupils, blush response, breathing, and pulse to tell humans from older Replicant models.'}
+  ]}
+];
+
+const STANDARD_ISSUE = [
+  {id:'badge',   name:'Badge', desc:'Your ID and skeleton key to most of the city. Scannable by any modern device; carry it always and show it whenever you act as the law.'},
+  {id:'kia',     name:'Knowledge Integration Assistant (KIA)', desc:'Blade Runner–only handheld linked to the LAPD Mainframe: Nexus bioscanner, Esper-ready recorder, encrypted comms, and your case log. Biolocked to you — data kept only on it is lost if it breaks.'},
+  {id:'spinner', name:'Detective Special Spinner', desc:'Your assigned police Spinner (flying car).'}
+];
+
+const STEPS = [
+  {id:'origin',      label:'Origin'},
+  {id:'archetype',   label:'Archetype'},
