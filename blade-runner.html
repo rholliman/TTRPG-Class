@@ -1,1640 +1,421 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAPD RDU // Blade Runner Character Creator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #070a10;
-      --panel: rgba(15, 21, 34, 0.92);
-      --panel-solid: #101726;
-      --border: rgba(0, 229, 255, 0.24);
-      --border-soft: rgba(255, 255, 255, 0.1);
-      --cyan: #00e5ff;
-      --amber: #ff7b29;
-      --red: #ff3b5c;
-      --green: #22c55e;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      background-image:
-        linear-gradient(180deg, rgba(7, 10, 16, 0.84) 0%, rgba(7, 10, 16, 0.96) 55%),
-        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80');
-      background-size: cover;
-      background-attachment: fixed;
-      background-position: center;
-      line-height: 1.5;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.12) 0px,
-        rgba(0, 0, 0, 0.12) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 10, 16, 0.92);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .back-link {
-      color: var(--cyan);
-      text-decoration: none;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.85rem;
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.7rem;
-      border-radius: 6px;
-      transition: background 0.2s;
-    }
-    .back-link:hover { background: rgba(0, 229, 255, 0.12); }
-
-    .brand-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.12em;
-      color: #fff;
-      text-transform: uppercase;
-    }
-    .brand-sub {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--amber);
-      letter-spacing: 0.08em;
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .btn {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(0, 229, 255, 0.08);
-      color: var(--cyan);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .btn:hover {
-      background: rgba(0, 229, 255, 0.2);
-      box-shadow: 0 0 16px rgba(0, 229, 255, 0.28);
-    }
-    .btn-amber {
-      border-color: rgba(255, 123, 41, 0.55);
-      background: rgba(255, 123, 41, 0.16);
-      color: #ffb07c;
-    }
-    .btn-amber:hover {
-      background: rgba(255, 123, 41, 0.3);
-      box-shadow: 0 0 16px rgba(255, 123, 41, 0.35);
-    }
-    .btn-primary {
-      background: linear-gradient(90deg, #00b4d8, #00e5ff);
-      color: #041019;
-      border-color: #00e5ff;
-      font-weight: 700;
-    }
-    .btn-primary:hover {
-      filter: brightness(1.1);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.45);
-    }
-
-    .layout {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 370px;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 1024px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .step-tab {
-      background: var(--panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 0.65rem 0.5rem;
-      text-align: center;
-      cursor: pointer;
-      color: var(--muted);
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.78rem;
-      transition: all 0.2s;
-    }
-    .step-tab .num {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--amber);
-      margin-bottom: 0.15rem;
-    }
-    .step-tab.active {
-      border-color: var(--cyan);
-      color: #fff;
-      background: rgba(0, 229, 255, 0.12);
-      box-shadow: inset 0 0 14px rgba(0, 229, 255, 0.15);
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .section-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-
-    .section-help {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .step-panel { display: none; }
-    .step-panel.active { display: block; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-
-    .field { display: flex; flex-direction: column; gap: 0.35rem; }
-    .field.full { grid-column: 1 / -1; }
-
-    label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #cbd5e1;
-    }
-
-    input[type="text"], textarea, select {
-      background: rgba(6, 10, 18, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 8px;
-      padding: 0.65rem 0.8rem;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    input[type="text"]:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.18);
-    }
-    textarea { min-height: 78px; resize: vertical; }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .choice-card {
-      background: rgba(8, 12, 22, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 1rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      position: relative;
-    }
-    .choice-card:hover { border-color: rgba(0, 229, 255, 0.55); }
-    .choice-card.selected {
-      border-color: var(--cyan);
-      background: rgba(0, 229, 255, 0.12);
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
-    }
-    .choice-card.disabled {
-      opacity: 0.35;
-      pointer-events: none;
-    }
-    .choice-card h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.92rem;
-      color: #fff;
-      margin-bottom: 0.3rem;
-    }
-    .choice-card p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .choice-meta {
-      margin-top: 0.55rem;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--amber);
-    }
-
-    .portrait-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.5rem;
-    }
-    .portrait-item {
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      background: #0b101b;
-      transition: all 0.2s;
-      text-align: center;
-    }
-    .portrait-item:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .portrait-item.selected {
-      border-color: var(--amber);
-      box-shadow: 0 0 16px rgba(255, 123, 41, 0.45);
-    }
-    .portrait-item img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-    }
-    .portrait-caption {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.68rem;
-      padding: 0.3rem 0.25rem;
-      color: #cbd5e1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pool-banner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      background: rgba(0, 229, 255, 0.08);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.25rem;
-      font-family: 'Share Tech Mono', monospace;
-    }
-    .pool-count { font-size: 1rem; color: #fff; }
-    .pool-count strong { color: var(--amber); font-size: 1.15rem; }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.5rem;
-    }
-    @media (max-width: 640px) { .stat-grid { grid-template-columns: 1fr; } }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(8, 12, 22, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-    }
-    .stat-row.is-key {
-      border-color: rgba(255, 123, 41, 0.6);
-      background: rgba(255, 123, 41, 0.08);
-    }
-
-    .stat-name { font-weight: 600; font-size: 0.92rem; }
-    .stat-sub { font-size: 0.72rem; color: var(--amber); font-family: 'Share Tech Mono', monospace; }
-
-    .die-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .die-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(0, 229, 255, 0.1);
-      color: var(--cyan);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .die-btn:disabled { opacity: 0.25; cursor: not-allowed; }
-    .die-pill {
-      min-width: 62px;
-      text-align: center;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.85rem;
-      padding: 0.25rem 0.45rem;
-      border-radius: 5px;
-      background: #060911;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-    }
-    .die-pill.rank-A { border-color: var(--amber); color: var(--amber); font-weight: 700; }
-    .die-pill.rank-B { border-color: var(--cyan); color: var(--cyan); }
-
-    .chip-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-    .spec-chip {
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(8, 12, 22, 0.85);
-      color: var(--text);
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .spec-chip.selected {
-      background: rgba(255, 123, 41, 0.22);
-      border-color: var(--amber);
-      color: #fff;
-    }
-
-    .step-nav {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .sidebar-dossier {
-      position: sticky;
-      top: 5.2rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-    .dossier-header {
-      display: flex;
-      gap: 0.9rem;
-      align-items: center;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 1rem;
-    }
-    .dossier-avatar {
-      width: 76px;
-      height: 94px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--cyan);
-      background: #060a12;
-      flex-shrink: 0;
-    }
-    .dossier-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
-      color: #fff;
-    }
-    .dossier-tag {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--amber);
-      margin-top: 0.15rem;
-    }
-    .mini-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .mini-box {
-      background: rgba(6, 10, 18, 0.85);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 0.5rem 0.65rem;
-      display: flex;
-      justify-content: space-between;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.8rem;
-    }
-    .mini-box span:last-child { color: var(--cyan); font-weight: 700; }
-
-    .derived-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .derived-box {
-      text-align: center;
-      background: rgba(255, 123, 41, 0.1);
-      border: 1px solid rgba(255, 123, 41, 0.35);
-      border-radius: 8px;
-      padding: 0.5rem 0.3rem;
-      font-family: 'Share Tech Mono', monospace;
-    }
-    .derived-box .val { font-size: 1.25rem; font-weight: 700; color: #fff; display: block; }
-    .derived-box .lbl { font-size: 0.68rem; color: #ffb07c; text-transform: uppercase; }
-
-    .warning-note {
-      background: rgba(255, 59, 92, 0.12);
-      border: 1px solid rgba(255, 59, 92, 0.45);
-      color: #fda4af;
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      margin-bottom: 0.85rem;
-    }
-
-    /* PRINTABLE CHARACTER SHEET */
-    #printSheet {
-      background: #ffffff;
-      color: #111827;
-      border-radius: 10px;
-      padding: 1.5rem;
-      font-family: 'Inter', sans-serif;
-    }
-    .ps-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 3px solid #111827;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-      gap: 1rem;
-    }
-    .ps-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #0f172a;
-    }
-    .ps-sub {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.8rem;
-      color: #475569;
-      text-transform: uppercase;
-    }
-    .ps-portrait {
-      width: 96px;
-      height: 118px;
-      object-fit: cover;
-      border: 2px solid #111827;
-      border-radius: 4px;
-    }
-    .ps-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .ps-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      padding: 0.4rem 0.55rem;
-      background: #f8fafc;
-    }
-    .ps-box-label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      color: #64748b;
-      display: block;
-    }
-    .ps-box-val {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #0f172a;
-    }
-    .ps-two-col {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 1rem;
-      margin-bottom: 0.9rem;
-    }
-    .ps-block {
-      border: 1px solid #94a3b8;
-      border-radius: 4px;
-      padding: 0.65rem 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .ps-block h4 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 0.25rem;
-      margin-bottom: 0.5rem;
-      color: #0f172a;
-    }
-    .ps-skill-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    .ps-skill-table td {
-      padding: 0.2rem 0.25rem;
-      border-bottom: 1px dotted #e2e8f0;
-    }
-    .ps-skill-table td:last-child {
-      text-align: right;
-      font-family: 'Share Tech Mono', monospace;
-      font-weight: 700;
-    }
-    .ps-trackers {
-      display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      margin-top: 0.3rem;
-    }
-    .ps-check {
-      width: 18px;
-      height: 18px;
-      border: 1.5px solid #111827;
-      border-radius: 2px;
-      display: inline-block;
-    }
-    .ps-text { font-size: 0.84rem; color: #1e293b; white-space: pre-wrap; }
-
-    @media print {
-      @page { size: letter portrait; margin: 0.4in; }
-      body { background: #fff !important; color: #000 !important; }
-      body::after, .topbar, .stepper, .sidebar-dossier, .step-nav, .no-print,
-      #step1, #step2, #step3, #step4 { display: none !important; }
-      .layout { display: block !important; padding: 0 !important; max-width: 100% !important; }
-      .card { border: none !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
-      #step5 { display: block !important; }
-      #printSheet { padding: 0 !important; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <a href="index.html" class="back-link">← All Systems</a>
-      <div>
-        <div class="brand-title">LAPD // Replicant Detection Unit</div>
-        <div class="brand-sub">Blade Runner RPG — Personnel Dossier Builder (2037)</div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="btn" id="btnSaveJson" title="Download character file to resume later">Save File</button>
-      <label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;">
-        Load File <input type="file" id="inputLoadJson" accept=".json" style="display:none;" />
-      </label>
-      <button type="button" class="btn btn-primary" id="btnPrintPdf">🖨️ Print / Save PDF</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <main>
-      <nav class="stepper" id="stepper">
-        <button type="button" class="step-tab active" data-step="1"><span class="num">STEP 01</span>Origin &amp; ID</button>
-        <button type="button" class="step-tab" data-step="2"><span class="num">STEP 02</span>Archetype</button>
-        <button type="button" class="step-tab" data-step="3"><span class="num">STEP 03</span>Attributes &amp; Skills</button>
-        <button type="button" class="step-tab" data-step="4"><span class="num">STEP 04</span>Memories &amp; Gear</button>
-        <button type="button" class="step-tab" data-step="5"><span class="num">STEP 05</span>Dossier &amp; PDF</button>
-      </nav>
-
-      <div class="card">
-        <!-- STEP 1 -->
-        <section class="step-panel active" id="step1">
-          <h2 class="section-title">Step 1: Origin, Identity &amp; Portrait</h2>
-          <p class="section-help">Decide whether your Blade Runner is a natural-born Human or a Wallace Corp Nexus-9 Replicant, then establish their identity and portrait.</p>
-
-          <div class="choice-grid" id="originChoices"></div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="charName">Full Name / Designation</label>
-              <input type="text" id="charName" placeholder="e.g., Officer Mara Vance or KD9-4.11" />
-            </div>
-            <div class="field">
-              <label for="charPronouns">Pronouns &amp; Callsign</label>
-              <input type="text" id="charPronouns" placeholder="e.g., she/her — 'Valkyrie'" />
-            </div>
-            <div class="field full">
-              <label for="charAppearance">Appearance &amp; Mannerisms</label>
-              <input type="text" id="charAppearance" placeholder="Rain-stained synth-leather trench coat, tired eyes, fidgets with an origami crane..." />
-            </div>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
-            <label>Select Personnel Portrait (from repo <code>images/portraits/</code> or upload custom)</label>
-            <label class="btn btn-amber" style="padding:0.35rem 0.7rem; font-size:0.76rem;">
-              📁 Upload Custom Photo
-              <input type="file" id="portraitUpload" accept="image/*" style="display:none;" />
-            </label>
-          </div>
-          <div class="portrait-grid" id="portraitGrid"></div>
-
-          <div class="step-nav">
-            <span></span>
-            <button type="button" class="btn btn-primary" onclick="goStep(2)">Next: Archetype &amp; Tenure →</button>
-          </div>
-        </section>
-
-        <!-- STEP 2 -->
-        <section class="step-panel" id="step2">
-          <h2 class="section-title">Step 2: Archetype &amp; Years on the Force</h2>
-          <p class="section-help">Your Archetype sets your Key Attribute (can reach A/D12) and three Key Skills. Your Years on the Force balance raw physical Attributes against hard-won Skills and Specialties.</p>
-
-          <label style="display:block; margin-bottom:0.5rem;">Choose Archetype</label>
-          <div class="choice-grid" id="archetypeChoices"></div>
-
-          <label style="display:block; margin-bottom:0.5rem;">Years on the Force</label>
-          <div id="replicantTenureNotice" class="warning-note" style="display:none;">
-            Nexus-9 Replicants were only recently admitted to the LAPD in 2036—Replicant characters automatically start as <strong>Rookie</strong> (with +2 extra Strength/Agility attribute increases).
-          </div>
-          <div class="choice-grid" id="tenureChoices"></div>
-
-          <div class="step-nav">
-            <button type="button" class="btn" onclick="goStep(1)">← Back</button>
-            <button type="button" class="btn btn-primary" onclick="goStep(3)">Next: Attributes &amp; Skills →</button>
-          </div>
-        </section>
-
-        <!-- STEP 3 -->
-        <section class="step-panel" id="step3">
-          <h2 class="section-title">Step 3: Attributes &amp; Skills (Stepped Dice)</h2>
-          <p class="section-help">Ratings go from <strong>D (D6)</strong> up to <strong>A (D12)</strong>. Roll Attribute + Skill dice; any 6+ is a success (10+ counts as two). You may lower one Attribute to D (D6) to gain +1 step elsewhere.</p>
-
-          <div class="pool-banner">
-            <div>
-              <div class="pool-count">Attribute Steps Left: <strong id="attrPointsLeft">0</strong></div>
-              <div class="pool-count">Skill Steps Left: <strong id="skillPointsLeft">0</strong></div>
-            </div>
-            <button type="button" class="btn btn-amber" id="btnAutoBuild">⚡ Auto-Build for Archetype</button>
-          </div>
-
-          <div id="replicantAttrHint" class="warning-note" style="display:none;">
-            Replicant Bonus Check: Make sure at least <strong>2</strong> of your Attribute increases are placed into <strong>Strength</strong> and/or <strong>Agility</strong>.
-          </div>
-
-          <label style="display:block; margin-bottom:0.5rem;">Attributes (Base C / D8)</label>
-          <div class="stat-grid" id="attributesContainer"></div>
-
-          <label style="display:block; margin-bottom:0.5rem;">13 Skills (Base D / D6 — ★ = Archetype Key Skill, can reach A/D12)</label>
-          <div class="stat-grid" id="skillsContainer"></div>
-
-          <div class="step-nav">
-            <button type="button" class="btn" onclick="goStep(2)">← Back</button>
-            <button type="button" class="btn btn-primary" onclick="goStep(4)">Next: Memories &amp; Gear →</button>
-          </div>
-        </section>
-
-        <!-- STEP 4 -->
-        <section class="step-panel" id="step4">
-          <h2 class="section-title">Step 4: Specialties, Key Memory, Relationship &amp; Gear</h2>
-          <p class="section-help">In Blade Runner, your Key Memory and Key Relationship are the emotional heart of your character—and how you earn Humanity Points during play.</p>
-
-          <div style="margin-bottom:1.25rem;">
-            <label style="display:block; margin-bottom:0.45rem;">
-              Specialties (<span id="specCountLabel">0 / 0 selected</span>)
-            </label>
-            <div class="chip-grid" id="specialtiesGrid"></div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field full">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label for="keyMemory">Key Memory (Use once/session for Advantage)</label>
-                <button type="button" class="btn" style="padding:0.25rem 0.6rem; font-size:0.72rem;" id="btnRandMemory">🎲 Randomize Noir Memory</button>
-              </div>
-              <textarea id="keyMemory" placeholder="A vivid, haunting moment—real or implanted—that defines who you are..."></textarea>
-            </div>
-
-            <div class="field full">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label for="keyRelationship">Key Relationship (NPC &amp; Emotional Bond)</label>
-                <button type="button" class="btn" style="padding:0.25rem 0.6rem; font-size:0.72rem;" id="btnRandRel">🎲 Randomize Relationship</button>
-              </div>
-              <textarea id="keyRelationship" placeholder="Who anchors you to Los Angeles? A sibling, an informant, a former partner, a synthetic companion..."></textarea>
-            </div>
-
-            <div class="field">
-              <label for="sigItem">Signature Item</label>
-              <input type="text" id="sigItem" placeholder="e.g., Scratched brass lighter, faded Polaroid, cracked wristwatch" />
-            </div>
-
-            <div class="field">
-              <label for="homeTier">Home &amp; Starting Resources</label>
-              <select id="homeTier">
-                <option value="Coffin Cube (Sector 5 Slums)">Coffin Cube (Sector 5 Slums)</option>
-                <option value="Cramped High-Rise Studio (Sector 2)" selected>Cramped High-Rise Studio (Sector 2)</option>
-                <option value="Mid-Tier Conapt Apartment (Sector 1)">Mid-Tier Conapt Apartment (Sector 1)</option>
-                <option value="Penthouse Suite (Upper Tiers)">Penthouse Suite (Upper Tiers)</option>
-              </select>
-            </div>
-
-            <div class="field full">
-              <label for="gearList">Equipment &amp; Standard LAPD Issue</label>
-              <textarea id="gearList">• LAPD Badge &amp; KIA (Knowledge Integration Assistant)
-• PK-D 5223 "Detective Special" Service Blaster
-• LAPD Standard Patrol Spinner (Assigned Unit Vehicle)
-• Personal Commlink &amp; Evidence Collection Kit</textarea>
-            </div>
-
-            <div class="field full">
-              <label for="classNotes">Character Goals / Therapeutic Reflection Notes (Optional)</label>
-              <textarea id="classNotes" placeholder="What core tension, personal flaw, or growth arc do you want to explore with this character?"></textarea>
-            </div>
-          </div>
-
-          <div class="step-nav">
-            <button type="button" class="btn" onclick="goStep(3)">← Back</button>
-            <button type="button" class="btn btn-primary" onclick="goStep(5)">Review &amp; Print PDF Sheet →</button>
-          </div>
-        </section>
-
-        <!-- STEP 5: PRINTABLE DOSSIER PREVIEW -->
-        <section class="step-panel" id="step5">
-          <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-            <div>
-              <h2 class="section-title" style="margin:0;">Step 5: Official Printable Dossier</h2>
-              <p class="section-help" style="margin:0;">Click <strong>Print / Save PDF</strong> and choose "Save as PDF" in your browser print dialog.</p>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
-          </div>
-
-          <div id="printSheet"></div>
-
-          <div class="step-nav no-print">
-            <button type="button" class="btn" onclick="goStep(4)">← Back to Edit</button>
-            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <!-- LIVE SIDEBAR -->
-    <aside class="sidebar-dossier">
-      <div class="dossier-header">
-        <img id="sidePortrait" class="dossier-avatar" alt="Character Portrait" />
-        <div>
-          <div class="dossier-name" id="sideName">Unnamed Blade Runner</div>
-          <div class="dossier-tag" id="sideSub">Human • Inspector • Rookie</div>
-        </div>
-      </div>
-
-      <div class="derived-row">
-        <div class="derived-box">
-          <span class="val" id="sideHealth">4</span>
-          <span class="lbl">Health</span>
-        </div>
-        <div class="derived-box">
-          <span class="val" id="sideResolve">4</span>
-          <span class="lbl">Resolve</span>
-        </div>
-        <div class="derived-box">
-          <span class="val" id="sideChinyen">5</span>
-          <span class="lbl">Chinyen</span>
-        </div>
-      </div>
-
-      <div class="mini-stats" id="sideAttrs"></div>
-
-      <div style="font-family:'Share Tech Mono',monospace; font-size:0.76rem; color:var(--muted); border-top:1px solid var(--border-soft); padding-top:0.75rem;">
-        <div><strong>Promotion Die:</strong> <span id="sidePromo" style="color:#fff;">D3</span></div>
-        <div style="margin-top:0.35rem;"><strong>Key Attribute:</strong> <span id="sideKeyAttr" style="color:var(--amber);">Intelligence</span></div>
-        <div style="margin-top:0.35rem;"><strong>Key Skills:</strong> <span id="sideKeySkills" style="color:var(--cyan);">Firearms, Observation, Insight</span></div>
-      </div>
-    </aside>
-  </div>
-
-  <script>
-    // =========================================================================
-    // DATA DEFINITIONS (Free League Blade Runner RPG Core Rules)
-    // =========================================================================
-    const RANKS = ["D", "C", "B", "A"];
-    const DICE = { D: "D6", C: "D8", B: "D10", A: "D12" };
-    const DIE_VAL = { D: 6, C: 8, B: 10, A: 12 };
-
-    const ORIGINS = [
-      {
-        id: "human",
-        name: "Human",
-        desc: "Natural-born LAPD officer navigating a decaying Earth. Full choice of Years on the Force, standard Promotion & Chinyen access.",
-        meta: "Any Tenure • Standard Health • All Archetypes except Doxie"
-      },
-      {
-        id: "replicant",
-        name: "Nexus-9 Replicant",
-        desc: "Bioengineered Wallace Corp officer with implanted memories, superior physical resilience, and mandatory Baseline Tests.",
-        meta: "Starts Rookie • +2 STR/AGI Increases • +2 Health • No Skimmer"
-      }
-    ];
-
-    const ARCHETYPES = [
-      {
-        id: "inspector",
-        name: "Inspector",
-        desc: "Classic noir detective—sharp eye for clues, steady trigger finger, and an instinct for lies.",
-        keyAttr: "INT",
-        keySkills: ["Firearms", "Observation", "Insight"],
-        baseChinyen: 5,
-        restriction: null
-      },
-      {
-        id: "analyst",
-        name: "Analyst",
-        desc: "Crime-lab & Esper photo-analysis specialist who lets forensics and technology speak for the dead.",
-        keyAttr: "INT",
-        keySkills: ["Medical Aid", "Observation", "Tech"],
-        baseChinyen: 5,
-        restriction: null
-      },
-      {
-        id: "enforcer",
-        name: "Enforcer",
-        desc: "Frontline tactical muscle built to kick in doors, absorb punishment, and retire rogue threats.",
-        keyAttr: "STR",
-        keySkills: ["Force", "Hand-to-Hand Combat", "Firearms"],
-        baseChinyen: 4,
-        restriction: null
-      },
-      {
-        id: "city-speaker",
-        name: "City Speaker",
-        desc: "Undercover street whisperer fluent in neon-lit alleys, informants, and human nature.",
-        keyAttr: "EMP",
-        keySkills: ["Connections", "Insight", "Manipulation"],
-        baseChinyen: 4,
-        restriction: null
-      },
-      {
-        id: "fixer",
-        name: "Fixer",
-        desc: "Polished political operator and troubleshooter balancing LAPD brass, corporate execs, and street favors.",
-        keyAttr: "EMP",
-        keySkills: ["Connections", "Manipulation", "Driving"],
-        baseChinyen: 6,
-        restriction: null
-      },
-      {
-        id: "doxie",
-        name: "Doxie",
-        desc: "Nexus-9 pleasure or infiltration model repurposed for interrogation, covert access, and close quarters.",
-        keyAttr: "AGI",
-        keySkills: ["Hand-to-Hand Combat", "Mobility", "Manipulation"],
-        baseChinyen: 4,
-        restriction: "replicant"
-      },
-      {
-        id: "skimmer",
-        name: "Skimmer",
-        desc: "Morally compromised veteran of the grey market who knows how to cut corners and stay invisible.",
-        keyAttr: "AGI",
-        keySkills: ["Firearms", "Stealth", "Connections"],
-        baseChinyen: 7,
-        restriction: "human"
-      }
-    ];
-
-    const TENURES = [
-      { id: "rookie",    name: "Rookie",    years: "0–1 Years",   attrPts: 4, skillPts: 8,  specs: 0, promo: "D3",  chinyenMod: -1 },
-      { id: "seasoned",  name: "Seasoned",  years: "2–7 Years",   attrPts: 3, skillPts: 10, specs: 1, promo: "D6",  chinyenMod: 0  },
-      { id: "veteran",   name: "Veteran",   years: "8–15 Years",  attrPts: 2, skillPts: 12, specs: 2, promo: "D8",  chinyenMod: 1  },
-      { id: "old-timer", name: "Old-Timer", years: "16+ Years",   attrPts: 1, skillPts: 14, specs: 3, promo: "D10", chinyenMod: 2  }
-    ];
-
-    const ATTRIBUTES = [
-      { id: "STR", name: "Strength" },
-      { id: "AGI", name: "Agility" },
-      { id: "INT", name: "Intelligence" },
-      { id: "EMP", name: "Empathy" }
-    ];
-
-    const SKILLS = [
-      { name: "Force",               attr: "STR" },
-      { name: "Hand-to-Hand Combat", attr: "STR" },
-      { name: "Stamina",             attr: "STR" },
-      { name: "Firearms",            attr: "AGI" },
-      { name: "Mobility",            attr: "AGI" },
-      { name: "Stealth",             attr: "AGI" },
-      { name: "Medical Aid",         attr: "INT" },
-      { name: "Observation",         attr: "INT" },
-      { name: "Tech",                attr: "INT" },
-      { name: "Connections",         attr: "EMP" },
-      { name: "Insight",             attr: "EMP" },
-      { name: "Manipulation",        attr: "EMP" },
-      { name: "Driving",             attr: "MAN" }
-    ];
-
-    const SPECIALTIES = [
-      "Esper Photo-Analysis", "Voight-Kampff Specialist", "Interrogator",
-      "Spinner Ace", "Deadeye Marksman", "Streetwise Informants",
-      "Forensic Medicine", "Cool Under Fire", "Shadow & Surveillance",
-      "Corporate Liaison", "Brawler", "Synthetic Tech Expert"
-    ];
-
-    const RANDOM_MEMORIES = [
-      "Standing on a rain-drenched rooftop as a child watching an off-world transport burn bright orange through the smog, swearing you'd leave Earth one day.",
-      "The first time you held a real, living sparrow in your palm—feeling its impossibly fragile heartbeat before it flew into the neon haze.",
-      "Sitting alone in an all-night noodle bar during the 2022 Blackout, listening to sirens wail while every screen in Los Angeles went pitch black.",
-      "A quiet piano melody playing through a thin apartment wall the night someone you trusted disappeared without a trace.",
-      "Your very first retirement case—and the split second before pulling the trigger when you weren't sure who was more afraid."
-    ];
-
-    const RANDOM_RELATIONSHIPS = [
-      "Dr. Elena Sato — A weary LAPD forensic tech who quietly patches you up off the record and asks too many caring questions.",
-      "Rico 'Noodles' Vance — A Sector 5 street vendor who feeds you underworld rumors in exchange for keeping patrol cruisers away from his stall.",
-      "Detective Marcus Hale — Your former training officer, now half-retired and convinced the Wallace Corporation owns the precinct.",
-      "Aiko — A synthetic companion or neighbor down the hall who always leaves the porch light on when you pull late shifts.",
-      "Sister Clara — A street-clinic medic in the Barrens who hates Blade Runners on principle, yet still calls you whenever someone goes missing."
-    ];
-
-    const PORTRAITS = [
-      { file: "Cyberpunk_108_Corp-Agent.jpg",      label: "Agent 108",     hue: 190 },
-      { file: "Cyberpunk_109_Corp-Agent.jpg",      label: "Agent 109",     hue: 205 },
-      { file: "Cyberpunk_031_Face.jpg",            label: "Inspector 031", hue: 25  },
-      { file: "Cyberpunk_144_Face.jpg",            label: "Speaker 144",   hue: 35  },
-      { file: "Cyberpunk_148_Face.jpg",            label: "Fixer 148",     hue: 280 },
-      { file: "Cyberpunk_157_Fixer.jpg",           label: "Fixer 157",     hue: 165 },
-      { file: "Cyberpunk_158_Fixer.jpg",           label: "Fixer 158",     hue: 15  },
-      { file: "Cyberpunk_190_Gunslinger.jpg",      label: "Enforcer 190",  hue: 345 },
-      { file: "Cyberpunk_061_Runner.jpg",          label: "Runner 061",    hue: 195 },
-      { file: "Cyberpunk_131_Decker.jpg",          label: "Analyst 131",   hue: 215 },
-      { file: "Cyberpunk_217_Street-Doc.jpg",      label: "Med-Tech 217",  hue: 150 },
-      { file: "Cyberpunk_237_Street-Samurai.jpg",  label: "Tactical 237",  hue: 10  }
-    ];
-
-    function makeFallbackSvg(label, hue) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="hsl(${hue}, 45%, 14%)"/>
-              <stop offset="100%" stop-color="#070a10"/>
-            </linearGradient>
-          </defs>
-          <rect width="240" height="300" fill="url(#g)"/>
-          <circle cx="120" cy="108" r="44" fill="hsl(${hue}, 50%, 30%)" opacity="0.85"/>
-          <path d="M42 260 C42 190, 198 190, 198 260 Z" fill="hsl(${hue}, 45%, 24%)" opacity="0.9"/>
-          <rect x="0" y="255" width="240" height="45" fill="rgba(0,0,0,0.65)"/>
-          <text x="120" y="282" font-family="monospace" font-size="14" fill="hsl(${hue}, 90%, 72%)" text-anchor="middle">${label.toUpperCase()}</text>
-        </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim()).replace(/'/g, "%27");
-    }
-
-    // =========================================================================
-    // STATE
-    // =========================================================================
-    const state = {
-      step: 1,
-      origin: "human",
-      name: "",
-      pronouns: "",
-      appearance: "",
-      portraitSrc: "images/portraits/" + PORTRAITS[0].file,
-      portraitFallback: makeFallbackSvg(PORTRAITS[0].label, PORTRAITS[0].hue),
-      selectedPortraitIdx: 0,
-      archetype: "inspector",
-      tenure: "rookie",
-      attrs: { STR: 1, AGI: 1, INT: 1, EMP: 1 },
-      skills: Object.fromEntries(SKILLS.map((s) => [s.name, 0])),
-      specialties: [],
-      keyMemory: "",
-      keyRelationship: "",
-      sigItem: "",
-      homeTier: "Cramped High-Rise Studio (Sector 2)",
-      gear: document.getElementById("gearList").value,
-      notes: ""
-    };
-
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-    function getArch() { return ARCHETYPES.find((a) => a.id === state.archetype); }
-    function getTenure() { return TENURES.find((t) => t.id === state.tenure); }
-
-    function totalAttrBudget() {
-      return getTenure().attrPts + (state.origin === "replicant" ? 2 : 0);
-    }
-    function usedAttrSteps() {
-      return Object.values(state.attrs).reduce((sum, idx) => sum + (idx - 1), 0);
-    }
-    function attrPointsLeft() {
-      return totalAttrBudget() - usedAttrSteps();
-    }
-    function maxAttrIdx(attrId) {
-      if (getArch().keyAttr === attrId) return 3;
-      if (state.origin === "replicant" && (attrId === "STR" || attrId === "AGI")) return 3;
-      return 2;
-    }
-
-    function totalSkillBudget() { return getTenure().skillPts; }
-    function usedSkillSteps() {
-      return Object.values(state.skills).reduce((sum, idx) => sum + idx, 0);
-    }
-    function skillPointsLeft() {
-      return totalSkillBudget() - usedSkillSteps();
-    }
-    function maxSkillIdx(skillName) {
-      return getArch().keySkills.includes(skillName) ? 3 : 2;
-    }
-
-    function calcHealth() {
-      const s = DIE_VAL[RANKS[state.attrs.STR]];
-      const a = DIE_VAL[RANKS[state.attrs.AGI]];
-      return Math.ceil((s + a) / 4) + (state.origin === "replicant" ? 2 : 0);
-    }
-    function calcResolve() {
-      const i = DIE_VAL[RANKS[state.attrs.INT]];
-      const e = DIE_VAL[RANKS[state.attrs.EMP]];
-      return Math.ceil((i + e) / 4);
-    }
-    function calcChinyen() {
-      return Math.max(1, getArch().baseChinyen + getTenure().chinyenMod);
-    }
-
-    function clampStatsToRules() {
-      ATTRIBUTES.forEach((a) => {
-        if (state.attrs[a.id] > maxAttrIdx(a.id)) state.attrs[a.id] = maxAttrIdx(a.id);
-      });
-      SKILLS.forEach((s) => {
-        if (state.skills[s.name] > maxSkillIdx(s.name)) state.skills[s.name] = maxSkillIdx(s.name);
-      });
-      const maxSpecs = getTenure().specs;
-      if (state.specialties.length > maxSpecs) {
-        state.specialties = state.specialties.slice(0, maxSpecs);
-      }
-    }
-
-    function autoBuild() {
-      const arch = getArch();
-      state.attrs = { STR: 1, AGI: 1, INT: 1, EMP: 1 };
-      state.skills = Object.fromEntries(SKILLS.map((s) => [s.name, 0]));
-
-      let aPts = totalAttrBudget();
-      // If replicant, put 2 into STR/AGI first
-      if (state.origin === "replicant") {
-        state.attrs.STR = Math.min(3, state.attrs.STR + 1);
-        aPts--;
-        state.attrs.AGI = Math.min(3, state.attrs.AGI + 1);
-        aPts--;
-      }
-      // Prioritize key attribute
-      while (aPts > 0 && state.attrs[arch.keyAttr] < maxAttrIdx(arch.keyAttr)) {
-        state.attrs[arch.keyAttr]++;
-        aPts--;
-      }
-      // Distribute remaining attribute steps round-robin
-      const order = ["INT", "AGI", "EMP", "STR"];
-      let guard = 0;
-      while (aPts > 0 && guard < 20) {
-        for (const id of order) {
-          if (aPts > 0 && state.attrs[id] < maxAttrIdx(id)) {
-            state.attrs[id]++;
-            aPts--;
-          }
-        }
-        guard++;
-      }
-
-      // Distribute skill points: key skills to B/A first, then solid supporting skills
-      let sPts = totalSkillBudget();
-      for (const sk of arch.keySkills) {
-        while (sPts > 0 && state.skills[sk] < 2) {
-          state.skills[sk]++;
-          sPts--;
-        }
-      }
-      if (sPts > 0 && state.skills[arch.keySkills[0]] < 3) {
-        state.skills[arch.keySkills[0]]++;
-        sPts--;
-      }
-      const support = ["Observation", "Firearms", "Insight", "Driving", "Stamina", "Stealth", "Connections"];
-      for (const sk of support) {
-        if (sPts > 0 && state.skills[sk] < maxSkillIdx(sk)) {
-          state.skills[sk]++;
-          sPts--;
-        }
-      }
-      guard = 0;
-      while (sPts > 0 && guard < 30) {
-        for (const s of SKILLS) {
-          if (sPts > 0 && state.skills[s.name] < maxSkillIdx(s.name)) {
-            state.skills[s.name]++;
-            sPts--;
-          }
-        }
-        guard++;
-      }
-      renderAll();
-    }
-
-    // =========================================================================
-    // NAVIGATION
-    // =========================================================================
-    function goStep(n) {
-      state.step = n;
-      document.querySelectorAll(".step-panel").forEach((el, i) => {
-        el.classList.toggle("active", i + 1 === n);
-      });
-      document.querySelectorAll(".step-tab").forEach((el) => {
-        el.classList.toggle("active", Number(el.dataset.step) === n);
-      });
-      if (n === 5) renderPrintSheet();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.querySelectorAll(".step-tab").forEach((btn) => {
-      btn.addEventListener("click", () => goStep(Number(btn.dataset.step)));
-    });
-
-    // =========================================================================
-    // RENDERING
-    // =========================================================================
-    function renderOrigins() {
-      const el = document.getElementById("originChoices");
-      el.innerHTML = ORIGINS.map((o) => `
-        <div class="choice-card ${state.origin === o.id ? "selected" : ""}" data-origin="${o.id}">
-          <h3>${o.name}</h3>
-          <p>${o.desc}</p>
-          <div class="choice-meta">${o.meta}</div>
-        </div>
-      `).join("");
-
-      el.querySelectorAll(".choice-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          state.origin = card.dataset.origin;
-          if (state.origin === "replicant") {
-            state.tenure = "rookie";
-            if (state.archetype === "skimmer") state.archetype = "inspector";
-          } else {
-            if (state.archetype === "doxie") state.archetype = "inspector";
-          }
-          clampStatsToRules();
-          renderAll();
-        });
-      });
-    }
-
-    function renderPortraits() {
-      const el = document.getElementById("portraitGrid");
-      el.innerHTML = PORTRAITS.map((p, idx) => {
-        const fb = makeFallbackSvg(p.label, p.hue);
-        const path = "images/portraits/" + p.file;
-        return `
-          <div class="portrait-item ${state.selectedPortraitIdx === idx ? "selected" : ""}" data-idx="${idx}">
-            <img src="${path}" alt="${p.label}" onerror="this.onerror=null; this.src='${fb}';" />
-            <div class="portrait-caption">${p.label}</div>
-          </div>
-        `;
-      }).join("");
-
-      el.querySelectorAll(".portrait-item").forEach((item) => {
-        item.addEventListener("click", () => {
-          const idx = Number(item.dataset.idx);
-          const p = PORTRAITS[idx];
-          state.selectedPortraitIdx = idx;
-          state.portraitSrc = "images/portraits/" + p.file;
-          state.portraitFallback = makeFallbackSvg(p.label, p.hue);
-          renderPortraits();
-          renderSidebar();
-        });
-      });
-    }
-
-    function renderArchetypes() {
-      const el = document.getElementById("archetypeChoices");
-      el.innerHTML = ARCHETYPES.map((a) => {
-        const disabled = a.restriction && a.restriction !== state.origin;
-        return `
-          <div class="choice-card ${state.archetype === a.id ? "selected" : ""} ${disabled ? "disabled" : ""}" data-arch="${a.id}">
-            <h3>${a.name}${a.restriction ? ` (${a.restriction === "replicant" ? "Replicant Only" : "Human Only"})` : ""}</h3>
-            <p>${a.desc}</p>
-            <div class="choice-meta">Key Attr: ${a.keyAttr} • Key Skills: ${a.keySkills.join(", ")}</div>
-          </div>
-        `;
-      }).join("");
-
-      el.querySelectorAll(".choice-card:not(.disabled)").forEach((card) => {
-        card.addEventListener("click", () => {
-          state.archetype = card.dataset.arch;
-          clampStatsToRules();
-          renderAll();
-        });
-      });
-    }
-
-    function renderTenures() {
-      const isRep = state.origin === "replicant";
-      document.getElementById("replicantTenureNotice").style.display = isRep ? "block" : "none";
-      const el = document.getElementById("tenureChoices");
-      el.innerHTML = TENURES.map((t) => {
-        const disabled = isRep && t.id !== "rookie";
-        return `
-          <div class="choice-card ${state.tenure === t.id ? "selected" : ""} ${disabled ? "disabled" : ""}" data-tenure="${t.id}">
-            <h3>${t.name} (${t.years})</h3>
-            <p>Attributes: +${t.attrPts}${isRep && t.id === "rookie" ? " (+2 Rep)" : ""} • Skills: +${t.skillPts}</p>
-            <div class="choice-meta">Specialties: ${t.specs} • Promotion: ${t.promo}</div>
-          </div>
-        `;
-      }).join("");
-
-      el.querySelectorAll(".choice-card:not(.disabled)").forEach((card) => {
-        card.addEventListener("click", () => {
-          state.tenure = card.dataset.tenure;
-          clampStatsToRules();
-          renderAll();
-        });
-      });
-    }
-
-    function renderStatsAndSkills() {
-      const arch = getArch();
-      const aLeft = attrPointsLeft();
-      const sLeft = skillPointsLeft();
-      document.getElementById("attrPointsLeft").textContent = aLeft;
-      document.getElementById("skillPointsLeft").textContent = sLeft;
-
-      const repPhys = Math.max(0, state.attrs.STR - 1) + Math.max(0, state.attrs.AGI - 1);
-      document.getElementById("replicantAttrHint").style.display =
-        (state.origin === "replicant" && repPhys < 2) ? "block" : "none";
-
-      const attrEl = document.getElementById("attributesContainer");
-      attrEl.innerHTML = ATTRIBUTES.map((a) => {
-        const idx = state.attrs[a.id];
-        const rank = RANKS[idx];
-        const isKey = arch.keyAttr === a.id;
-        const canDec = idx > 0;
-        const canInc = idx < maxAttrIdx(a.id) && aLeft > 0;
-        const subText = isKey
-          ? "Key Attribute (Max A)"
-          : (state.origin === "replicant" && (a.id === "STR" || a.id === "AGI") ? "Replicant Max A" : "Max B");
-        return `
-          <div class="stat-row ${isKey ? "is-key" : ""}">
-            <div>
-              <div class="stat-name">${a.name} ${isKey ? "★" : ""}</div>
-              <div class="stat-sub">${subText}</div>
-            </div>
-            <div class="die-controls">
-              <button type="button" class="die-btn" data-type="attr" data-id="${a.id}" data-dir="-1" ${canDec ? "" : "disabled"}>−</button>
-              <span class="die-pill rank-${rank}">${rank} (${DICE[rank]})</span>
-              <button type="button" class="die-btn" data-type="attr" data-id="${a.id}" data-dir="1" ${canInc ? "" : "disabled"}>+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const skillEl = document.getElementById("skillsContainer");
-      skillEl.innerHTML = SKILLS.map((s) => {
-        const idx = state.skills[s.name];
-        const rank = RANKS[idx];
-        const isKey = arch.keySkills.includes(s.name);
-        const canDec = idx > 0;
-        const canInc = idx < maxSkillIdx(s.name) && sLeft > 0;
-        return `
-          <div class="stat-row ${isKey ? "is-key" : ""}">
-            <div>
-              <div class="stat-name">${s.name} ${isKey ? "★" : ""}</div>
-              <div class="stat-sub">${s.attr === "MAN" ? "Vehicle Maneuverability" : "Parent: " + s.attr}</div>
-            </div>
-            <div class="die-controls">
-              <button type="button" class="die-btn" data-type="skill" data-id="${s.name}" data-dir="-1" ${canDec ? "" : "disabled"}>−</button>
-              <span class="die-pill rank-${rank}">${rank} (${DICE[rank]})</span>
-              <button type="button" class="die-btn" data-type="skill" data-id="${s.name}" data-dir="1" ${canInc ? "" : "disabled"}>+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll(".die-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const { type, id, dir } = btn.dataset;
-          const delta = Number(dir);
-          if (type === "attr") {
-            state.attrs[id] += delta;
-          } else {
-            state.skills[id] += delta;
-          }
-          renderStatsAndSkills();
-          renderSidebar();
-        });
-      });
-    }
-
-    function renderSpecialties() {
-      const maxSpecs = getTenure().specs;
-      document.getElementById("specCountLabel").textContent =
-        maxSpecs === 0
-          ? "0 allowed for Rookies (unlocks at Seasoned+)"
-          : `${state.specialties.length} / ${maxSpecs} selected`;
-
-      const el = document.getElementById("specialtiesGrid");
-      el.innerHTML = SPECIALTIES.map((sp) => {
-        const sel = state.specialties.includes(sp);
-        return `<button type="button" class="spec-chip ${sel ? "selected" : ""}" data-spec="${sp}">${sp}</button>`;
-      }).join("");
-
-      el.querySelectorAll(".spec-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          if (maxSpecs === 0) return;
-          const sp = chip.dataset.spec;
-          if (state.specialties.includes(sp)) {
-            state.specialties = state.specialties.filter((x) => x !== sp);
-          } else if (state.specialties.length < maxSpecs) {
-            state.specialties.push(sp);
-          }
-          renderSpecialties();
-        });
-      });
-    }
-
-    function renderSidebar() {
-      const arch = getArch();
-      const tenure = getTenure();
-      const img = document.getElementById("sidePortrait");
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = state.portraitFallback;
-      };
-      img.src = state.portraitSrc;
-
-      document.getElementById("sideName").textContent = state.name.trim() || "Unnamed Blade Runner";
-      document.getElementById("sideSub").textContent =
-        `${state.origin === "replicant" ? "Nexus-9 Replicant" : "Human"} • ${arch.name} • ${tenure.name}`;
-      document.getElementById("sideHealth").textContent = calcHealth();
-      document.getElementById("sideResolve").textContent = calcResolve();
-      document.getElementById("sideChinyen").textContent = calcChinyen();
-      document.getElementById("sidePromo").textContent = tenure.promo;
-      document.getElementById("sideKeyAttr").textContent = ATTRIBUTES.find((a) => a.id === arch.keyAttr).name;
-      document.getElementById("sideKeySkills").textContent = arch.keySkills.join(", ");
-
-      document.getElementById("sideAttrs").innerHTML = ATTRIBUTES.map((a) => {
-        const r = RANKS[state.attrs[a.id]];
-        return `<div class="mini-box"><span>${a.id}</span><span>${r} (${DICE[r]})</span></div>`;
-      }).join("");
-    }
-
-    function renderPrintSheet() {
-      const arch = getArch();
-      const tenure = getTenure();
-      const health = calcHealth();
-      const resolve = calcResolve();
-      const esc = (str) => String(str || "—")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      const checkBoxes = (n) => Array.from({ length: n }, () => `<span class="ps-check"></span>`).join("");
-
-      const skillRows = SKILLS.map((s) => {
-        const r = RANKS[state.skills[s.name]];
-        const star = arch.keySkills.includes(s.name) ? " ★" : "";
-        return `<tr><td>${s.name}${star} <span style="color:#64748b;font-size:0.72rem;">(${s.attr})</span></td><td>${r} — ${DICE[r]}</td></tr>`;
-      }).join("");
-
-      document.getElementById("printSheet").innerHTML = `
-        <div class="ps-header">
-          <div>
-            <div class="ps-sub">Los Angeles Police Department // Replicant Detection Unit — 2037</div>
-            <div class="ps-title">${esc(state.name.trim() || "UNNAMED BLADE RUNNER")}</div>
-            <div class="ps-sub" style="margin-top:0.2rem;">${esc(state.pronouns)}</div>
-          </div>
-          <img class="ps-portrait" src="${state.portraitSrc}" onerror="this.onerror=null;this.src='${state.portraitFallback}';" alt="Portrait" />
-        </div>
-
-        <div class="ps-meta-grid">
-          <div class="ps-box"><span class="ps-box-label">Origin</span><span class="ps-box-val">${state.origin === "replicant" ? "Nexus-9 Replicant" : "Human"}</span></div>
-          <div class="ps-box"><span class="ps-box-label">Archetype</span><span class="ps-box-val">${arch.name}</span></div>
-          <div class="ps-box"><span class="ps-box-label">Years on Force</span><span class="ps-box-val">${tenure.name} (${tenure.years})</span></div>
-          <div class="ps-box"><span class="ps-box-label">Chinyen / Promo</span><span class="ps-box-val">${calcChinyen()} CY • ${tenure.promo}</span></div>
-        </div>
-
-        <div class="ps-two-col">
-          <div>
-            <div class="ps-block">
-              <h4>Attributes &amp; Vitals</h4>
-              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.45rem;margin-bottom:0.65rem;">
-                ${ATTRIBUTES.map((a) => {
-                  const r = RANKS[state.attrs[a.id]];
-                  const star = arch.keyAttr === a.id ? " ★" : "";
-                  return `<div class="ps-box"><span class="ps-box-label">${a.name}${star}</span><span class="ps-box-val">${r} (${DICE[r]})</span></div>`;
-                }).join("")}
-              </div>
-              <div style="margin-bottom:0.45rem;">
-                <span class="ps-box-label">Health (${health}) — Mark Damage</span>
-                <div class="ps-trackers">${checkBoxes(health)}</div>
-              </div>
-              <div>
-                <span class="ps-box-label">Resolve (${resolve}) — Mark Stress</span>
-                <div class="ps-trackers">${checkBoxes(resolve)}</div>
-              </div>
-            </div>
-
-            <div class="ps-block">
-              <h4>Skills (★ = Key Skill)</h4>
-              <table class="ps-skill-table">${skillRows}</table>
-            </div>
-          </div>
-
-          <div>
-            <div class="ps-block">
-              <h4>Appearance &amp; Home</h4>
-              <div class="ps-text"><strong>Look:</strong> ${esc(state.appearance)}</div>
-              <div class="ps-text" style="margin-top:0.3rem;"><strong>Home:</strong> ${esc(state.homeTier)}</div>
-              <div class="ps-text" style="margin-top:0.3rem;"><strong>Signature Item:</strong> ${esc(state.sigItem)}</div>
-            </div>
-
-            <div class="ps-block">
-              <h4>Specialties</h4>
-              <div class="ps-text">${state.specialties.length ? state.specialties.join(" • ") : "None (Rookie)"}</div>
-            </div>
-
-            <div class="ps-block">
-              <h4>Key Memory</h4>
-              <div class="ps-text">${esc(state.keyMemory)}</div>
-            </div>
-
-            <div class="ps-block">
-              <h4>Key Relationship</h4>
-              <div class="ps-text">${esc(state.keyRelationship)}</div>
-            </div>
-
-            <div class="ps-block">
-              <h4>Equipment &amp; LAPD Issue</h4>
-              <div class="ps-text">${esc(state.gear)}</div>
-            </div>
-
-            ${state.notes.trim() ? `
-            <div class="ps-block">
-              <h4>Character Arc / Session Notes</h4>
-              <div class="ps-text">${esc(state.notes)}</div>
-            </div>` : ""}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAll() {
-      renderOrigins();
-      renderPortraits();
-      renderArchetypes();
-      renderTenures();
-      renderStatsAndSkills();
-      renderSpecialties();
-      renderSidebar();
-      if (state.step === 5) renderPrintSheet();
-    }
-
-    // =========================================================================
-    // INPUT LISTENERS
-    // =========================================================================
-    const bindInput = (id, key) => {
-      document.getElementById(id).addEventListener("input", (e) => {
-        state[key] = e.target.value;
-        renderSidebar();
-      });
-    };
-    bindInput("charName", "name");
-    bindInput("charPronouns", "pronouns");
-    bindInput("charAppearance", "appearance");
-    bindInput("keyMemory", "keyMemory");
-    bindInput("keyRelationship", "keyRelationship");
-    bindInput("sigItem", "sigItem");
-    bindInput("homeTier", "homeTier");
-    bindInput("gearList", "gear");
-    bindInput("classNotes", "notes");
-
-    document.getElementById("btnAutoBuild").addEventListener("click", autoBuild);
-
-    document.getElementById("btnRandMemory").addEventListener("click", () => {
-      const pick = RANDOM_MEMORIES[Math.floor(Math.random() * RANDOM_MEMORIES.length)];
-      state.keyMemory = pick;
-      document.getElementById("keyMemory").value = pick;
-    });
-
-    document.getElementById("btnRandRel").addEventListener("click", () => {
-      const pick = RANDOM_RELATIONSHIPS[Math.floor(Math.random() * RANDOM_RELATIONSHIPS.length)];
-      state.keyRelationship = pick;
-      document.getElementById("keyRelationship").value = pick;
-    });
-
-    document.getElementById("portraitUpload").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.selectedPortraitIdx = -1;
-        state.portraitSrc = ev.target.result;
-        state.portraitFallback = ev.target.result;
-        renderPortraits();
-        renderSidebar();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("btnPrintPdf").addEventListener("click", () => {
-      renderPrintSheet();
-      window.print();
-    });
-
-    document.getElementById("btnSaveJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = (state.name.trim() || "blade-runner-dossier").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json";
-      a.click();
-    });
-
-    document.getElementById("inputLoadJson").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const loaded = JSON.parse(ev.target.result);
-          Object.assign(state, loaded);
-          document.getElementById("charName").value = state.name || "";
-          document.getElementById("charPronouns").value = state.pronouns || "";
-          document.getElementById("charAppearance").value = state.appearance || "";
-          document.getElementById("keyMemory").value = state.keyMemory || "";
-          document.getElementById("keyRelationship").value = state.keyRelationship || "";
-          document.getElementById("sigItem").value = state.sigItem || "";
-          document.getElementById("homeTier").value = state.homeTier || "Cramped High-Rise Studio (Sector 2)";
-          document.getElementById("gearList").value = state.gear || "";
-          document.getElementById("classNotes").value = state.notes || "";
-          renderAll();
-        } catch {
-          alert("Could not read that character JSON file.");
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // Initialize
-    renderAll();
-  </script>
-</body>
-</html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blade Runner · Character Creator | Ryan Holliman, PhD</title>
+<meta name="description" content="Guided Blade Runner RPG character creation for Therapeutic Applications of Tabletop Roleplaying Games.">
+
+<!-- Fonts (Fontsource via jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syncopate@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syncopate@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/700.css">
+
+<style>
+/* =========================================================
+   THEME
+   ========================================================= */
+:root{
+  --bg:#06040d;
+  --panel:rgba(13,9,26,.86);
+  --line:rgba(0,229,255,.22);
+  --cyan:#00e5ff;
+  --pink:#ff2fa0;
+  --amber:#ffb347;
+  --text:#d9f4ff;
+  --muted:#8ea6b8;
+  --ok:#3dffb0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh;
+  background:var(--bg); color:var(--text);
+  font-family:"Exo 2", system-ui, sans-serif; font-size:16px; line-height:1.55;
+}
+a{color:var(--cyan)}
+button{font:inherit}
+
+/* city + rain backdrop */
+.bgfx{position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse at 85% -10%, rgba(0,229,255,.18), transparent 55%),
+    radial-gradient(ellipse at 5% 110%, rgba(255,47,160,.22), transparent 55%),
+    var(--bg);}
+.bgfx::before{content:""; position:absolute; left:0; right:0; bottom:0; height:220px; opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='110'%3E%3Cg fill='%2310071d'%3E%3Crect x='0' y='60' width='34' height='50'/%3E%3Crect x='30' y='30' width='26' height='80'/%3E%3Crect x='58' y='70' width='40' height='40'/%3E%3Crect x='96' y='10' width='22' height='100'/%3E%3Crect x='120' y='50' width='36' height='60'/%3E%3Crect x='158' y='36' width='18' height='74'/%3E%3Crect x='178' y='64' width='44' height='46'/%3E%3Crect x='224' y='22' width='30' height='88'/%3E%3Crect x='256' y='56' width='40' height='54'/%3E%3Crect x='298' y='4' width='20' height='106'/%3E%3Crect x='320' y='44' width='38' height='66'/%3E%3Crect x='360' y='70' width='40' height='40'/%3E%3C/g%3E%3Cg fill='%23ffcf6b' opacity='.7'%3E%3Crect x='100' y='22' width='3' height='3'/%3E%3Crect x='108' y='40' width='3' height='3'/%3E%3Crect x='228' y='34' width='3' height='3'/%3E%3Crect x='302' y='18' width='3' height='3'/%3E%3Crect x='36' y='44' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E") bottom left / 800px 220px repeat-x;}
+.bgfx::after{content:""; position:absolute; inset:0; opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='80'%3E%3Cg stroke='rgba(180,220,255,0.28)' stroke-width='1'%3E%3Cline x1='10' y1='0' x2='7' y2='18'/%3E%3Cline x1='35' y1='30' x2='32' y2='48'/%3E%3Cline x1='52' y1='55' x2='49' y2='73'/%3E%3Cline x1='22' y1='58' x2='19' y2='76'/%3E%3C/g%3E%3C/svg%3E");
+  animation:rain .8s linear infinite;}
+@keyframes rain{from{background-position:0 0} to{background-position:0 80px}}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+.topbar{position:relative; z-index:2; display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  padding:1rem 1.5rem; border-bottom:1px solid var(--line); background:rgba(6,4,13,.7);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);}
+.back{font-family:"Share Tech Mono", monospace; text-decoration:none; color:var(--muted); font-size:.9rem}
+.back:hover{color:var(--cyan)}
+.brand{flex:1; min-width:240px}
+.brand h1{margin:0; font-family:"Syncopate", sans-serif; font-weight:700; font-size:1.35rem; letter-spacing:.16em;
+  color:#c7f8ff; text-shadow:0 0 10px var(--cyan), 0 0 26px rgba(255,47,160,.55)}
+.brand p{margin:0; font-family:"Share Tech Mono", monospace; font-size:.8rem; color:var(--pink); letter-spacing:.08em}
+.tools{display:flex; gap:.5rem; flex-wrap:wrap}
+
+/* =========================================================
+   BUTTONS & INPUTS
+   ========================================================= */
+.btn{font-family:"Share Tech Mono", monospace; font-size:.9rem; letter-spacing:.03em;
+  border:1px solid var(--cyan); background:transparent; color:var(--cyan);
+  padding:.5rem .95rem; border-radius:8px; cursor:pointer; transition:background .2s, box-shadow .2s, color .2s;}
+.btn:hover{background:rgba(0,229,255,.12); box-shadow:0 0 14px rgba(0,229,255,.3)}
+.btn.primary{background:var(--cyan); color:#03121a; font-weight:700}
+.btn.primary:hover{background:#6ff2ff}
+.btn.pink{border-color:var(--pink); color:var(--pink)}
+.btn.pink:hover{background:rgba(255,47,160,.12); box-shadow:0 0 14px rgba(255,47,160,.3)}
+.btn.ghost{border-color:rgba(255,255,255,.25); color:var(--muted)}
+.btn.small{padding:.3rem .6rem; font-size:.8rem}
+.btn:disabled{opacity:.35; cursor:not-allowed; box-shadow:none; background:transparent}
+.btn:focus-visible,.choice:focus-visible,.rail button:focus-visible{outline:2px solid #fff; outline-offset:2px}
+
+input[type=text], input[type=number], textarea, select{
+  width:100%; font:inherit; color:var(--text);
+  background:rgba(0,0,0,.4); border:1px solid rgba(0,229,255,.3); border-radius:8px; padding:.65rem .8rem;}
+textarea{min-height:110px; resize:vertical}
+select{cursor:pointer}
+select option{background:#0c0918}
+input:focus, textarea:focus, select:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,229,255,.18)}
+label.fl{display:block; font-family:"Share Tech Mono", monospace; font-size:.82rem; color:var(--cyan); letter-spacing:.06em; margin:1.1rem 0 .35rem}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.shell{position:relative; z-index:1; display:grid; grid-template-columns:240px minmax(0,1fr); gap:26px;
+  max-width:1260px; margin:0 auto; padding:24px 20px 60px;}
+
+.rail{position:sticky; top:16px; align-self:start;}
+.rail h3{font-family:"Share Tech Mono", monospace; font-weight:400; font-size:.78rem; color:var(--muted); letter-spacing:.2em; margin:0 0 .6rem .3rem}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.rail button{width:100%; display:flex; align-items:center; gap:.6rem; text-align:left;
+  background:transparent; border:1px solid transparent; border-radius:8px; padding:.38rem .55rem; color:var(--muted); cursor:pointer;}
+.rail button:hover{background:rgba(255,255,255,.04); color:var(--text)}
+.rail button.cur{border-color:var(--line); background:rgba(0,229,255,.08); color:#fff}
+.rail .n{font-family:"Share Tech Mono", monospace; font-size:.8rem; color:var(--pink); width:1.4rem}
+.rail .lbl{flex:1; font-size:.92rem}
+.rail .st{width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:.65rem; border:1px solid rgba(255,255,255,.2); color:transparent}
+.rail .st.done{background:var(--ok); border-color:var(--ok); color:#02140c}
+.rail .st.warn{background:var(--amber); border-color:var(--amber); color:#1a0d00}
+
+.dossier{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center;
+  font-family:"Share Tech Mono", monospace; font-size:.85rem;
+  padding:.7rem 1rem; margin-bottom:14px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.45);}
+.dossier .who{font-family:"Syncopate", sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.12em; color:#fff}
+.dossier .k{color:var(--muted)}
+.dossier .v{color:var(--cyan)}
+.dossier .sep{flex:1}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px 30px 30px;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.eyebrow{font-family:"Share Tech Mono", monospace; color:var(--pink); font-size:.82rem; letter-spacing:.14em; margin:0 0 .3rem}
+.panel h2{margin:0 0 .6rem; font-family:"Syncopate", sans-serif; font-weight:700; font-size:1.35rem; letter-spacing:.12em; text-transform:uppercase;
+  color:#dffbff; text-shadow:0 0 12px rgba(0,229,255,.55)}
+.lead{color:#b8cfdc; max-width:70ch; margin:.2rem 0 1rem}
+.panel h4{font-family:"Syncopate", sans-serif; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--amber); margin:1.6rem 0 .7rem}
+
+.stepnav{display:flex; justify-content:space-between; gap:1rem; margin-top:18px}
+
+/* messages */
+.msgs{display:flex; flex-direction:column; gap:.4rem; margin:0 0 1rem}
+.msg{padding:.55rem .8rem; border-radius:8px; font-size:.92rem; border-left:3px solid}
+.msg.warn{border-color:var(--amber); background:rgba(255,179,71,.09); color:#ffe0b3}
+.msg.err{border-color:var(--pink); background:rgba(255,47,160,.1); color:#ffc4e4}
+.msg.ok{border-color:var(--ok); background:rgba(61,255,176,.08); color:#c9ffe9}
+.msg.info{border-color:var(--cyan); background:rgba(0,229,255,.07); color:#c9f6ff}
+
+/* =========================================================
+   CHOICE CARDS & IMAGE SLOTS
+   ========================================================= */
+.choice-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:16px}
+.choice-grid.two{grid-template-columns:repeat(auto-fill, minmax(320px,1fr))}
+.choice{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer;
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:16px 16px 14px;
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .2s;}
+.choice:hover{border-color:rgba(0,229,255,.6); transform:translateY(-2px)}
+.choice.sel{border-color:var(--cyan); background:rgba(0,229,255,.07); box-shadow:0 0 0 1px var(--cyan), 0 0 26px rgba(0,229,255,.22)}
+.choice.sel::after{content:"✓ SELECTED"; position:absolute; top:10px; right:12px; z-index:3;
+  font-family:"Share Tech Mono", monospace; font-size:.72rem; color:var(--cyan);
+  background:rgba(6,4,13,.84); border:1px solid var(--cyan); border-radius:999px; padding:.18rem .55rem;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); box-shadow:0 0 12px rgba(0,229,255,.35)}
+.choice .ttl{display:block; font-family:"Syncopate", sans-serif; font-weight:700; font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; color:#fff; margin-bottom:.15rem; padding-right:5.5rem}
+.choice .sub{display:block; font-family:"Share Tech Mono", monospace; font-size:.8rem; color:var(--pink); margin-bottom:.5rem}
+.choice .body{display:block; font-size:.93rem; color:#c2d6e2}
+.choice ul{margin:.55rem 0 0; padding-left:1.1rem; font-size:.88rem; color:#a9c3d3}
+.choice ul li{margin:.12rem 0}
+.choice.big{padding:22px}
+.choice.big .ttl{font-size:1.2rem}
+
+/* Choice cards with top visual slot */
+.choice.has-img{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.choice.has-img .ttl{padding-right:0}
+.choice-media{position:relative; display:block; width:100%; aspect-ratio:16 / 10; overflow:hidden;
+  background:#090614; border-bottom:1px solid rgba(0,229,255,.18); flex:none}
+.choice.big .choice-media{aspect-ratio:16 / 9}
+.choice-media img{width:100%; height:100%; object-fit:cover; display:block;
+  filter:saturate(1.08) contrast(1.05); transition:transform .38s ease, filter .38s ease}
+.choice:hover .choice-media img{transform:scale(1.04); filter:saturate(1.2) contrast(1.08)}
+.choice-media::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(6,4,13,.08) 0%, rgba(6,4,13,.22) 55%, rgba(13,9,26,.94) 100%)}
+.choice-content{display:block; padding:14px 16px 15px; flex:1}
+.choice.big .choice-content{padding:18px 22px 20px}
+
+/* Narrative step scene banner slot */
+.step-banner{position:relative; width:100%; height:172px; border-radius:12px; overflow:hidden;
+  border:1px solid var(--line); margin:.2rem 0 1.25rem; background:#090614;
+  box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.step-banner img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.08) contrast(1.05)}
+.step-banner::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(6,4,13,.76) 0%, rgba(6,4,13,.16) 50%, rgba(6,4,13,.68) 100%),
+    linear-gradient(180deg, transparent 42%, rgba(13,9,26,.92) 100%)}
+.step-banner-cap{position:absolute; bottom:10px; left:14px; z-index:2;
+  font-family:"Share Tech Mono", monospace; font-size:.76rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cyan); text-shadow:0 1px 8px #000}
+
+/* Optional filename helper tag (visible when ?slots=1 or SHOW_IMAGE_SLOT_PATHS = true) */
+.slot-path-tag{position:absolute; bottom:8px; right:8px; z-index:3;
+  font-family:"Share Tech Mono", monospace; font-size:.68rem; color:#ffe0b3;
+  background:rgba(6,4,13,.88); border:1px solid rgba(255,179,71,.65); border-radius:6px;
+  padding:.15rem .45rem; pointer-events:none; max-width:calc(100% - 16px);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem}
+.chip{font-family:"Share Tech Mono", monospace; font-size:.75rem; padding:.12rem .5rem; border-radius:20px; border:1px solid rgba(255,255,255,.2); color:#cfe6f2}
+.chip.c{border-color:rgba(0,229,255,.5); color:var(--cyan)}
+.chip.p{border-color:rgba(255,47,160,.5); color:#ff8acb}
+.chip.a{border-color:rgba(255,179,71,.55); color:var(--amber)}
+
+/* point pools */
+.pool{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.8rem 1rem; border:1px dashed rgba(0,229,255,.35); border-radius:10px; margin:.4rem 0 1rem; background:rgba(0,0,0,.3)}
+.pool .big{font-family:"Share Tech Mono", monospace; font-size:1.8rem; color:var(--cyan); line-height:1}
+.pool .big.over{color:var(--pink)}
+.pool .of{font-family:"Share Tech Mono", monospace; color:var(--muted); font-size:.9rem}
+
+/* stepper rows */
+.rows{display:flex; flex-direction:column; gap:10px}
+.row{display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:14px; align-items:center;
+  padding:12px 14px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(255,255,255,.025)}
+.row.key{border-color:rgba(255,179,71,.5); background:rgba(255,179,71,.05)}
+.row .nm{font-weight:600; color:#fff}
+.row .nm small{font-weight:400; color:var(--muted); margin-left:.4rem; font-family:"Share Tech Mono", monospace}
+.row .ds{font-size:.88rem; color:#a7bfcd; margin-top:.1rem}
+.row .rollhint{font-family:"Share Tech Mono", monospace; font-size:.78rem; color:var(--cyan); margin-top:.25rem}
+.grade{min-width:84px; text-align:center; font-family:"Share Tech Mono", monospace}
+.grade b{display:block; font-size:1.6rem; line-height:1; color:#fff}
+.grade span{font-size:.82rem; color:var(--cyan)}
+.ctrl{display:flex; gap:6px}
+.ctrl .btn{width:38px; height:38px; padding:0; font-size:1.2rem; display:grid; place-items:center}
+.group-h{font-family:"Syncopate", sans-serif; font-size:.75rem; letter-spacing:.16em; color:var(--amber); text-transform:uppercase; margin:1.2rem 0 .5rem}
+.group-h:first-child{margin-top:0}
+
+/* stat callouts */
+.stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin:1rem 0}
+.stat{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:rgba(0,0,0,.35)}
+.stat .t{font-family:"Syncopate", sans-serif; font-size:.78rem; letter-spacing:.16em; color:var(--amber)}
+.stat .n{font-family:"Share Tech Mono", monospace; font-size:3rem; line-height:1.1; color:#fff; text-shadow:0 0 14px rgba(0,229,255,.6)}
+.stat .math{font-family:"Share Tech Mono", monospace; font-size:.85rem; color:#a9c7d6; white-space:pre-line}
+
+/* dice slots */
+.slots{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:12px}
+.slot{border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px; background:rgba(255,255,255,.025); display:flex; flex-direction:column; gap:.55rem}
+.slot.filled{border-color:rgba(0,229,255,.45)}
+.slot-head{display:flex; justify-content:space-between; font-family:"Syncopate", sans-serif; font-size:.72rem; letter-spacing:.16em; color:var(--amber)}
+.slot-head .dt{font-family:"Share Tech Mono", monospace; color:var(--pink); letter-spacing:.05em; font-size:.85rem}
+.slot-main{display:flex; gap:.8rem; align-items:flex-start; min-height:64px}
+.die-face{flex:none; width:50px; height:50px; border-radius:10px; border:1px solid var(--cyan); display:grid; place-items:center;
+  font-family:"Share Tech Mono", monospace; font-size:1.45rem; color:#fff; background:rgba(0,229,255,.08); box-shadow:inset 0 0 12px rgba(0,229,255,.25)}
+.die-face.rolling{animation:shake .12s linear infinite; border-color:var(--pink); box-shadow:0 0 16px rgba(255,47,160,.5)}
+@keyframes shake{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+.slot-text{font-size:.95rem; color:#e9f8ff}
+.slot-text small{display:block; color:var(--muted); font-size:.82rem; margin-top:.2rem}
+.slot-ctrl{display:flex; gap:.5rem; align-items:center}
+.slot-ctrl .btn{white-space:nowrap; flex:none}
+.slots.four{grid-template-columns:repeat(2, minmax(0,1fr))}
+main{min-width:0}
+.slot-ctrl select{padding:.4rem .5rem; font-size:.85rem}
+
+/* tiles */
+.tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:8px}
+.tile{display:flex; gap:.55rem; align-items:center; text-align:left; cursor:pointer; color:var(--text);
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:.55rem .7rem;}
+.tile:hover{border-color:rgba(0,229,255,.6)}
+.tile.sel{border-color:var(--cyan); background:rgba(0,229,255,.09); box-shadow:0 0 0 1px var(--cyan)}
+.tile .no{font-family:"Share Tech Mono", monospace; color:var(--pink); font-size:.8rem; width:1.4rem}
+
+/* specialties */
+.spec-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:10px}
+.spec{position:relative; text-align:left; color:inherit; cursor:pointer; border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:12px 14px; background:rgba(255,255,255,.025)}
+.spec:hover{border-color:rgba(0,229,255,.6)}
+.spec.sel{border-color:var(--cyan); background:rgba(0,229,255,.08); box-shadow:0 0 0 1px var(--cyan)}
+.spec .sn{font-weight:700; color:#fff; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap}
+.spec .sd{display:block; font-size:.86rem; color:#a9c2d1; margin-top:.25rem}
+.spec .sug{font-family:"Share Tech Mono", monospace; font-size:.7rem; color:var(--amber); border:1px solid rgba(255,179,71,.5); border-radius:20px; padding:0 .45rem}
+.spec .cnt{display:flex; gap:6px; align-items:center; margin-top:.5rem; font-family:"Share Tech Mono", monospace}
+.spec .cnt .btn{width:30px; height:30px; padding:0; display:grid; place-items:center}
+
+/* gear */
+.wtable{width:100%; border-collapse:collapse; font-family:"Share Tech Mono", monospace; font-size:.82rem; margin-top:.5rem}
+.wtable th{color:var(--muted); font-weight:400; text-align:left; padding:.25rem .4rem; border-bottom:1px solid rgba(255,255,255,.15)}
+.wtable td{padding:.3rem .4rem; border-bottom:1px solid rgba(255,255,255,.06); color:#dff6ff}
+.issue{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px}
+.issue .it{border:1px solid rgba(61,255,176,.35); border-radius:10px; padding:12px 14px; background:rgba(61,255,176,.04)}
+.issue .it.has-img{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.issue .it-media{position:relative; display:block; width:100%; aspect-ratio:16 / 9; overflow:hidden; background:#090614; border-bottom:1px solid rgba(61,255,176,.28)}
+.issue .it-media img{width:100%; height:100%; object-fit:cover; display:block}
+.issue .it-media::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, transparent 40%, rgba(13,9,26,.9) 100%)}
+.issue .it-body{padding:12px 14px}
+.issue .it b{color:#fff; display:block}
+.issue .it span.it-desc{font-size:.86rem; color:#a9c2d1; display:block; margin-top:.2rem}
+details.cat{border:1px solid rgba(255,255,255,.12); border-radius:10px; margin:.6rem 0; background:rgba(255,255,255,.02)}
+details.cat summary{cursor:pointer; padding:.7rem 1rem; font-family:"Syncopate", sans-serif; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--amber)}
+details.cat .items{padding:0 1rem 1rem; display:flex; flex-direction:column; gap:8px}
+.xitem{display:grid; grid-template-columns:auto 1fr auto; gap:.8rem; align-items:start; padding:.6rem .7rem; border:1px solid rgba(255,255,255,.08); border-radius:8px; cursor:pointer}
+.xitem:hover{border-color:rgba(0,229,255,.5)}
+.xitem input{margin-top:.3rem; width:18px; height:18px; accent-color:var(--cyan)}
+.xitem .xn{font-weight:600; color:#fff}
+.xitem .xd{font-size:.85rem; color:#a9c2d1}
+.xitem .xs{font-family:"Share Tech Mono", monospace; font-size:.78rem; color:var(--cyan)}
+.xitem .xa{font-family:"Share Tech Mono", monospace; font-size:.75rem; color:var(--muted); text-align:right; white-space:nowrap}
+
+.example{border-left:3px solid var(--pink); padding:.6rem .9rem; margin:.8rem 0; background:rgba(255,47,160,.06); color:#f0d5e6; font-style:italic; font-size:.93rem}
+.counter{font-family:"Share Tech Mono", monospace; font-size:.75rem; color:var(--muted); text-align:right; margin-top:.25rem}
+.inline-actions{display:flex; gap:.5rem; flex-wrap:wrap; margin:.8rem 0 .2rem}
+
+/* review */
+.export-bar{display:flex; gap:.6rem; flex-wrap:wrap; margin:.2rem 0 1rem}
+.sheet-wrap{position:relative; width:100%; overflow:hidden; border-radius:6px; box-shadow:0 0 0 1px rgba(0,229,255,.3), 0 20px 60px rgba(0,0,0,.6)}
+.sheet-wrap .sheet{transform-origin:top left; position:absolute; top:0; left:0}
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; z-index:50;
+  background:#0d0a1d; border:1px solid var(--cyan); color:#fff; padding:.7rem 1.1rem; border-radius:10px; font-family:"Share Tech Mono", monospace; font-size:.9rem;
+  box-shadow:0 0 24px rgba(0,229,255,.35); transition:opacity .3s, transform .3s; pointer-events:none}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+#exportStage{position:fixed; left:-12000px; top:0; width:816px; z-index:-1}
+#printArea{display:none}
+
+@media (max-width:920px){
+  .shell{grid-template-columns:minmax(0,1fr); padding:16px 12px 50px}
+  .rail{position:static; min-width:0}
+  .slots.four{grid-template-columns:1fr}
+  .rail h3{display:none}
+  .rail ol{flex-direction:row; overflow-x:auto; padding-bottom:6px}
+  .rail button{flex-direction:column; gap:2px; width:auto; min-width:54px; padding:.35rem .4rem}
+  .rail .lbl{display:none}
+  .panel{padding:22px 18px}
+  .row{grid-template-columns:1fr auto}
+  .row .grade{grid-column:2; grid-row:1}
+  .row .ctrl{grid-column:1 / -1; justify-content:flex-end}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+
+/* =========================================================
+   CHARACTER SHEET (letter size, printer friendly)
+   ========================================================= */
+.sheet{width:816px; height:1056px; background:#fff; color:#1c1c1c; padding:22px; font-family:"Barlow", Arial, sans-serif; position:relative}
+.sheet *{box-sizing:border-box}
+.sh{border:1.5px solid #2b2b2b; height:100%; display:flex; flex-direction:column}
+.sh-top{display:flex; justify-content:space-between; align-items:center; height:30px; padding:0 10px 0 12px; border-bottom:1.5px solid #2b2b2b; flex:none}
+.sh-cs{font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; letter-spacing:.34em; font-size:11px}
+.sh-brand{font-family:"Barlow Condensed", Arial, sans-serif; font-weight:700; font-style:italic; font-size:20px; letter-spacing:.12em; color:#1c1c1c}
+.sh-brand small{font-size:11px; letter-spacing:.2em; font-style:normal; font-weight:600; margin-left:4px}
+.sh-id{display:grid; grid-template-columns:1fr 340px 82px 92px; height:60px; border-bottom:1.5px solid #2b2b2b; flex:none}
+.sh-lapd{display:flex; align-items:center; gap:14px; padding-left:12px; border-right:1.5px solid #2b2b2b}
+.sh-lapd .l{font-family:"Barlow Condensed", Arial, sans-serif; font-weight:300; font-size:42px; letter-spacing:.06em; color:#9a9a9a; line-height:1}
+.sh-lapd .p{font-family:"Barlow", Arial, sans-serif; font-weight:600; font-size:12px; letter-spacing:.04em; color:#555; padding-top:14px}
+.sh-ng{display:grid; grid-template-columns:72px 1fr; border-right:1.5px solid #2b2b2b}
+.sh-ng .k{font-weight:700; font-size:11px; display:flex; align-items:center; padding-left:8px}
+.sh-ng .k:first-of-type{border-bottom:1px dotted #777}
+.sh-ng .f{display:flex; align-items:center; padding:3px 8px 3px 4px}
+.sh-ng .f div{width:100%; height:22px; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-weight:700; font-size:12.5px; line-height:20px; padding:0 6px; white-space:nowrap; overflow:hidden}
+.sh-chk{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-right:1.5px solid #2b2b2b; font-family:"Barlow Condensed", Arial, sans-serif; font-size:10px; letter-spacing:.24em; font-weight:600}
+.sh-chk:last-child{border-right:0}
+.sh-chk i{width:20px; height:20px; border:1px solid #7a7a7a; font-style:normal; font-family:"Courier Prime", monospace; font-weight:700; font-size:16px; line-height:18px; text-align:center}
+
+.sh-row{display:grid; border-bottom:1.5px solid #2b2b2b; flex:none}
+.sh-row.two{grid-template-columns:1fr 1fr}
+.sh-row.two > .sec:first-child,.sh-row.two > .col:first-child{border-right:1.5px solid #2b2b2b}
+.sec{display:flex; flex-direction:column; min-height:0}
+.bar{background:#d3d3d3; height:22px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 8px;
+  font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:11px; letter-spacing:.3em; color:#222}
+.bar .r{letter-spacing:.2em; font-size:9.5px}
+.box{border:1px solid #8a8a8a; margin:5px 6px; background:#fff; font-family:"Courier Prime", monospace; font-size:11.5px; line-height:18px; overflow:hidden; padding:2px 6px 0; color:#111; white-space:pre-wrap; word-wrap:break-word}
+.lined{background-image:linear-gradient(to bottom, transparent 17px, #cfcfcf 17px, #cfcfcf 18px); background-size:100% 18px; background-repeat:repeat}
+.grow{flex:1}
+.yrs{display:flex; align-items:center; justify-content:space-between; background:#d3d3d3; height:26px; padding:0 6px 0 8px; border-top:1.5px solid #2b2b2b;
+  font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:11px; letter-spacing:.3em}
+.yrs .yb{width:44px; height:19px; background:#fff; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-weight:700; letter-spacing:0; font-size:12px; text-align:center; line-height:17px}
+.yrs .cat{letter-spacing:.12em; font-size:9.5px; color:#444; margin-left:auto; margin-right:8px}
+
+/* attributes & skills */
+.sh-attr{display:grid; grid-template-columns:repeat(4, 1fr); border-bottom:1.5px solid #2b2b2b; flex:none}
+.ac{display:grid; grid-template-columns:1fr 28px 28px; gap:4px; align-items:center; height:23px; padding:0 7px 0 8px; font-size:11.5px; border-right:1px solid #9a9a9a}
+.ac.c4{border-right:0}
+.ac.hd{height:18px; font-family:"Barlow Condensed", Arial, sans-serif; font-size:7.5px; font-weight:700; letter-spacing:.12em; color:#444; text-align:center; align-items:end; padding-bottom:1px}
+.ac.hd span:first-child{text-align:left}
+.ac.attrrow{font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.02em; border-top:1px solid #9a9a9a; border-bottom:1px solid #9a9a9a}
+.ac.sk{background:#ededed; border-bottom:1px dotted #9a9a9a}
+.ac.sk.last{border-bottom:0}
+.ac .m{height:18px; background:#fff; border:1px solid #8a8a8a; text-align:center; font-family:"Courier Prime", monospace; font-weight:700; font-size:12px; line-height:16px}
+.ac.title{grid-column:span 3; display:flex; background:#d3d3d3; font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:11px; letter-spacing:.3em; border-right:1px solid #9a9a9a; height:22px}
+.ac.drv{background:#ededed}
+.ac.blank{background:#fff}
+
+/* middle block */
+.sh-mid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-bottom:1.5px solid #2b2b2b; flex:1; min-height:0}
+.sh-mid > .col{display:flex; flex-direction:column; border-right:1.5px solid #2b2b2b; min-height:0}
+.sh-mid > .col:last-child{border-right:0}
+.armor{display:grid; grid-template-columns:minmax(0,1fr) 46px; gap:4px; padding:5px 6px; flex:none}
+.armor div{height:22px; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-weight:700; font-size:11px; line-height:20px; padding:0 5px; overflow:hidden; white-space:nowrap}
+.armor div:last-child{text-align:center}
+.sig{height:24px; margin:5px 6px; border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-size:11px; line-height:22px; padding:0 6px; white-space:nowrap; overflow:hidden; flex:none}
+.maxrow{display:flex; justify-content:space-between; align-items:center; background:#ececec; height:30px; padding:0 6px 0 8px; font-weight:700; font-size:11.5px; flex:none}
+.maxrow .mv{width:40px; height:22px; background:#fff; border:1px solid #8a8a8a; text-align:center; font-family:"Courier Prime", monospace; font-weight:700; font-size:14px; line-height:20px}
+.track{display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:3px; padding:5px 6px; flex:none}
+.track i{height:20px; border:1px solid #8a8a8a; background:#fff}
+.track i.off{background:#c9c9c9}
+.crit{margin:2px 6px 6px; border:1px solid #8a8a8a; flex:1; min-height:44px; position:relative}
+.crit span{position:absolute; top:3px; left:5px; font-family:"Barlow Condensed", Arial, sans-serif; font-size:8.5px; font-weight:600; letter-spacing:.2em}
+.crit::after{content:""; position:absolute; left:5px; right:5px; top:26px; border-top:1px solid #cfcfcf}
+
+/* weapons */
+.sh-weap{border-bottom:1.5px solid #2b2b2b; flex:none; padding-bottom:5px}
+.wgrid{display:grid; grid-template-columns:minmax(0,2.15fr) repeat(5, minmax(0,1fr))}
+.wgrid.hd{background:#d3d3d3; height:22px; align-items:center; gap:4px; padding:0 6px; font-family:"Barlow Condensed", Arial, sans-serif; font-weight:600; font-size:10px; letter-spacing:.24em}
+.wgrid.hd span{text-align:center}
+.wgrid.hd span:first-child{text-align:left; padding-left:2px; letter-spacing:.3em; font-size:11px}
+.wgrid.r{gap:4px; padding:4px 6px 0}
+.wgrid.r div{border:1px solid #8a8a8a; font-family:"Courier Prime", monospace; font-size:10.5px; padding:0 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center}
+.wgrid.r div:first-child{text-align:left; font-weight:700}
+
+/* points */
+.sh-pts{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1.5px solid #2b2b2b; flex:none}
+.sh-pts > div{border-right:1.5px solid #2b2b2b}
+.sh-pts > div:last-child{border-right:0}
+.ptsbox{display:grid; grid-template-columns:repeat(10, 1fr); gap:3px; padding:6px 6px 7px}
+.ptsbox i{height:20px; border:1px solid #8a8a8a; font-style:normal; font-family:"Courier Prime", monospace; font-weight:700; font-size:13px; line-height:18px; text-align:center}
+.sh-foot{height:24px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-family
