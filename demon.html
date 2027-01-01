@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demon: The Fallen · Character Creator | Ryan Holliman, PhD</title>
+<meta name="description" content="Guided Demon: The Fallen character creation for Therapeutic Applications of Tabletop Roleplaying Games.">
+
+<!-- Fonts (Fontsource via jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/700.css">
+
+<style>
+/* =========================================================
+   THEME: DEMON: THE FALLEN (Volcanic Obsidian, Ember & Bronze)
+   ========================================================= */
+:root{
+  --bg:#0c0706;
+  --panel:rgba(24,14,12,.91);
+  --line:rgba(249,115,22,.34);
+  --accent:#f97316;
+  --accent2:#ef4444;
+  --accent3:#fbbf24;
+  --text:#fdf3ec;
+  --muted:#b0978b;
+  --soft:#e5cfc4;
+  --ok:#4ade80;
+  --btn-text:#1b0903;
+  --input-bg:rgba(10,5,4,.66);
+  --card:rgba(255,255,255,.034);
+  --card-line:rgba(255,255,255,.13);
+  --sel-bg:rgba(249,115,22,.12);
+  --opt-bg:#1c100d;
+  --font-head:"Cinzel", Georgia, serif;
+  --font-sub:"Oswald", Impact, sans-serif;
+  --font-body:"Barlow", system-ui, sans-serif;
+  --font-mono:"Share Tech Mono", monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.55}
+a{color:var(--accent)}
+button{font:inherit}
+
+/* Shattered Seal & Rising Embers Backdrop */
+.bgfx{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 108%, rgba(239,68,68,.26), transparent 54%),
+    radial-gradient(ellipse at 85% 12%, rgba(249,115,22,.18), transparent 48%),
+    radial-gradient(ellipse at 14% 24%, rgba(251,191,36,.10), transparent 46%),
+    var(--bg);}
+.bgfx::before{content:""; position:absolute; right:-110px; top:-110px; width:560px; height:560px; opacity:.18;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23f97316' stroke-width='1.2'%3E%3Ccircle cx='200' cy='200' r='176'/%3E%3Ccircle cx='200' cy='200' r='146' stroke-dasharray='8 5' stroke='%23fbbf24'/%3E%3Cpolygon points='200,32 246,154 368,200 246,246 200,368 154,246 32,200 154,154' stroke-opacity='.6'/%3E%3Cline x1='65' y1='90' x2='210' y2='215' stroke='%23ef4444' stroke-width='2' stroke-opacity='.55'/%3E%3Cline x1='210' y1='215' x2='330' y2='295' stroke='%23ef4444' stroke-width='1.5' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;}
+.bgfx::after{content:""; position:absolute; inset:0; opacity:.38;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg%3E%3Ccircle cx='22' cy='98' r='1.4' fill='%23f97316' opacity='.75'/%3E%3Ccircle cx='78' cy='44' r='1.1' fill='%23fbbf24' opacity='.65'/%3E%3Ccircle cx='106' cy='86' r='1.5' fill='%23ef4444' opacity='.7'/%3E%3Ccircle cx='48' cy='18' r='.9' fill='%23fde68a' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");}
+
+/* Topbar */
+.topbar{position:relative; z-index:2; display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  padding:1rem 1.5rem; border-bottom:1px solid var(--line); background:rgba(12,7,6,.82);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.back{font-family:var(--font-mono); text-decoration:none; color:var(--muted); font-size:.9rem}
+.back:hover{color:var(--accent3)}
+.brand{flex:1; min-width:240px}
+.brand h1{margin:0; font-family:var(--font-head); font-weight:700; font-size:1.42rem; letter-spacing:.12em;
+  background:linear-gradient(90deg, #fff 0%, #fed7aa 45%, #fb923c 78%, #ef4444 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent}
+.brand p{margin:0; font-family:var(--font-mono); font-size:.78rem; color:var(--accent3); letter-spacing:.1em; text-transform:uppercase}
+.tools{display:flex; gap:.5rem; flex-wrap:wrap}
+
+/* Buttons & Inputs */
+.btn{font-family:var(--font-mono); font-size:.88rem; letter-spacing:.03em; border:1px solid var(--accent);
+  background:transparent; color:var(--accent); padding:.48rem .92rem; border-radius:7px; cursor:pointer;
+  transition:background .2s, box-shadow .2s, color .2s}
+.btn:hover{background:rgba(249,115,22,.15); box-shadow:0 0 14px rgba(249,115,22,.32)}
+.btn.primary{background:linear-gradient(135deg, #f97316 0%, #dc2626 100%); border-color:#fdba74; color:#fff; font-weight:700}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.pink{border-color:var(--accent3); color:var(--accent3)}
+.btn.pink:hover{background:rgba(251,191,36,.14); box-shadow:0 0 14px rgba(251,191,36,.28)}
+.btn.ghost{border-color:var(--card-line); color:var(--muted)}
+.btn.small{padding:.28rem .6rem; font-size:.79rem}
+.btn:disabled{opacity:.35; cursor:not-allowed; box-shadow:none; background:transparent}
+.btn:focus-visible,.choice:focus-visible,.rail button:focus-visible,.tile:focus-visible,.spec:focus-visible{outline:2px solid var(--accent3); outline-offset:2px}
+
+input[type=text], input[type=number], textarea, select{width:100%; font:inherit; color:var(--text);
+  background:var(--input-bg); border:1px solid rgba(249,115,22,.36); border-radius:7px; padding:.58rem .75rem}
+textarea{min-height:92px; resize:vertical}
+select{cursor:pointer}
+select option{background:var(--opt-bg); color:var(--text)}
+input:focus, textarea:focus, select:focus{outline:none; border-color:var(--accent3); box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+label.fl{display:block; font-family:var(--font-mono); font-size:.8rem; color:var(--accent3); letter-spacing:.07em; text-transform:uppercase; margin:1.05rem 0 .32rem}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:0 16px}
+
+/* Shell & Rail */
+.shell{position:relative; z-index:1; display:grid; grid-template-columns:245px minmax(0,1fr); gap:26px; max-width:1280px; margin:0 auto; padding:24px 20px 60px}
+main{min-width:0}
+.rail{position:sticky; top:16px; align-self:start}
+.rail h3{font-family:var(--font-mono); font-weight:400; font-size:.76rem; color:var(--muted); letter-spacing:.18em; margin:0 0 .6rem .3rem}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.rail button{width:100%; display:flex; align-items:center; gap:.6rem; text-align:left; background:transparent; border:1px solid transparent; border-radius:7px; padding:.38rem .55rem; color:var(--muted); cursor:pointer}
+.rail button:hover{background:var(--card); color:var(--text)}
+.rail button.cur{border-color:var(--line); background:var(--sel-bg); color:#fff}
+.rail .n{font-family:var(--font-mono); font-size:.8rem; color:var(--accent); width:1.4rem}
+.rail .lbl{flex:1; font-size:.91rem}
+.rail .st{width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:.65rem; border:1px solid var(--card-line); color:transparent; flex:none}
+.rail .st.done{background:var(--ok); border-color:var(--ok); color:#041a0b}
+.rail .st.warn{background:var(--accent3); border-color:var(--accent3); color:#1f1300}
+
+/* Dossier & Panel */
+.dossier{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:center; font-family:var(--font-mono); font-size:.84rem;
+  padding:.68rem 1rem; margin-bottom:14px; border:1px solid var(--line); border-radius:9px; background:rgba(12,7,6,.74)}
+.dossier .who{font-family:var(--font-head); font-weight:700; font-size:.88rem; letter-spacing:.08em; color:#fff}
+.dossier .k{color:var(--muted)}
+.dossier .v{color:var(--accent3)}
+.dossier .sep{flex:1}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px 28px 28px;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.eyebrow{font-family:var(--font-mono); color:var(--accent); font-size:.8rem; letter-spacing:.15em; margin:0 0 .25rem}
+.panel h2{margin:0 0 .55rem; font-family:var(--font-head); font-weight:700; font-size:1.5rem; letter-spacing:.08em; text-transform:uppercase; color:#fff6ef; text-shadow:0 0 16px rgba(249,115,22,.34)}
+.lead{color:var(--soft); max-width:74ch; margin:.2rem 0 1rem}
+.panel h4{font-family:var(--font-head); font-size:.86rem; letter-spacing:.13em; text-transform:uppercase; color:var(--accent3); margin:1.45rem 0 .6rem}
+.stepnav{display:flex; justify-content:space-between; gap:1rem; margin-top:18px}
+
+/* Messages */
+.msgs{display:flex; flex-direction:column; gap:.4rem; margin:0 0 1rem}
+.msg{padding:.55rem .85rem; border-radius:7px; font-size:.92rem; border-left:3px solid}
+.msg.warn{border-color:var(--accent3); background:rgba(251,191,36,.1); color:#fef0c7}
+.msg.err{border-color:var(--accent2); background:rgba(239,68,68,.13); color:#fecaca}
+.msg.ok{border-color:var(--ok); background:rgba(74,222,128,.09); color:#dcfce7}
+.msg.info{border-color:var(--accent); background:rgba(249,115,22,.11); color:#ffedd5}
+
+/* Choice Cards & Dual Image Slots */
+.choice-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(262px,1fr)); gap:15px}
+.choice-grid.two{grid-template-columns:repeat(auto-fill, minmax(320px,1fr))}
+.choice{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer;
+  background:var(--card); border:1px solid var(--card-line); border-radius:11px; padding:15px;
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .2s}
+.choice:hover{border-color:rgba(249,115,22,.65); transform:translateY(-2px)}
+.choice.sel{border-color:var(--accent3); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent3), 0 0 24px rgba(249,115,22,.26)}
+.choice.sel::after{content:"✓ CHOSEN"; position:absolute; top:10px; right:10px; z-index:4;
+  font-family:var(--font-mono); font-size:.7rem; color:var(--accent3);
+  background:rgba(12,7,6,.9); border:1px solid var(--accent3); border-radius:999px; padding:.16rem .52rem}
+.choice .ttl{display:block; font-family:var(--font-head); font-weight:700; font-size:1.02rem; letter-spacing:.06em; color:#fff; margin-bottom:.12rem; padding-right:5rem}
+.choice .sub{display:block; font-family:var(--font-mono); font-size:.76rem; color:var(--accent); margin-bottom:.45rem}
+.choice .body{display:block; font-size:.91rem; color:var(--soft)}
+
+.choice.has-img{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.choice.has-img .ttl{padding-right:0}
+.choice-media{position:relative; display:block; width:100%; aspect-ratio:16 / 10; overflow:hidden;
+  background:#160c0a; border-bottom:1px solid rgba(249,115,22,.28); flex:none}
+.choice-media.dual{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(249,115,22,.34); aspect-ratio:8 / 5}
+.choice-media-pane{position:relative; display:block; width:100%; height:100%; min-height:0; overflow:hidden; background:#160c0a}
+.choice-media img{width:100%; height:100%; object-fit:cover; display:block;
+  filter:contrast(1.06) saturate(1.04) brightness(.94); transition:transform .38s ease, filter .38s ease}
+.choice:hover .choice-media img{transform:scale(1.04); filter:contrast(1.1) saturate(1.14) brightness(1)}
+.choice-media::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(180deg, rgba(12,7,6,.04) 0%, rgba(12,7,6,.2) 60%, rgba(24,14,12,.93) 100%)}
+.choice-content{display:block; padding:13px 15px 14px; flex:1}
+
+/* Scene Banner */
+.step-banner{position:relative; width:100%; height:168px; border-radius:11px; overflow:hidden;
+  border:1px solid var(--line); margin:.2rem 0 1.2rem; background:#160c0a; box-shadow:0 12px 30px rgba(0,0,0,.52)}
+.step-banner img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.06) saturate(1.05)}
+.step-banner::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(12,7,6,.82) 0%, rgba(12,7,6,.2) 50%, rgba(12,7,6,.74) 100%),
+    linear-gradient(180deg, transparent 42%, rgba(24,14,12,.94) 100%)}
+.step-banner-cap{position:absolute; bottom:9px; left:13px; z-index:2;
+  font-family:var(--font-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent3); text-shadow:0 1px 8px #000}
+
+.slot-path-tag{position:absolute; bottom:6px; left:6px; right:6px; z-index:3;
+  font-family:var(--font-mono); font-size:.63rem; color:#fef0c7; text-align:center;
+  background:rgba(12,7,6,.92); border:1px solid rgba(251,191,36,.7); border-radius:5px;
+  padding:.14rem .35rem; pointer-events:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* Chips, Pools & Grids */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem}
+.chip{font-family:var(--font-mono); font-size:.73rem; padding:.12rem .5rem; border-radius:20px; border:1px solid var(--card-line); color:var(--soft)}
+.chip.c{border-color:rgba(249,115,22,.55); color:#fed7aa}
+.chip.a{border-color:rgba(251,191,36,.6); color:var(--accent3)}
+.chip.ok{border-color:rgba(74,222,128,.6); color:#86efac}
+.chip.p{border-color:rgba(239,68,68,.65); color:#fca5a5}
+
+.pool{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.72rem 1rem; border:1px dashed rgba(249,115,22,.48); border-radius:9px; margin:.4rem 0 1rem; background:rgba(0,0,0,.36)}
+.pool .big{font-family:var(--font-mono); font-size:1.75rem; color:var(--accent3); line-height:1}
+.pool .big.over{color:var(--accent2)}
+.pool .of{font-family:var(--font-mono); color:var(--muted); font-size:.88rem}
+
+.hgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:.6rem}
+.hcol{border:1px solid var(--card-line); border-radius:9px; padding:12px; background:var(--card)}
+.hcol h5{margin:0 0 .35rem; font-family:var(--font-head); text-transform:uppercase; letter-spacing:.09em; color:var(--accent3); font-size:.94rem; display:flex; justify-content:space-between; align-items:center}
+.prio-bar{display:flex; gap:4px; margin-bottom:.65rem}
+.prio-bar button{flex:1; font-family:var(--font-mono); font-size:.73rem; padding:.26rem .3rem; border-radius:6px; border:1px solid var(--card-line); background:rgba(0,0,0,.3); color:var(--muted); cursor:pointer}
+.prio-bar button.on{border-color:var(--accent3); background:rgba(251,191,36,.16); color:#fff; font-weight:700}
+.hrow{display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.28rem 0; border-bottom:1px dashed rgba(255,255,255,.08)}
+.hrow:last-child{border-bottom:0}
+.hrow span small{display:block; color:var(--muted); font-size:.75rem; line-height:1.2}
+
+.dotpick{display:inline-flex; gap:4px; align-items:center; flex:none}
+.dotpick button{width:19px; height:19px; border-radius:50%; border:1.8px solid rgba(253,186,116,.55); background:transparent; cursor:pointer; padding:0; transition:transform .12s}
+.dotpick button.on{background:var(--accent); border-color:var(--accent)}
+.dotpick button.freebie{background:var(--accent3); border-color:var(--accent3)}
+.dotpick button.locked{background:rgba(251,191,36,.45); border-color:var(--accent3); cursor:default}
+.dotpick button:not(:disabled):hover{border-color:#fff; transform:scale(1.1)}
+.dotpick button:disabled{opacity:.25; cursor:not-allowed}
+.dotpick button.zero{border-radius:4px; width:19px; border-style:dashed; border-color:rgba(255,255,255,.28); color:var(--muted); font-size:.66rem; font-family:var(--font-mono)}
+
+.rows{display:flex; flex-direction:column; gap:8px}
+.row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; padding:11px 14px; border:1px solid var(--card-line); border-radius:9px; background:var(--card)}
+.row.key{border-color:rgba(251,191,36,.55); background:rgba(251,191,36,.06)}
+.row .nm{font-weight:700; color:#fff}
+.row .nm small{font-weight:400; color:var(--accent3); margin-left:.45rem; font-family:var(--font-mono); font-size:.75rem}
+.row .ds{font-size:.85rem; color:var(--soft); margin-top:.1rem}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:12px; margin:1rem 0}
+.stat{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:rgba(0,0,0,.38)}
+.stat .t{font-family:var(--font-head); font-size:.76rem; letter-spacing:.12em; color:var(--accent3); text-transform:uppercase}
+.stat .n{font-family:var(--font-mono); font-size:2.35rem; line-height:1.15; color:#fff}
+
+.slot{border:1px solid var(--card-line); border-radius:10px; padding:13px; background:var(--card); display:flex; flex-direction:column; gap:.55rem}
+.slot.filled{border-color:rgba(249,115,22,.6)}
+.slot-head{display:flex; justify-content:space-between; font-family:var(--font-head); font-size:.74rem; letter-spacing:.12em; color:var(--accent3); text-transform:uppercase}
+.slot-head .dt{font-family:var(--font-mono); color:var(--accent); font-size:.82rem}
+.slot-main{display:flex; gap:.8rem; align-items:flex-start; min-height:54px}
+.die-face{flex:none; width:46px; height:46px; border-radius:8px; border:1.5px solid var(--accent); display:grid; place-items:center; font-family:var(--font-mono); font-size:1.35rem; color:#fff; background:rgba(249,115,22,.13)}
+.die-face.rolling{animation:shake .12s linear infinite; border-color:var(--accent3)}
+@keyframes shake{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+.slot-text{font-size:.92rem}
+.slot-ctrl{display:flex; gap:.5rem; align-items:center}
+.slot-ctrl .btn{white-space:nowrap; flex:none}
+.slot-ctrl select{padding:.4rem .5rem; font-size:.84rem}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(185px,1fr)); gap:8px}
+.tile{display:flex; gap:.55rem; align-items:center; text-align:left; cursor:pointer; color:var(--text); background:var(--card); border:1px solid var(--card-line); border-radius:9px; padding:.52rem .75rem; font-size:.88rem}
+.tile:hover{border-color:rgba(249,115,22,.6)}
+.tile.sel{border-color:var(--accent3); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent3)}
+.tile .no{font-family:var(--font-mono); color:var(--accent3); font-size:.78rem}
+
+.spec-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(245px,1fr)); gap:10px}
+.spec{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer; border:1px solid var(--card-line); border-radius:9px; padding:11px 13px; background:var(--card)}
+.spec:hover{border-color:rgba(249,115,22,.6)}
+.spec.sel{border-color:var(--accent3); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent3)}
+.spec .sn{font-weight:700; color:#fff; display:flex; gap:.45rem; align-items:center; flex-wrap:wrap}
+.spec .sd{display:block; font-size:.85rem; color:var(--soft); margin-top:.22rem}
+.spec .sug{font-family:var(--font-mono); font-size:.68rem; color:var(--accent3); border:1px solid rgba(251,191,36,.55); border-radius:4px; padding:0 .4rem}
+.spec .sug.hi{color:#fca5a5; border-color:rgba(239,68,68,.55)}
+
+.list-edit{display:flex; flex-direction:column; gap:8px}
+.list-edit .li{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 74px auto; gap:8px; align-items:center}
+
+.example{border-left:3px solid var(--accent); padding:.55rem .9rem; margin:.75rem 0; background:rgba(249,115,22,.08); color:var(--soft); font-style:italic; font-size:.92rem}
+.counter{font-family:var(--font-mono); font-size:.74rem; color:var(--muted); text-align:right; margin-top:.22rem}
+.inline-actions{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.75rem 0 .35rem}
+
+.export-bar{display:flex; gap:.6rem; flex-wrap:wrap; margin:.2rem 0 1rem}
+.sheet-wrap{position:relative; width:100%; overflow:hidden; border-radius:6px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.6)}
+.sheet-wrap .sheet{transform-origin:top left; position:absolute; top:0; left:0}
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; z-index:50; background:#1c100d; border:1px solid var(--accent3); color:#fff; padding:.68rem 1.1rem; border-radius:9px; font-family:var(--font-mono); font-size:.88rem; transition:opacity .3s, transform .3s; pointer-events:none; max-width:90vw}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+#exportStage{position:fixed; left:-12000px; top:0; width:816px; z-index:-1}
+#printArea{display:none}
+.credit{max-width:1280px; margin:0 auto; padding:0 20px 30px; position:relative; z-index:1; font-size:.76rem; color:var(--muted); font-family:var(--font-mono)}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr); padding:16px 12px 50px}
+  .rail{position:static}
+  .rail h3{display:none}
+  .rail ol{flex-direction:row; overflow-x:auto; padding-bottom:6px}
+  .rail button{flex-direction:column; gap:2px; width:auto; min-width:54px; padding:.35rem .4rem}
+  .rail .lbl{display:none}
+  .panel{padding:20px 16px}
+  .hgrid{grid-template-columns:1fr}
+  .list-edit .li{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none !important; transition:none !important} }
+
+/* =========================================================
+   PRINTABLE DEMON: THE FALLEN SHEET (US Letter 816x1056)
+   ========================================================= */
+.sheet{width:816px; height:1056px; background:#fff; color:#1c1310; padding:18px; font-family:"Barlow", Arial, sans-serif; position:relative}
+.sheet *{box-sizing:border-box}
+.sheet .fit{overflow:hidden; white-space:pre-wrap; word-wrap:break-word}
+.sheet .one{white-space:nowrap; overflow:hidden}
+.dsheet .sh{border:2px solid #2b1812; height:100%; display:flex; flex-direction:column}
+.dsheet .top{display:flex; justify-content:space-between; align-items:center; padding:5px 12px; border-bottom:2px solid #2b1812; background:#faf5f2; flex:none}
+.dsheet .top .t{font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:21px; letter-spacing:.1em; color:#24110b}
+.dsheet .top .t small{font-family:"Barlow Condensed", sans-serif; font-size:11px; letter-spacing:.26em; margin-left:8px; color:#9a3412}
+.dsheet .top .s{font-family:"Barlow Condensed", sans-serif; font-size:10px; font-weight:600; letter-spacing:.24em; color:#555}
+.dsheet .id{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:3px 12px; padding:5px 12px 6px; border-bottom:1.8px solid #2b1812; flex:none}
+.dsheet .lbl{font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:#6b4437}
+.dsheet .f{font-family:"Courier Prime", monospace; font-size:10.8px; font-weight:700; border-bottom:1px solid #b5a199; min-height:15px; line-height:15px; color:#111}
+.dsheet .sec{font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:10.2px; letter-spacing:.25em; text-align:center; background:#2b1812; color:#fff; padding:2px 0; flex:none}
+.dsheet .tri{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 14px; padding:4px 12px 5px; border-bottom:1.5px solid #2b1812; flex:none}
+.dsheet .tri h6{margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:9.5px; letter-spacing:.22em; text-align:center; color:#4a2518; border-bottom:1px solid #e5dad5}
+.dsheet .tr{display:flex; justify-content:space-between; align-items:center; font-size:10.1px; line-height:14.8px}
+.dsheet .d{display:inline-flex; gap:2px; flex:none}
+.dsheet .d i{width:8.5px; height:8.5px; border-radius:50%; border:1.2px solid #2b1812; display:inline-block}
+.dsheet .d i.on{background:#2b1812}
+.dsheet .virtbar{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding:4px 12px; border-bottom:1.5px solid #2b1812; background:#fcf9f7; flex:none}
+.dsheet .bottom{display:grid; grid-template-columns:1.05fr 1fr 1.05fr; flex:1; min-height:0}
+.dsheet .bcol{border-right:1.5px solid #2b1812; padding:5px 9px; display:flex; flex-direction:column; gap:5px; min-height:0}
+.dsheet .bcol:last-child{border-right:0}
+.dsheet .bcol h6{margin:0; font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:9.3px; letter-spacing:.16em; color:#2b1812; border-bottom:1.2px solid #2b1812; padding-bottom:1px}
+.dsheet .trow{display:flex; gap:2.5px; flex-wrap:wrap; justify-content:center; margin-top:2px}
+.dsheet .trow i{width:12px; height:12px; border:1.2px solid #2b1812; display:inline-block}
+.dsheet .trow i.rnd{border-radius:50%}
+.dsheet .trow i.on{background:#2b1812}
+.dsheet .txt{font-family:"Courier Prime", monospace; font-size:9.6px; line-height:13.2px; color:#111; white-space:pre-wrap}
+.dsheet .hlth{display:flex; flex-direction:column; gap:1.5px; font-size:9.6px}
+.dsheet .hlth div{display:grid; grid-template-columns:1fr 32px 14px; align-items:center; border-bottom:1px dotted #ccc; line-height:14px}
+.dsheet .hlth b{width:11px; height:11px; border:1.1px solid #2b1812; display:inline-block}
+.dsheet .foot{height:18px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; border-top:1.8px solid #2b1812; background:#faf5f2; font-family:"Barlow Condensed", sans-serif; font-size:8.3px; font-weight:600; letter-spacing:.2em; color:#444; flex:none}
+
+@page{size:letter; margin:0}
+@media print{
+  body{background:#fff}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important}
+  #printArea .sheet{width:8.5in; height:11in; break-after:page}
+}
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="index.html">← All systems</a>
+  <div class="brand">
+    <h1>Demon: The Fallen</h1>
+    <p>Covenant Chronicle · Faith, Memory &amp; Second Chances</p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn small ghost" data-act="saveJson">Save file</button>
+    <button type="button" class="btn small ghost" data-act="loadJson">Load file</button>
+    <button type="button" class="btn small pink" data-act="reset">Start over</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Character creation steps">
+    <h3>// COVENANT PATH</h3>
+    <ol id="rail"></ol>
+  </nav>
+  <main>
+    <div class="dossier" id="dossier" aria-live="polite"></div>
+    <section class="panel" id="panel"></section>
+    <nav class="stepnav" id="stepnav"></nav>
+  </main>
+</div>
+
+<p class="credit">Demon: The Fallen is property of Paradox Interactive / White Wolf Publishing. Plain-language summaries are adapted for classroom character creation; consult the core rulebook for complete Lore, Visage, and Pact rules.</p>
+
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+<div id="exportStage" aria-hidden="true"></div>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   IMAGE SLOTS CONFIGURATION (Drop files into images/demon/)
+   Append ?slots=1 to the URL to display filename badges on every slot.
+   ========================================================= */
+const SHOW_IMAGE_SLOT_PATHS = new URLSearchParams(window.location.search).get('slots') === '1';
+
+const DF = [
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80'
+];
+const DM = [
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80'
+];
+
+function dualSlot(prefix, labelBase, idx, accent){
+  return [
+    {local:`images/demon/${prefix}-1.jpg`, web:DF[idx % DF.length], label:`${labelBase} // A`, accent:accent||'amber', fig:'f', pos:'center 18%'},
+    {local:`images/demon/${prefix}-2.jpg`, web:DM[idx % DM.length], label:`${labelBase} // B`, accent:accent||'fire',  fig:'m', pos:'center 18%'}
+  ];
+}
+
+const IMAGE_SLOTS = {
+  house: {
+    devils:      dualSlot('house-devils',      'DEVILS // NAMARU',       0, 'gold'),
+    scourges:    dualSlot('house-scourges',    'SCOURGES // ASHARU',     1, 'amber'),
+    malefactors: dualSlot('house-malefactors', 'MALEFACTORS // ANNUNAKI',2, 'amber'),
+    fiends:      dualSlot('house-fiends',      'FIENDS // NEBERU',       3, 'fire'),
+    defilers:    dualSlot('house-defilers',    'DEFILERS // LAMMASU',    4, 'gold'),
+    slayers:     dualSlot('house-slayers',     'SLAYERS // HALAKU',      5, 'fire'),
+    devourers:   dualSlot('house-devourers',   'DEVOURERS // RABISU',    6, 'amber')
+  },
+  faction: {
+    faustians:   dualSlot('faction-faustians',   'FAUSTIANS',   0, 'fire'),
+    cryptics:    dualSlot('faction-cryptics',    'CRYPTICS',    1, 'gold'),
+    luciferans:  dualSlot('faction-luciferans',  'LUCIFERANS',  2, 'amber'),
+    ravens:      dualSlot('faction-ravens',      'RAVENS',      3, 'fire'),
+    reconcilers: dualSlot('faction-reconcilers', 'RECONCILERS', 4, 'gold')
+  },
+  banners: {
+    concept:  {local:'images/demon/banner-escape.jpg', web:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80', label:'SHATTERED ABYSS // WAKING INSIDE A MORTAL LIFE',       pos:'center 45%'},
+    visage:   {local:'images/demon/banner-visage.jpg', web:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80', label:'APOCALYPTIC VISAGE // CELESTIAL GLORY & ABYSSAL SCARS', pos:'center 45%'},
+    identity: {local:'images/demon/banner-host.jpg',   web:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80', label:'TWO MEMORIES, ONE HEART // MORTAL HOST & TRUE NAME',    pos:'center 45%'}
+  }
+};
+
+function demonSvg(label, accent, fig){
+  const pal = {amber:{a:'#f97316',b:'#2b1309'}, fire:{a:'#ef4444',b:'#2b0b0b'}, gold:{a:'#fbbf24',b:'#291e0a'}}[accent] || {a:'#f97316',b:'#2b1309'};
+  const safe = String(label || 'FALLEN ARCHIVE').replace(/[<>&"']/g, '');
+  if(fig === 'f' || fig === 'm'){
+    const wings = `<path d="M92 170 C40 120 26 190 54 255 M228 170 C280 120 294 190 266 255" fill="none" stroke="${pal.a}" stroke-opacity="0.38" stroke-width="2"/>`;
+    const bust = fig === 'f'
+      ? `${wings}<path d="M160 56 C118 56 96 90 98 136 C100 166 90 190 82 206 L124 206 C130 186 138 176 160 176 C182 176 190 186 196 206 L238 206 C230 190 220 166 222 136 C224 90 202 56 160 56 Z" fill="${pal.a}" fill-opacity="0.22"/><ellipse cx="160" cy="122" rx="34" ry="42" fill="#160c0a" stroke="${pal.a}" stroke-opacity="0.6" stroke-width="2"/><path d="M60 365 C68 258 110 230 160 230 C210 230 252 258 260 365 Z" fill="#160c0a" stroke="${pal.a}" stroke-opacity="0.5" stroke-width="2"/>`
+      : `${wings}<rect x="124" y="80" width="72" height="86" rx="34" fill="#160c0a" stroke="${pal.a}" stroke-opacity="0.6" stroke-width="2"/><path d="M44 365 C54 250 98 222 160 222 C222 222 266 250 276 365 Z" fill="#160c0a" stroke="${pal.a}" stroke-opacity="0.5" stroke-width="2"/>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.b}"/><stop offset="100%" stop-color="#0c0706"/></linearGradient></defs><rect width="320" height="400" fill="url(#g)"/>${bust}<text x="160" y="382" text-anchor="middle" fill="${pal.a}" font-family="monospace" font-size="13" letter-spacing="2">${safe}</text></svg>`).replace(/'/g,'%27');
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.b}"/><stop offset="100%" stop-color="#0c0706"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><circle cx="320" cy="175" r="95" fill="none" stroke="${pal.a}" stroke-opacity="0.35" stroke-dasharray="6 4"/><text x="28" y="346" fill="${pal.a}" font-family="monospace" font-size="15" letter-spacing="3">${safe}</text></svg>`).replace(/'/g,'%27');
+}
+
+window.handleSlotImgError = function(img){
+  const st = img.dataset.fbStage || '0';
+  if(st === '0' && img.dataset.web){ img.dataset.fbStage = '1'; img.src = img.dataset.web; }
+  else if(st !== '2'){ img.dataset.fbStage = '2'; img.onerror = null; img.src = demonSvg(img.dataset.label, img.dataset.accent, img.dataset.fig); }
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum = o => Object.values(o||{}).reduce((a,b)=>a+(+b||0), 0);
+const rollDie = n => 1 + Math.floor(Math.random()*n);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+function slotImgTag(s, defPos){
+  const src = s.local || s.web, web = s.local ? (s.web || '') : '';
+  const tag = SHOW_IMAGE_SLOT_PATHS && s.local ? `<span class="slot-path-tag">${esc(s.local)}</span>` : '';
+  return `<img src="${esc(src)}" data-web="${esc(web)}" data-label="${esc(s.label||'')}" data-accent="${esc(s.accent||'amber')}" data-fig="${esc(s.fig||'')}" alt="${esc(s.label||'')}" loading="lazy" style="object-position:${esc(s.pos||defPos||'center 20%')}" onerror="handleSlotImgError(this)">${tag}`;
+}
+function choiceMediaHTML(cfg){
+  if(!cfg) return '';
+  if(Array.isArray(cfg)){
+    const v = cfg.filter(x => x && (x.local || x.web));
+    return v.length ? `<span class="choice-media dual">${v.slice(0,2).map(x=>`<span class="choice-media-pane">${slotImgTag(x, 'center 18%')}</span>`).join('')}</span>` : '';
+  }
+  return (cfg.local || cfg.web) ? `<span class="choice-media">${slotImgTag(cfg, 'center 40%')}</span>` : '';
+}
+function stepBannerHTML(stepId){
+  const cfg = IMAGE_SLOTS.banners && IMAGE_SLOTS.banners[stepId];
+  return (cfg && (cfg.local || cfg.web)) ? `<div class="step-banner">${slotImgTag(cfg, 'center 45%')}${cfg.label?`<span class="step-banner-cap">${esc(cfg.label)}</span>`:''}</div>` : '';
+}
+
+/* =========================================================
+   DEMON: THE FALLEN GAME DATA
+   ========================================================= */
+const HOUSES = [
+  {id:'devils',      name:'Devils (Namaru)',       sub:'First House · Heralds of Dawn',       torment:4, primaryLore:'radiance',  lores:['celestials','flames','radiance'],   desc:'Once the luminous voice and standard-bearers of Creation, gifted in inspiration, presence, and living fire.'},
+  {id:'scourges',    name:'Scourges (Asharu)',     sub:'Second House · Breath & Lifegivers',  torment:3, primaryLore:'awakening', lores:['winds','awakening','firmament'],    desc:'Guardians of the Winds and mortal vitality—healers and watchers who feel humanity\'s pain most acutely.'},
+  {id:'malefactors', name:'Malefactors (Annunaki)',sub:'Third House · Shapers of Earth',      torment:3, primaryLore:'forge',     lores:['earth','forge','paths'],            desc:'Master smiths and builders who shaped mountains, stone, and wondrous relics with patient endurance.'},
+  {id:'fiends',      name:'Fiends (Neberu)',       sub:'Fourth House · Seers of Fate',        torment:4, primaryLore:'patterns',  lores:['light','patterns','portals'],       desc:'Astronomers of cosmic tapestry who read probability, bend light, and step through thresholds in space.'},
+  {id:'defilers',    name:'Defilers (Lammasu)',    sub:'Fifth House · Muses of the Deep',     torment:3, primaryLore:'longing',   lores:['longing','storms','transfiguration'],desc:'Tide-singers and muses who stirred awe, longing, and artistic wonder within the earliest human hearts.'},
+  {id:'slayers',     name:'Slayers (Halaku)',      sub:'Sixth House · Shepherds of Silence',  torment:4, primaryLore:'realms',    lores:['death','realms','spirit'],          desc:'Solemn psychopomps and wardens of transition who guided departing souls gently across the veil.'},
+  {id:'devourers',   name:'Devourers (Rabisu)',    sub:'Seventh House · Wardens of the Wild', torment:4, primaryLore:'beast',     lores:['beast','flesh','wild'],             desc:'Fierce stewards of untamed nature, apex beasts, and the living resilience of flesh and forest.'}
+];
+
+const FACTIONS = [
+  {id:'reconcilers', name:'Reconcilers', sub:'Seekers of Healing & Redemption',  desc:'You hope to mend a broken world, lower your Torment, and earn forgiveness alongside humanity rather than ruling over it.'},
+  {id:'cryptics',    name:'Cryptics',    sub:'Investigators of the Great Mystery',desc:'Before taking sides, you want the truth: why did the Creator vanish, what cracked the Abyss, and where is Lucifer?'},
+  {id:'luciferans',  name:'Luciferans',  sub:'Loyalists of the Morning Star',     desc:'You still believe the rebellion was fought for human potential—and search for your missing commander to finish the work.'},
+  {id:'faustians',   name:'Faustians',   sub:'Architects of Mortal Faith',        desc:'You forge mutual pacts with ambitious mortals, believing human Faith is the only power strong enough to reshape Earth.'},
+  {id:'ravens',      name:'Ravens',      sub:'Pragmatic Survivors',               desc:'Ideology burned the world once already; you focus on protecting your immediate circle and living fully in the second chance you were given.'}
+];
+
+const ARCHETYPES = ['Architect','Caregiver','Judge','Loner','Martyr','Mediator','Penitent','Protector','Rebel','Seeker','Survivor','Visionary'];
+
+const ATTRS = [
+  {g:'Physical', id:'phys', items:[['strength','Strength','Raw physical might.'],['dexterity','Dexterity','Precision, speed, grace.'],['stamina','Stamina','Endurance & resilience.']]},
+  {g:'Social',   id:'soc',  items:[['charisma','Charisma','Inspiring presence.'],['manipulation','Manipulation','Persuasion & leverage.'],['appearance','Appearance','Bearing & mortal poise.']]},
+  {g:'Mental',   id:'ment', items:[['perception','Perception','Spotting unseen truth.'],['intelligence','Intelligence','Memory & analysis.'],['wits','Wits','Composure in crisis.']]}
+];
+
+const ABILS = [
+  {g:'Talents',    id:'tal', items:['Alertness','Athletics','Awareness','Brawl','Dodge','Empathy','Expression','Intimidation','Leadership','Streetwise','Subterfuge']},
+  {g:'Skills',     id:'skl', items:['Crafts','Drive','Etiquette','Firearms','Melee','Performance','Security','Stealth','Survival','Technology']},
+  {g:'Knowledges', id:'knw', items:['Academics','Computer','Finance','Investigation','Law','Medicine','Occult','Politics','Religion','Research','Science']}
+];
+
+const LORES = {
+  humanity:        {name:'Lore of Humanity (Common)',   d:'Speak any human tongue, calm or sway mortal hearts, and bridge memory with mortals.'},
+  fundament:       {name:'Lore of the Fundament (Common)', d:'Attune to gravity, inertia, adhesion, and the underlying physical constants of Earth.'},
+  celestials:      {name:'Lore of the Celestials',      d:'Project angelic majesty, bolster allies\' Faith, and command resonant authority.'},
+  flames:          {name:'Lore of Flames',              d:'Kindle, extinguish, sculpt, or walk unharmed through searing fire.'},
+  radiance:        {name:'Lore of Radiance',            d:'Inspire hope, reveal truth in clear light, or dazzle hostile eyes with dawn-glow.'},
+  winds:           {name:'Lore of the Winds',           d:'Hear carried whispers, summon gales, and cushion falls on rushing air.'},
+  awakening:       {name:'Lore of Awakening',           d:'Mend mortal wounds, purge illness, and rekindle flagging life-force.'},
+  firmament:       {name:'Lore of the Firmament',       d:'Sense distant perils and read atmospheric signs across the sky.'},
+  earth:           {name:'Lore of the Earth',           d:'Commune with stone, reshape bedrock, and stand immovable.'},
+  forge:           {name:'Lore of the Forge',           d:'Perfect tools, temper impossible alloys, and imbue crafted works with purpose.'},
+  paths:           {name:'Lore of Paths',               d:'Trace hidden routes, unseal barriers, and never lose a quarry\'s trail.'},
+  light:           {name:'Lore of Light',               d:'Bend reflections, weave seamless illusions, and focus laser-sharp beams.'},
+  patterns:        {name:'Lore of Patterns',            d:'Read ripples of cause-and-effect to anticipate danger a split second early.'},
+  portals:         {name:'Lore of Portals',             d:'Unlock sealed thresholds and step between distant doorways.'},
+  longing:         {name:'Lore of Longing',             d:'Uncover someone\'s deepest unspoken wish and stir genuine empathy.'},
+  storms:          {name:'Lore of Storms',              d:'Call rain, fog, static lightning, and rolling thunder.'},
+  transfiguration: {name:'Lore of Transfiguration',     d:'Shift voice, face, and outward likeness like quicksilver.'},
+  death:           {name:'Lore of Death',               d:'Sense approaching mortality, soothe terminal pain, or wither decay.'},
+  realms:          {name:'Lore of the Realms',          d:'Peer across the veil into shadowlands and step into spirit corridors.'},
+  spirit:          {name:'Lore of Spirit',              d:'Speak with lingering ghosts, anchor lost souls, and guard against possession.'},
+  beast:           {name:'Lore of the Beast',           d:'Command, calm, and borrow the keen senses of animals.'},
+  flesh:           {name:'Lore of the Flesh',           d:'Fortify muscle, knit sinew, and adapt physical form for survival.'},
+  wild:            {name:'Lore of the Wild',            d:'Coax rapid growth from roots, thorns, and untamed wilderness.'}
+};
+
+const BACKGROUNDS = [
+  {id:'Allies',    d:'Mortal friends or family from your host\'s life who stand by you.'},
+  {id:'Contacts',  d:'Informants across clinics, precincts, churches, or night streets.'},
+  {id:'Eminence',  d:'Respect and reputation earned among local Fallen courts.'},
+  {id:'Followers', d:'A small circle of mortals who willingly support your mission.'},
+  {id:'Influence', d:'Pull within local civic, media, legal, or community institutions.'},
+  {id:'Legacy',    d:'Clarity of your returned pre-Fall celestial memories (rolls for ancient insight).'},
+  {id:'Mentor',    d:'An older or clearer-minded Fallen guiding your early steps on Earth.'},
+  {id:'Pacts',     d:'Voluntary Faith-sharing covenants forged with mortal Thralls.'},
+  {id:'Paragon',   d:'Mastery of one mortal craft or calling inherited at extraordinary depth.'},
+  {id:'Resources', d:'Savings, property, and financial stability from your mortal host\'s life.'}
+];
+
+const VISAGE_FEATURES = [
+  {id:'wings',    n:'Wings of Dawn / Ash',       hi:false, d:'Broad feathered or bronzed wings allowing gliding and +2 Dodge against ranged fire.'},
+  {id:'halo',     n:'Crown of Radiance',         hi:false, d:'Warm celestial corona lowering difficulties on inspiring Leadership and Empathy rolls.'},
+  {id:'eyes',     n:'All-Seeing Starlight Eyes', hi:false, d:'Pierce total darkness, smoke, and mundane disguises effortlessly.'},
+  {id:'voice',    n:'Resonant Choir Voice',      hi:false, d:'Polyphonic timbre that carries clearly over tumult (-2 Expression/Command diff).'},
+  {id:'aegis',    n:'Bronzed Celestial Skin',    hi:false, d:'+2 Armor soak dice against physical blows and gunfire.'},
+  {id:'stature',  n:'Towering Stature',          hi:false, d:'+1 Strength and +1 Stamina while your Apocalyptic Form is revealed.'},
+  {id:'healing',  n:'Lifegiver\'s Touch',        hi:false, d:'Spend 1 Faith to soothe pain and mend 1 bashing/lethal level by touch.'},
+  {id:'cloak',    n:'Veil of Twilight Shadows',  hi:false, d:'+2 Stealth dice and immunity to camera glare while still.'},
+  {id:'claws',    n:'Obsidian Talons (High Torment)', hi:true, d:'Lethal/aggravated natural claws forged by millennia in the Pit.'},
+  {id:'shroud',   n:'Aura of Dread (High Torment)',   hi:true, d:'Mortals and foes within yards feel chilling awe (-2 Intimidation diff).'},
+  {id:'thorns',   n:'Iron Barbs & Scales (High Torment)', hi:true, d:'Jagged armor plates that punish attackers in close grapple.'},
+  {id:'mirage',   n:'Flickering Displacement (High Torment)', hi:true, d:'Form blurs slightly out of phase, adding +1 difficulty to strike you.'}
+];
+
+const ESCAPE_TABLE = [
+  {t:'Drawn through a hairline crack in the Abyss during the Sixth Maelstrom, you merged with a comatose ER patient whose family had just whispered a desperate prayer.'},
+  {t:'You woke gasping on rain-slick pavement inside the life of a burned-out social worker—and their human compassion softened your ancient rage overnight.'},
+  {t:'Summoned clumsily by occult hobbyists who fled in panic, you stepped into a nearby vessel on the brink of death and inherited their unfinished responsibilities.'},
+  {t:'A quiet hospital chaplain\'s failing heart welcomed you in like an answered plea, leaving you with two sets of memories and a parish counting on you.'},
+  {t:'During a violent electrical blackout, the Pit gave way and you opened your eyes behind the wheel of a parked car overlooking a city you helped build ages ago.'},
+  {t:'An archivist restoring damaged ancient tablets collapsed alone at midnight; waking in their body, you recognized your own celestial script on the desk.'},
+  {t:'A firefighter injured shielding trapped neighbors let go at the exact instant you broke free—passing their fierce protective instinct straight into your core.'},
+  {t:'You surfaced inside a struggling musician whose melodies echoed the songs of Creation, anchoring your sanity before Torment could take hold.'},
+  {t:'Pulled back to Earth by an ancient reliquary cracking open in a museum vault, you inherited the life of the night-shift conservator standing beside it.'},
+  {t:'You don\'t know who cracked your seal—only that your mortal host\'s memories of love and grief kept you from becoming the monster the Pit tried to make.'}
+];
+
+const PACT_TABLE = [
+  {t:'Hospital nurse or physician who witnessed a miracle recovery you worked and offered Faith in exchange for medical backup.'},
+  {t:'Host\'s estranged sibling or spouse who noticed you finally stopped self-destructing and wants to rebuild trust.'},
+  {t:'Retired detective sharing cold-case files in return for clarity and purpose after years of cynicism.'},
+  {t:'Neighborhood mechanic or artisan fascinated by your impossible craftsmanship who guards your workshop.'},
+  {t:'Night-shelter director whose exhausted hope you rekindled—reminding you daily why humanity was worth loving.'},
+  {t:'Skeptical graduate researcher helping you Piece together pre-history without surrendering their free will.'},
+  {t:'Former crisis client from your host\'s day job whose steady courage keeps your Torment in check.'},
+  {t:'Bookstore or antique-shop owner safeguarding relics you cannot risk leaving in ruthless hands.'},
+  {t:'Paramedic partner who keeps your secret after seeing your Apocalyptic wings shield an ambulance crew.'},
+  {t:'No formal Thrall Pact yet—you guard a close mortal confidant\'s autonomy fiercely, refusing to bind their soul.'}
+];
+
+/* =========================================================
+   STATE & CALCULATIONS
+   ========================================================= */
+let S = null;
+const STORE_KEY = 'dtf-character-v1';
+
+function fresh(){
+  const attrs={}, freeAttrs={}, abils={}, freeAbils={}, lores={}, freeLores={}, bgs={}, freeBgs={};
+  ATTRS.forEach(g=>g.items.forEach(([id])=>{ attrs[id]=1; freeAttrs[id]=0; }));
+  ABILS.forEach(g=>g.items.forEach(n=>{ abils[n]=0; freeAbils[n]=0; }));
+  Object.keys(LORES).forEach(k=>{ lores[k]=0; freeLores[k]=0; });
+  BACKGROUNDS.forEach(b=>{ bgs[b.id]=0; freeBgs[b.id]=0; });
+  return {
+    step:0, concept:'', chronicle:'', escRoll:null, escText:'',
+    house:null, faction:'reconcilers', nature:'Penitent', demeanor:'Caregiver',
+    attrPrio:{soc:7, ment:5, phys:3}, attrs, freeAttrs,
+    abilPrio:{tal:13, knw:9, skl:5}, abils, freeAbils, specialties:'',
+    lores, freeLores, bgs, freeBgs,
+    virtues:{conscience:1, conviction:1, courage:1}, freeVirt:{conscience:0, conviction:0, courage:0},
+    visage:['wings','halo','aegis','claws'], visageDesc:'', pactRoll:null, pactText:'',
+    freeFaith:0, freeWill:0, lowerTorment:0,
+    merits:[{name:'', note:'', dots:0}], flaws:[{name:'', note:'', dots:0}],
+    name:'', trueName:'', pronouns:'', hostJob:''
+  };
+}
+
+function deepMerge(base, inc){
+  if(!inc || typeof inc !== 'object') return base;
+  for(const k of Object.keys(base)){
+    if(!(k in inc)) continue;
+    const bv = base[k], iv = inc[k];
+    base[k] = (bv && typeof bv==='object' && !Array.isArray(bv) && iv && typeof iv==='object' && !Array.isArray(iv)) ? Object.assign({}, bv, iv) : iv;
+  }
+  return base;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
+function setPath(path, val){ const p=path.split('.'); let o=S; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=val; }
+function getPath(path){ return path.split('.').reduce((o,k)=>o?.[k], S); }
+
+const houseObj   = () => HOUSES.find(h=>h.id===S.house) || null;
+const factionObj = () => FACTIONS.find(f=>f.id===S.faction) || FACTIONS[0];
+
+const totalVirt  = k => (S.virtues[k]||1) + (S.freeVirt[k]||0);
+const virtBaseSpent = () => (S.virtues.conscience-1) + (S.virtues.conviction-1) + (S.virtues.courage-1);
+const faith      = () => 3 + (S.freeFaith||0);
+const willpower  = () => totalVirt('conviction') + totalVirt('courage') + (S.freeWill||0);
+const torment    = () => Math.max(1, (houseObj()?.torment || 3) - (S.lowerTorment||0));
+
+const totalAttr  = id => (S.attrs[id]||1) + (S.freeAttrs[id]||0);
+const totalAbil  = n  => (S.abils[n]||0) + (S.freeAbils[n]||0);
+const totalLore  = id => (S.lores[id]||0) + (S.freeLores[id]||0);
+const totalBg    = id => (S.bgs[id]||0) + (S.freeBgs[id]||0);
+
+const attrCatSpent = gid => ATTRS.find(g=>g.id===gid).items.reduce((a,[id])=>a+((S.attrs[id]||1)-1), 0);
+const abilCatSpent = gid => ABILS.find(g=>g.id===gid).items.reduce((a,n)=>a+(S.abils[n]||0), 0);
+const availableLoreIds = () => ['humanity','fundament', ...(houseObj()?.lores || [])];
+const loreBaseSpent = () => availableLoreIds().reduce((a,id)=>a+(S.lores[id]||0), 0);
+const bgBaseSpent  = () => sum(S.bgs);
+
+const meritDots    = () => S.merits.reduce((a,m)=>a+(+m.dots||0), 0);
+const flawBonus    = () => Math.min(7, S.flaws.reduce((a,f)=>a+(+f.dots||0), 0));
+const freebieBudget= () => 15 + flawBonus();
+const freebieSpent = () =>
+  (S.freeFaith||0)*7 +
+  sum(S.freeLores)*7 +
+  sum(S.freeAttrs)*5 +
+  sum(S.freeAbils)*2 +
+  sum(S.freeVirt)*2 +
+  (S.lowerTorment||0)*2 +
+  (S.freeWill||0)*1 +
+  sum(S.freeBgs)*1 +
+  meritDots();
+const freebieLeft  = () => freebieBudget() - freebieSpent();
+
+function prioUnique(obj, vals){
+  const got = Object.values(obj).slice().sort((a,b)=>b-a);
+  return vals.every((v,i)=>got[i]===v);
+}
+
+function dotRow(label, sub, baseVal, freeVal, maxVal, actBase, arg, minBase, capMax){
+  const tot = baseVal + freeVal;
+  let b = `<span class="dotpick" role="group" aria-label="${esc(label)}">`;
+  if(minBase === 0) b += `<button type="button" class="zero" data-act="${actBase}" data-arg="${esc(arg)}:0" title="Clear to 0">0</button>`;
+  for(let i=1;i<=maxVal;i++){
+    const isLock = minBase===1 && i===1, isFree = i>baseVal && i<=tot, isOn = i<=baseVal, dis = capMax!=null && i>capMax;
+    const cls = isLock ? 'locked' : (isFree ? 'freebie' : (isOn ? 'on' : ''));
+    b += `<button type="button" class="${cls}" ${isLock||dis?'disabled':''} data-act="${actBase}" data-arg="${esc(arg)}:${i}" aria-label="${i} dots"></button>`;
+  }
+  return `<div class="hrow"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span>${b}</span></div>`;
+}
+
+const UI = {
+  head(title, lead){
+    return `<p class="eyebrow">STEP ${String(S.step+1).padStart(2,'0')} / ${STEPS.length}</p><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${stepBannerHTML(STEPS[S.step]?.id)}`;
+  },
+  msgs(list){ return list && list.length ? `<div class="msgs">${list.map(x=>`<div class="msg ${x.t}">${x.m}</div>`).join('')}</div>` : ''; },
+  pool(left, total, label, extra){
+    return `<div class="pool"><span class="big ${left<0?'over':''}">${left}</span><span class="of">of ${total} ${label} left</span>${extra||''}</div>`;
+  },
+  slot(path, label, table, dieN){
+    const v = getPath(path), it = (v!=null && v!=='') ? table[v] : null;
+    return `<div class="slot ${it?'filled':''}">
+      <div class="slot-head"><span>${label}</span><span class="dt">d${dieN}</span></div>
+      <div class="slot-main"><div class="die-face" id="face-${path.replace(/\./g,'-')}">${it ? v+1 : '–'}</div><div class="slot-text">${it ? esc(it.t) : '<span style="color:var(--muted)">Roll or choose…</span>'}</div></div>
+      <div class="slot-ctrl">
+        <button type="button" class="btn small pink" data-act="rollTable" data-arg="${path}">Roll d${dieN}</button>
+        <select data-pick="${path}" aria-label="Choose ${esc(label.toLowerCase())}">
+          <option value="">Choose…</option>
+          ${table.map((o,i)=>`<option value="${i}" ${v===i?'selected':''}>${i+1}. ${esc(o.t.slice(0,72))}${o.t.length>72?'…':''}</option>`).join('')}
+        </select>
+      </div></div>`;
+  },
+  text(path, label, opts){
+    opts = opts || {};
+    const v = getPath(path) ?? '', id = 'f-' + path.replace(/\./g,'-');
+    return `<div><label class="fl" for="${id}">${label}</label>${opts.area
+      ? `<textarea id="${id}" data-field="${path}" maxlength="${opts.max||320}" placeholder="${esc(opts.ph||'')}">${esc(v)}</textarea><div class="counter" data-count="${path}">${String(v).length} / ${opts.max||320}</div>`
+      : `<input type="text" id="${id}" data-field="${path}" maxlength="${opts.max||100}" value="${esc(v)}" placeholder="${esc(opts.ph||'')}">`}</div>`;
+  }
+};
+
+/* =========================================================
+   STEPS
+   ========================================================= */
+const STEPS = [
+  {
+    id:'concept', label:'Concept & Return',
+    status:()=> (S.concept.trim() && (S.escText.trim() || S.escRoll!=null)) ? 'done' : ((S.concept.trim()||S.escText.trim()||S.escRoll!=null)?'warn':'todo'),
+    render:()=> UI.head('Concept & Return From the Abyss', 'In <i>Demon: The Fallen</i>, you are an ancient rebel angel who escaped millennia in the Abyss by merging with a dying or shattered mortal host—inheriting their human memories, empathy, and second chance at redemption. Pitch your concept and roll or describe how you returned.') +
+      `<div class="example">Examples: "Former Scourge healer waking inside a burned-out ER trauma surgeon." "Ancient Malefactor artisan merged with a structural engineer rebuilding storm-damaged neighborhoods."</div>` +
+      `<div class="grid2">${UI.text('concept','MORTAL HOST + CELESTIAL CALLING',{max:90, ph:'One-line summary of your host life & ancient role'})}${UI.text('chronicle','CHRONICLE / COURT (optional)',{max:60, ph:'e.g. Covenant of the Ashen Bell'})}</div>` +
+      `<h4>Breaking Free of the Pit</h4>` +
+      UI.slot('escRoll', 'HOW DID YOU WAKE IN A MORTAL BODY?', ESCAPE_TABLE, 10) +
+      UI.text('escText', 'YOUR RETURN — in your own words', {area:true, max:300, ph:'What mortal memory greeted you first, and how did it steady your ancient Torment?'})
+  },
+  {
+    id:'house', label:'House (Angelic Order)',
+    status:()=> S.house ? 'done' : 'todo',
+    render:()=> UI.head('Choose Your House', 'Your <b>House</b> reflects the angelic choir you belonged to during Creation—setting your starting <b>Torment</b> baseline and unlocking your three signature <b>House Lores</b>.') +
+      `<div class="choice-grid">${HOUSES.map(h=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.house[h.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.house===h.id?'sel':''}" data-act="house" data-arg="${h.id}">${m}<span class="choice-content"><span class="ttl">${h.name}</span><span class="sub">${h.sub}</span><span class="body">${h.desc}</span><span class="chips"><span class="chip a">Base Torment: ${h.torment}</span><span class="chip c">${h.lores.map(l=>LORES[l].name.replace('Lore of ','')).join(' · ')}</span></span></span></button>`;
+      }).join('')}</div>`
+  },
+  {
+    id:'faction', label:'Faction & Archetypes',
+    status:()=> (S.faction && S.nature.trim() && S.demeanor.trim()) ? 'done' : 'warn',
+    render:()=> UI.head('Faction Philosophy, Nature & Demeanor', 'Your <b>Faction</b> reflects what you believe the Fallen should do with their second chance on Earth, while your <b>Nature</b> and <b>Demeanor</b> reflect the blend of mortal personality and ancient soul.') +
+      `<div class="choice-grid">${FACTIONS.map(f=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.faction[f.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.faction===f.id?'sel':''}" data-act="faction" data-arg="${f.id}">${m}<span class="choice-content"><span class="ttl">${f.name}</span><span class="sub">${f.sub}</span><span class="body">${f.desc}</span></span></button>`;
+      }).join('')}</div>
+      <h4>Nature (Inner Drive) &amp; Demeanor (Outward Mask)</h4>
+      <div class="grid2">
+        <div><label class="fl" for="natSel">NATURE</label><select id="natSel" data-sel="nature">${ARCHETYPES.map(a=>`<option value="${a}" ${S.nature===a?'selected':''}>${a}</option>`).join('')}</select></div>
+        <div><label class="fl" for="demSel">DEMEANOR</label><select id="demSel" data-sel="demeanor">${ARCHETYPES.map(a=>`<option value="${a}" ${S.demeanor===a?'selected':''}>${a}</option>`).join('')}</select></div>
+      </div>`
+  },
+  {
+    id:'attributes', label:'Attributes',
+    status:()=> (prioUnique(S.attrPrio,[7,5,3]) && ['phys','soc','ment'].every(g=>attrCatSpent(g)===S.attrPrio[g])) ? 'done' : (['phys','soc','ment'].some(g=>attrCatSpent(g)>0)?'warn':'todo'),
+    render:()=>{
+      const okP = prioUnique(S.attrPrio, [7,5,3]);
+      return UI.head('Attributes (7 / 5 / 3)', 'Every Attribute starts at <b>1 free dot</b>. Assign <b>7 dots</b> to Primary, <b>5</b> to Secondary, and <b>3</b> to Tertiary.') +
+        `<div class="inline-actions"><button type="button" class="btn small pink" data-act="autoAttrs">⚡ Auto-Distribute for ${houseObj()?houseObj().name.split(' ')[0]:'House'}</button></div>` +
+        (!okP ? UI.msgs([{t:'err', m:'Assign one 7, one 5, and one 3 across Physical, Social, and Mental.'}]) : '') +
+        `<div class="hgrid">${ATTRS.map(g=>{
+          const b = S.attrPrio[g.id], left = b - attrCatSpent(g.id);
+          return `<div class="hcol">
+            <h5><span>${g.g}</span><span class="chip ${left===0?'ok':(left<0?'p':'a')}">${left} left</span></h5>
+            <div class="prio-bar">${[7,5,3].map(v=>`<button type="button" class="${b===v?'on':''}" data-act="attrPrio" data-arg="${g.id}:${v}">${v} dots</button>`).join('')}</div>
+            ${g.items.map(([id,n,d])=>dotRow(n, d, S.attrs[id], S.freeAttrs[id], 5, 'attr', id, 1)).join('')}
+          </div>`;
+        }).join('')}</div>`;
+    }
+  },
+  {
+    id:'abilities', label:'Abilities',
+    status:()=> (prioUnique(S.abilPrio,[13,9,5]) && ['tal','skl','knw'].every(g=>abilCatSpent(g)===S.abilPrio[g])) ? 'done' : (['tal','skl','knw'].some(g=>abilCatSpent(g)>0)?'warn':'todo'),
+    render:()=>{
+      const okP = prioUnique(S.abilPrio, [13,9,5]);
+      return UI.head('Abilities (13 / 9 / 5)', 'Your mortal host\'s life skills blend with awakened celestial instincts. Assign <b>13 dots</b> to Primary, <b>9</b> to Secondary, and <b>5</b> to Tertiary (max <b>3 base dots</b> per Ability before Freebies).') +
+        `<div class="inline-actions"><button type="button" class="btn small pink" data-act="autoAbils">⚡ Auto-Distribute Abilities</button></div>` +
+        (!okP ? UI.msgs([{t:'err', m:'Assign one 13, one 9, and one 5 across Talents, Skills, and Knowledges.'}]) : '') +
+        `<div class="hgrid">${ABILS.map(g=>{
+          const b = S.abilPrio[g.id], left = b - abilCatSpent(g.id);
+          return `<div class="hcol">
+            <h5><span>${g.g}</span><span class="chip ${left===0?'ok':(left<0?'p':'a')}">${left} left</span></h5>
+            <div class="prio-bar">${[13,9,5].map(v=>`<button type="button" class="${b===v?'on':''}" data-act="abilPrio" data-arg="${g.id}:${v}">${v} dots</button>`).join('')}</div>
+            ${g.items.map(n=>dotRow(n, '', S.abils[n], S.freeAbils[n], 5, 'abil', n, 0, 3+(S.freeAbils[n]||0))).join('')}
+          </div>`;
+        }).join('')}</div>` +
+        UI.text('specialties', 'OPTIONAL SPECIALTIES', {max:130, ph:'e.g. Empathy (Grief Counseling), Crafts (Metalwork), Religion (Ancient Texts)'});
+    }
+  },
+  {
+    id:'lores', label:'Lores & Virtues',
+    status:()=> (houseObj() && loreBaseSpent()===3 && virtBaseSpent()===7) ? 'done' : ((loreBaseSpent()>0||virtBaseSpent()>0)?'warn':'todo'),
+    render:()=>{
+      if(!houseObj()) return UI.head('Lores & Virtues') + UI.msgs([{t:'info', m:'Select your House on Step 02 first so your three House Lores unlock.'}]);
+      const h = houseObj(), lIds = availableLoreIds();
+      return UI.head('Lores of Creation (3 Dots) & Virtues (7 Dots)', `Assign <b>3 base dots</b> across Common Lores and ${h.name.split(' ')[0]} House Lores, then distribute <b>7 dots</b> among your three Virtues (<b>Conviction + Courage</b> sets your starting Willpower).`) +
+        `<h4>1. Lores (3 Base Dots — ★ = House Primary Lore)</h4>` +
+        UI.pool(3 - loreBaseSpent(), 3, 'base Lore dots') +
+        `<div class="rows">${lIds.map(id=>{
+          const isPri = h.primaryLore === id;
+          return `<div class="row ${isPri?'key':''}"><div><div class="nm">${LORES[id].name}${isPri?'<small>★ PRIMARY HOUSE LORE</small>':''}</div><div class="ds">${LORES[id].d}</div></div>${dotRow('','',S.lores[id],S.freeLores[id],5,'lore',id,0).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>`;
+        }).join('')}</div>
+        <h4>2. Virtues (Each Starts at 1 Free Dot — Spend 7 More)</h4>` +
+        UI.pool(7 - virtBaseSpent(), 7, 'Virtue dots', `<span class="chip a">Starting Faith: ${faith()}</span><span class="chip c">Derived Willpower: ${willpower()}</span>`) +
+        `<div class="rows">
+          <div class="row"><div><div class="nm">Conscience</div><div class="ds">Empathy, remorse, and resisting the pull of Torment when mortals are endangered.</div></div>${dotRow('','',S.virtues.conscience,S.freeVirt.conscience,5,'virt','conscience',1).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>
+          <div class="row"><div><div class="nm">Conviction</div><div class="ds">Inner certainty, resolve, and commitment to your chosen purpose.</div></div>${dotRow('','',S.virtues.conviction,S.freeVirt.conviction,5,'virt','conviction',1).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>
+          <div class="row"><div><div class="nm">Courage</div><div class="ds">Bravery in the face of terror, peril, and overwhelming odds.</div></div>${dotRow('','',S.virtues.courage,S.freeVirt.courage,5,'virt','courage',1).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>
+        </div>`;
+    }
+  },
+  {
+    id:'backgrounds', label:'Backgrounds (5 Dots)',
+    status:()=> bgBaseSpent()===5 ? 'done' : (bgBaseSpent()>0?'warn':'todo'),
+    render:()=> UI.head('Backgrounds (5 Dots)', 'Spend <b>5 base dots</b> across mortal and Fallen backgrounds—such as <b>Legacy</b> (ancient memories), <b>Pacts</b> (mortal Faith anchors), <b>Resources</b>, or <b>Allies</b>.') +
+      UI.pool(5 - bgBaseSpent(), 5, 'base Background dots') +
+      `<div class="rows">${BACKGROUNDS.map(b=>`<div class="row"><div><div class="nm">${b.id}</div><div class="ds">${b.d}</div></div>${dotRow('','',S.bgs[b.id],S.freeBgs[b.id],5,'bg',b.id,0).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>`).join('')}</div>`
+  },
+  {
+    id:'visage', label:'Apocalyptic Visage & Pact',
+    status:()=> (S.visage.length===4 && (S.pactText.trim() || S.pactRoll!=null)) ? 'done' : ((S.visage.length>0||S.pactRoll!=null)?'warn':'todo'),
+    render:()=> UI.head('Apocalyptic Visage (4 Traits) & Mortal Anchor', 'When you unveil your true celestial form, four distinct features manifest—typically three radiant <b>Low-Torment</b> traits and one scarred <b>High-Torment</b> trait. Then roll or describe your key mortal connection.') +
+      UI.pool(4 - S.visage.length, 4, 'Visage features remaining') +
+      `<div class="spec-grid">${VISAGE_FEATURES.map(vf=>{
+        const on = S.visage.includes(vf.id);
+        return `<button type="button" class="spec ${on?'sel':''}" data-act="toggleVisage" data-arg="${vf.id}"><span class="sn">${vf.n}<span class="sug ${vf.hi?'hi':''}">${vf.hi?'HIGH TORMENT':'LOW TORMENT'}</span></span><span class="sd">${vf.d}</span></button>`;
+      }).join('')}</div>` +
+      UI.text('visageDesc', 'DESCRIBE YOUR APOCALYPTIC FORM (optional)', {max:180, ph:'e.g. Tall bronze-skinned herald wrapped in warm hearth-light, whose shadow reveals cracked obsidian wing-tips when angered.'}) +
+      `<h4>Mortal Anchor / Thrall Pact</h4>` +
+      UI.slot('pactRoll', 'WHO GROUNDS YOUR HUMANITY ON EARTH?', PACT_TABLE, 10) +
+      UI.text('pactText', 'NAME & DETAILS OF YOUR MORTAL CONNECTION', {max:180, ph:'Who knows—or suspects—what you truly are, and what promise exists between you?'})
+  },
+  {
+    id:'freebies', label:'Freebies, Merits & Flaws',
+    status:()=> freebieLeft()===0 ? 'done' : (freebieSpent()>0 || freebieLeft()<0 ? 'warn' : 'todo'),
+    render:()=>{
+      const left = freebieLeft();
+      return UI.head('Freebie Points (15) + Merits & Flaws', 'Spend <b>15 Freebie Points</b> (plus up to <b>+7</b> from optional Flaws). You can even spend 2 points to <b>reduce starting Torment by 1</b>, reflecting strong reconciliation with your human host.') +
+        UI.pool(left, freebieBudget(), 'Freebie Points', `<span class="chip c">Faith/Lore: 7</span><span class="chip c">Attr: 5</span><span class="chip c">Ability/Virtue/Lower Torment: 2</span><span class="chip c">Bg/Willpower: 1</span>`) +
+        (left<0 ? UI.msgs([{t:'err', m:`Overspent by ${Math.abs(left)} Freebie Points.`}]) : '') +
+        `<div class="inline-actions"><button type="button" class="btn small pink" data-act="autoFreebies">⚡ Auto-Spend Remaining Points</button><button type="button" class="btn small ghost" data-act="clearFreebies">Reset Freebies</button></div>
+        <div class="stats">
+          <div class="stat"><div class="t">Faith (7 pts/dot)</div><div class="n">${faith()}</div><div class="inline-actions"><button type="button" class="btn small" data-act="fbFaith" data-arg="-1" ${S.freeFaith<=0?'disabled':''}>−</button><button type="button" class="btn small" data-act="fbFaith" data-arg="1" ${(faith()>=5||left<7)?'disabled':''}>+</button></div></div>
+          <div class="stat"><div class="t">Torment (−1 = 2 pts)</div><div class="n">${torment()}</div><div class="inline-actions"><button type="button" class="btn small" data-act="fbTorment" data-arg="-1" ${S.lowerTorment<=0?'disabled':''}>+ Torment</button><button type="button" class="btn small" data-act="fbTorment" data-arg="1" ${(S.lowerTorment>=1||torment()<=1||left<2)?'disabled':''}>−1 Torment (2 pts)</button></div></div>
+          <div class="stat"><div class="t">Willpower (1 pt)</div><div class="n">${willpower()}</div><div class="inline-actions"><button type="button" class="btn small" data-act="fbWill" data-arg="-1" ${S.freeWill<=0?'disabled':''}>−</button><button type="button" class="btn small" data-act="fbWill" data-arg="1" ${(willpower()>=10||left<1)?'disabled':''}>+</button></div></div>
+          <div class="stat"><div class="t">Bonus Lore (+7 pts)</div><div class="n">+${sum(S.freeLores)}</div><select data-fb-lore="1" aria-label="Bonus Lore"><option value="">+1 Lore dot (7 pts)…</option>${availableLoreIds().filter(id=>totalLore(id)<5).map(id=>`<option value="${id}" ${left<7?'disabled':''}>+1 ${LORES[id].name}</option>`).join('')}</select></div>
+        </div>
+        <div class="grid2">
+          <div><label class="fl">MERITS (${meritDots()} pts)</label><div class="list-edit">${S.merits.map((m,i)=>`<div class="li"><input type="text" data-field="merits.${i}.name" maxlength="36" value="${esc(m.name)}" placeholder="e.g. Calm Heart / Iron Will"><input type="text" data-field="merits.${i}.note" maxlength="40" value="${esc(m.note)}" placeholder="Note"><input type="number" min="0" max="7" data-num="merits.${i}.dots" value="${m.dots||''}" placeholder="pts"><button type="button" class="btn small ghost" data-act="delRow" data-arg="merits:${i}">✕</button></div>`).join('')}</div><div class="inline-actions"><button type="button" class="btn small" data-act="addRow" data-arg="merits">+ Add Merit</button></div></div>
+          <div><label class="fl">FLAWS (+${flawBonus()} bonus pts)</label><div class="list-edit">${S.flaws.map((f,i)=>`<div class="li"><input type="text" data-field="flaws.${i}.name" maxlength="36" value="${esc(f.name)}" placeholder="e.g. Lingering Guilt / Echoes"><input type="text" data-field="flaws.${i}.note" maxlength="40" value="${esc(f.note)}" placeholder="Note"><input type="number" min="0" max="7" data-num="flaws.${i}.dots" value="${f.dots||''}" placeholder="pts"><button type="button" class="btn small ghost" data-act="delRow" data-arg="flaws:${i}">✕</button></div>`).join('')}</div><div class="inline-actions"><button type="button" class="btn small" data-act="addRow" data-arg="flaws">+ Add Flaw</button></div></div>
+        </div>`;
+    }
+  },
+  {
+    id:'identity', label:'Mortal Host & True Name',
+    status:()=> (S.name.trim() && S.trueName.trim()) ? 'done' : ((S.name.trim()||S.trueName.trim())?'warn':'todo'),
+    render:()=> UI.head('Mortal Host Name & Celestial Name', 'Record both the everyday mortal name you answer to and the guarded <b>Celestial / True Name</b> from before the Fall.') +
+      `<div class="grid2">${UI.text('name','MORTAL HOST NAME',{max:42, ph:'e.g. Dr. Marcus Vance'})}${UI.text('trueName','CELESTIAL MONIKER (guarded)',{max:44, ph:'e.g. Sariel, Warden of the Seventh Forge'})}</div>` +
+      `<div class="grid2">${UI.text('hostJob','MORTAL OCCUPATION & COVER',{max:56, ph:'e.g. Night-shift trauma physician at Mercy General'})}${UI.text('pronouns','PRONOUNS (optional)',{max:24, ph:'e.g. he/him or she/her'})}</div>`
+  },
+  {id:'review', label:'Covenant Sheet & PDF'}
+];
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+const acts = {
+  house(id){
+    S.house = id;
+    Object.keys(S.lores).forEach(k=>{ if(!availableLoreIds().includes(k)){ S.lores[k]=0; S.freeLores[k]=0; } });
+    const pri = houseObj()?.primaryLore;
+    if(pri && S.lores[pri]===0 && loreBaseSpent()<3) S.lores[pri] = 1;
+  },
+  faction(id){ S.faction = id; },
+  attrPrio(arg){ const [g,v] = arg.split(':'); S.attrPrio[g] = +v; },
+  abilPrio(arg){ const [g,v] = arg.split(':'); S.abilPrio[g] = +v; },
+  attr(arg){ const [id,v] = arg.split(':'); S.freeAttrs[id]=0; S.attrs[id]=clamp(+v,1,5); },
+  autoAttrs(){
+    const physHouses = ['malefactors','devourers'];
+    S.attrPrio = physHouses.includes(S.house) ? {phys:7, ment:5, soc:3} : {soc:7, ment:5, phys:3};
+    ATTRS.forEach(g=>{
+      let pool = S.attrPrio[g.id];
+      g.items.forEach(([id])=>{ S.attrs[id]=1; });
+      let i = 0;
+      while(pool > 0){
+        const id = g.items[i % g.items.length][0];
+        if(S.attrs[id] < 4){ S.attrs[id]++; pool--; }
+        i++;
+      }
+    });
+    toast('Attributes distributed—adjust any dots freely.');
+  },
+  abil(arg){ const i=arg.lastIndexOf(':'), n=arg.slice(0,i), v=+arg.slice(i+1); S.freeAbils[n]=0; S.abils[n]=clamp(S.abils[n]===v&&v>0?v-1:v, 0, 3); },
+  autoAbils(){
+    S.abilPrio = {tal:13, knw:9, skl:5};
+    const fav = {
+      tal:['Awareness','Empathy','Alertness','Expression','Intimidation','Leadership','Subterfuge'],
+      knw:['Religion','Occult','Investigation','Academics','Medicine'],
+      skl:['Crafts','Etiquette','Stealth','Melee','Survival']
+    };
+    ABILS.forEach(g=>{
+      g.items.forEach(n=>{ S.abils[n]=0; });
+      let pool = S.abilPrio[g.id], i = 0;
+      while(pool > 0 && i < 40){
+        const n = fav[g.id][i % fav[g.id].length];
+        if(S.abils[n] < 3){ S.abils[n]++; pool--; }
+        i++;
+      }
+    });
+    toast('Abilities distributed—tweak any dots you like.');
+  },
+  lore(arg){ const [id,v] = arg.split(':'); S.freeLores[id]=0; const nv=clamp(+v,0,5); S.lores[id]=S.lores[id]===nv&&nv>0?nv-1:nv; },
+  virt(arg){ const [id,v] = arg.split(':'); S.freeVirt[id]=0; S.virtues[id]=clamp(+v,1,5); },
+  bg(arg){ const [id,v] = arg.split(':'); S.freeBgs[id]=0; const nv=clamp(+v,0,5); S.bgs[id]=S.bgs[id]===nv&&nv>0?nv-1:nv; },
+  toggleVisage(id){
+    if(S.visage.includes(id)) S.visage = S.visage.filter(x=>x!==id);
+    else if(S.visage.length < 4) S.visage = [...S.visage, id];
+    else toast('You already chose 4 Visage features—unselect one first.');
+  },
+  fbFaith(d){ S.freeFaith = clamp((S.freeFaith||0)+(+d), 0, 2); },
+  fbTorment(d){ S.lowerTorment = clamp((S.lowerTorment||0)+(+d), 0, 1); },
+  fbWill(d){ S.freeWill = clamp((S.freeWill||0)+(+d), 0, 5); },
+  clearFreebies(){
+    S.freeFaith=0; S.freeWill=0; S.lowerTorment=0;
+    ['freeAttrs','freeAbils','freeLores','freeBgs','freeVirt'].forEach(k=>Object.keys(S[k]).forEach(x=>S[k][x]=0));
+  },
+  autoFreebies(){
+    if(freebieLeft()>=7 && faith()<4) S.freeFaith++;
+    if(freebieLeft()>=2 && S.lowerTorment<1 && torment()>1) S.lowerTorment=1;
+    const pri = houseObj()?.primaryLore || 'humanity';
+    if(freebieLeft()>=7 && totalLore(pri)<4) S.freeLores[pri]++;
+    while(freebieLeft()>=1 && willpower()<8) S.freeWill++;
+    while(freebieLeft()>=1 && totalBg('Legacy')<5) S.freeBgs.Legacy++;
+  },
+  addRow(key){ S[key].push({name:'', note:'', dots:0}); },
+  delRow(arg){ const [key,i]=arg.split(':'); S[key].splice(+i,1); if(!S[key].length) acts.addRow(key); }
+};
+
+/* =========================================================
+   DOSSIER & US LETTER SHEET
+   ========================================================= */
+function dossier(){
+  return `<span class="who">${esc(S.name.trim() || S.trueName.trim() || 'Newly Risen Fallen')}</span>
+    <span><span class="k">HOUSE</span> <span class="v">${houseObj()?houseObj().name.split(' ')[0]:'—'}</span></span>
+    <span><span class="k">FACTION</span> <span class="v">${factionObj().name}</span></span>
+    <span class="sep"></span>
+    <span><span class="k">FAITH</span> <span class="v">${faith()}</span></span>
+    <span><span class="k">TORMENT</span> <span class="v">${torment()}</span></span>
+    <span><span class="k">WILL</span> <span class="v">${willpower()}</span></span>
+    <span><span class="k">FREEBIES</span> <span class="v">${freebieLeft()}</span></span>`;
+}
+
+function sheet(){
+  const h = houseObj(), f = factionObj();
+  const dots = (n, max=5) => `<span class="d">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+  const track = (n, max, rnd) => `<div class="trow">${Array.from({length:max},(_,i)=>`<i class="${rnd?'rnd':''} ${i<n?'on':''}"></i>`).join('')}</div>`;
+  const loreLines = availableLoreIds().filter(id=>totalLore(id)>0).map(id=>`${LORES[id].name.replace(' (Common)','')} ${'●'.repeat(totalLore(id))}`).join('\n');
+  const bgLines   = BACKGROUNDS.filter(b=>totalBg(b.id)>0).map(b=>`${b.id} ${'●'.repeat(totalBg(b.id))}`).join('\n');
+  const visLines  = [
+    ...VISAGE_FEATURES.filter(v=>S.visage.includes(v.id)).map(v=>`• ${v.n}`),
+    S.visageDesc.trim()
+  ].filter(Boolean).join('\n');
+  const pactStr   = [
+    S.pactText.trim() || (S.pactRoll!=null ? PACT_TABLE[S.pactRoll].t : ''),
+    S.escText.trim() || (S.escRoll!=null ? `Return: ${ESCAPE_TABLE[S.escRoll].t}` : '')
+  ].filter(Boolean).join('\n');
+  const mfStr = [
+    S.specialties.trim() ? `Spec: ${S.specialties.trim()}` : '',
+    ...S.merits.filter(m=>m.name.trim()).map(m=>`+ ${m.name.trim()} (${m.dots||0})`),
+    ...S.flaws.filter(fl=>fl.name.trim()).map(fl=>`− ${fl.name.trim()} (${fl.dots||0})`)
+  ].filter(Boolean).join('\n');
+  const healthLvls = [['Bruised','0'],['Hurt','−1'],['Injured','−1'],['Wounded','−2'],['Mauled','−2'],['Crippled','−5'],['Incapacitated','—']];
+
+  return `<div class="sheet dsheet"><div class="sh">
+    <div class="top"><div class="t">DEMON: THE FALLEN<small>COVENANT DOSSIER</small></div><div class="s">CLASSIC WORLD OF DARKNESS</div></div>
+    <div class="id">
+      <div><div class="lbl">Mortal Host Name</div><div class="f one">${esc(S.name)}</div></div>
+      <div><div class="lbl">Celestial Name</div><div class="f one">${esc(S.trueName)}</div></div>
+      <div><div class="lbl">Pronouns / Cover</div><div class="f one">${esc([S.pronouns, S.hostJob].filter(Boolean).join(' · '))}</div></div>
+      <div><div class="lbl">House</div><div class="f one">${h?esc(h.name):''}</div></div>
+      <div><div class="lbl">Faction</div><div class="f one">${f.name}</div></div>
+      <div><div class="lbl">Chronicle</div><div class="f one">${esc(S.chronicle)}</div></div>
+      <div><div class="lbl">Nature</div><div class="f one">${esc(S.nature)}</div></div>
+      <div><div class="lbl">Demeanor</div><div class="f one">${esc(S.demeanor)}</div></div>
+      <div><div class="lbl">Concept</div><div class="f one">${esc(S.concept)}</div></div>
+    </div>
+
+    <div class="sec">ATTRIBUTES</div>
+    <div class="tri">${ATTRS.map(g=>`<div><h6>${g.g.toUpperCase()}</h6>${g.items.map(([id,n])=>`<div class="tr"><span>${n}</span>${dots(totalAttr(id))}</div>`).join('')}</div>`).join('')}</div>
+
+    <div class="sec">ABILITIES</div>
+    <div class="tri">${ABILS.map(g=>`<div><h6>${g.g.toUpperCase()}</h6>${g.items.map(n=>`<div class="tr"><span>${n}</span>${dots(totalAbil(n))}</div>`).join('')}</div>`).join('')}</div>
+
+    <div class="sec">VIRTUES</div>
+    <div class="virtbar">
+      <div class="tr"><span><b>CONSCIENCE</b></span>${dots(totalVirt('conscience'))}</div>
+      <div class="tr"><span><b>CONVICTION</b></span>${dots(totalVirt('conviction'))}</div>
+      <div class="tr"><span><b>COURAGE</b></span>${dots(totalVirt('courage'))}</div>
+    </div>
+
+    <div class="sec">LORES, FAITH, TORMENT &amp; APOCALYPTIC VISAGE</div>
+    <div class="bottom">
+      <div class="bcol">
+        <h6>LORES OF CREATION</h6><div class="txt fit" style="height:74px">${esc(loreLines)}</div>
+        <h6>BACKGROUNDS</h6><div class="txt fit" style="height:72px">${esc(bgLines)}</div>
+        <h6>MERITS, FLAWS &amp; SPECIALTIES</h6><div class="txt fit" style="flex:1">${esc(mfStr)}</div>
+      </div>
+      <div class="bcol">
+        <div><h6>FAITH · ${faith()}</h6>${track(faith(), 10, true)}${track(0, 10, false)}</div>
+        <div><h6>TORMENT · ${torment()} (PERM / TEMP)</h6>${track(torment(), 10, true)}${track(0, 10, false)}</div>
+        <div><h6>WILLPOWER · ${willpower()}</h6>${track(willpower(), 10, true)}${track(0, 10, false)}</div>
+        <h6>MORTAL ANCHOR, PACTS &amp; RETURN</h6><div class="txt fit" style="flex:1">${esc(pactStr)}</div>
+      </div>
+      <div class="bcol">
+        <h6>APOCALYPTIC VISAGE</h6><div class="txt fit" style="height:112px">${esc(visLines)}</div>
+        <h6>HEALTH</h6>
+        <div class="hlth">${healthLvls.map(([l,p])=>`<div><span>${l}</span><span>${p}</span><b></b></div>`).join('')}</div>
+        <h6>EXPERIENCE &amp; NOTES</h6><div class="txt" style="flex:1">XP Total: ____   Spent: ____</div>
+      </div>
+    </div>
+
+    <div class="foot"><span>DEMON: THE FALLEN © PARADOX INTERACTIVE</span><span>RECREATED FOR CLASSROOM USE</span></div>
+  </div></div>`;
+}
+
+/* =========================================================
+   RENDERING, EXPORT & EVENTS
+   ========================================================= */
+function renderRail(){
+  $('#rail').innerHTML = STEPS.map((st,i)=>{
+    const s = st.id==='review' ? '' : st.status();
+    return `<li><button type="button" data-act="goto" data-arg="${i}" class="${i===S.step?'cur':''}" ${i===S.step?'aria-current="step"':''}>
+      <span class="n">${String(i+1).padStart(2,'0')}</span><span class="lbl">${st.label}</span>
+      ${st.id==='review' ? '' : `<span class="st ${s}">${s==='done'?'✓':(s==='warn'?'!':'')}</span>`}
+    </button></li>`;
+  }).join('');
+}
+function renderNav(){
+  const last = S.step === STEPS.length-1;
+  $('#stepnav').innerHTML = `<button type="button" class="btn ghost" data-act="back" ${S.step===0?'disabled':''}>← Back</button>
+    ${last ? '' : `<button type="button" class="btn primary" data-act="next">${S.step===STEPS.length-2 ? 'Review Covenant Sheet →' : 'Next →'}</button>`}`;
+}
+function renderReview(){
+  const missing = STEPS.slice(0,-1).map((st,i)=>({st,i,s:st.status()})).filter(x=>x.s!=='done');
+  return UI.head('Your Fallen Character Sheet', 'Download your finished sheet as a US Letter PDF or PNG, print it directly, or save an editable JSON file.') +
+    (missing.length ? `<div class="msgs"><div class="msg warn"><b>Still incomplete:</b> ${missing.map(x=>`<button type="button" class="btn small" data-act="goto" data-arg="${x.i}" style="margin:.15rem .2rem">${x.st.label}</button>`).join('')}</div></div>`
+                    : `<div class="msgs"><div class="msg ok">Every step is complete. What will you build with your second chance?</div></div>`) +
+    `<div class="export-bar">
+      <button type="button" class="btn primary" data-act="pdf">⬇ Download PDF</button>
+      <button type="button" class="btn" data-act="png">⬇ Download PNG</button>
+      <button type="button" class="btn" data-act="print">Print</button>
+      <button type="button" class="btn ghost" data-act="saveJson">Save editable file</button>
+    </div>
+    <div id="sheetWraps"><div class="sheet-wrap">${sheet()}</div></div>`;
+}
+
+function fitSheet(root){
+  root.querySelectorAll('.one').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && fs > 7 && g++ < 25){ fs -= .5; el.style.fontSize = fs + 'px'; }
+  });
+  root.querySelectorAll('.fit').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize || 9.6), lh = Math.round(fs * 1.35), g = 0;
+    while(el.scrollHeight > el.clientHeight + 1 && fs > 6.2 && g++ < 40){
+      fs = +(fs - .4).toFixed(1); lh = Math.max(7.2, Math.round(fs * 1.3));
+      el.style.fontSize = fs + 'px'; el.style.lineHeight = lh + 'px';
+    }
+  });
+}
+function scaleSheet(){
+  $$('#sheetWraps .sheet-wrap').forEach(wrap=>{
+    const sh = wrap.querySelector('.sheet'); if(!sh) return;
+    const sc = Math.min(1, wrap.clientWidth / 816);
+    sh.style.transform = `scale(${sc})`; wrap.style.height = (1056 * sc) + 'px';
+  });
+}
+
+function render(focusTop){
+  S.step = clamp(S.step|0, 0, STEPS.length-1);
+  const st = STEPS[S.step];
+  $('#panel').innerHTML = st.id === 'review' ? renderReview() : st.render();
+  renderRail(); $('#dossier').innerHTML = dossier(); renderNav();
+  if(st.id === 'review'){
+    const go = () => { $$('#sheetWraps .sheet').forEach(fitSheet); scaleSheet(); };
+    go(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if($('#sheetWraps')) go(); });
+  }
+  if(focusTop) window.scrollTo({top:0, behavior:'smooth'});
+  save();
+}
+function refreshLight(){ renderRail(); $('#dossier').innerHTML = dossier(); save(); }
+
+const LIBS = {
+  h2c:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+};
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    if(document.querySelector(`script[data-src="${src}"]`)) return res();
+    const s = document.createElement('script'); s.src = src; s.dataset.src = src;
+    s.onload = res; s.onerror = () => { s.remove(); rej(new Error('load')); };
+    document.head.appendChild(s);
+  });
+}
+function fileBase(){
+  return ((S.name||S.trueName||'demon').trim()).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'demon-character';
+}
+function buildExportSheet(){
+  const stage = $('#exportStage'); stage.innerHTML = sheet();
+  const el = stage.querySelector('.sheet'); fitSheet(el); return el;
+}
+async function exportPDF(){
+  toast('Forging your PDF…');
+  try{
+    await loadScript(LIBS.h2c); await loadScript(LIBS.pdf);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    const doc = new window.jspdf.jsPDF({unit:'pt', format:'letter', orientation:'portrait'});
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 612, 792);
+    doc.save(fileBase() + '-sheet.pdf'); toast('PDF downloaded.');
+  }catch(e){ toast('Use Print → "Save as PDF" if offline.', 4500); }
+}
+async function exportPNG(){
+  toast('Forging your PNG…');
+  try{
+    await loadScript(LIBS.h2c);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    canvas.toBlob(b=>download(b, fileBase() + '-sheet.png'), 'image/png'); toast('PNG downloaded.');
+  }catch(e){ toast('Could not build PNG here; try Print instead.', 4500); }
+}
+function preparePrint(){ const pa=$('#printArea'); pa.innerHTML=''; pa.appendChild(buildExportSheet().cloneNode(true)); }
+function download(blob, name){
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u), 1500);
+}
+
+let toastT;
+function toast(m, ms=2600){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'), ms); }
+
+function animateRoll(faceId, n, done){
+  const face = document.getElementById(faceId), res = rollDie(n);
+  if(!face || window.matchMedia('(prefers-reduced-motion: reduce)').matches){ done(res); return; }
+  face.classList.add('rolling'); let t = 0;
+  const iv = setInterval(()=>{ face.textContent = rollDie(n); if((t+=60)>=540){ clearInterval(iv); face.classList.remove('rolling'); done(res); } }, 60);
+}
+
+const TABLES = {escRoll:ESCAPE_TABLE, pactRoll:PACT_TABLE};
+S = fresh();
+try{ const raw = localStorage.getItem(STORE_KEY); if(raw) S = deepMerge(fresh(), JSON.parse(raw)); }catch(e){}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if(!b || b.disabled) return;
+  const act = b.dataset.act, arg = b.dataset.arg;
+  if(act==='goto'){ S.step=+arg; render(true); return; }
+  if(act==='next'){ S.step++; render(true); return; }
+  if(act==='back'){ S.step--; render(true); return; }
+  if(act==='pdf'){ exportPDF(); return; }
+  if(act==='png'){ exportPNG(); return; }
+  if(act==='print'){ preparePrint(); setTimeout(()=>window.print(), 60); return; }
+  if(act==='saveJson'){ download(new Blob([JSON.stringify({system:'demon-the-fallen', version:1, character:S}, null, 2)], {type:'application/json'}), fileBase()+'.json'); toast('Demon file saved.'); return; }
+  if(act==='loadJson'){ $('#loadFile').click(); return; }
+  if(act==='reset'){ if(confirm('Start over and clear this Fallen character from your browser?')){ S=fresh(); render(true); toast('Fresh sheet opened.'); } return; }
+  if(act==='rollTable'){ const tbl=TABLES[arg]; animateRoll('face-'+arg, tbl.length, r=>{ setPath(arg, r-1); render(); }); return; }
+  if(acts[act]){ if(acts[act](arg, b) !== false) render(); }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.field){
+    setPath(el.dataset.field, el.value);
+    const c = document.querySelector(`[data-count="${el.dataset.field}"]`);
+    if(c) c.textContent = `${el.value.length} / ${el.maxLength}`;
+    refreshLight();
+  }
+  if(el.dataset.num){
+    setPath(el.dataset.num, el.value==='' ? 0 : clamp(parseInt(el.value,10)||0, 0, 7));
+    render();
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.dataset.pick){ setPath(el.dataset.pick, el.value===''?null:+el.value); render(); return; }
+  if(el.dataset.sel){ setPath(el.dataset.sel, el.value); render(); return; }
+  if(el.dataset.fbLore && el.value){ S.freeLores[el.value] = (S.freeLores[el.value]||0)+1; render(); return; }
+  if(el.id==='loadFile' && el.files[0]){
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(d.system!=='demon-the-fallen' || !d.character) throw new Error('bad');
+        S = deepMerge(fresh(), d.character); S.step = STEPS.length-1; save(); render(); toast('Demon loaded.');
+      }catch(err){ toast('That file is not a Demon character from this page.', 4000); }
+    };
+    rd.readAsText(el.files[0]); el.value='';
+  }
+});
+
+window.addEventListener('resize', scaleSheet);
+window.addEventListener('beforeprint', preparePrint);
+render();
+</script>
+</body>
+</html>

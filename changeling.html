@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changeling: The Dreaming · Character Creator | Ryan Holliman, PhD</title>
+<meta name="description" content="Guided Changeling: The Dreaming (C20) character creation for Therapeutic Applications of Tabletop Roleplaying Games.">
+
+<!-- Fonts (Fontsource via jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/700.css">
+
+<style>
+:root{
+  --bg:#080917; --panel:rgba(16,18,38,.90); --line:rgba(45,212,191,.30);
+  --accent:#2dd4bf; --accent2:#a78bfa; --accent3:#fbbf24;
+  --text:#eff8ff; --muted:#8fa3bf; --soft:#cbe0f5; --ok:#4ade80;
+  --btn-text:#041a17; --input-bg:rgba(5,7,18,.62);
+  --card:rgba(255,255,255,.034); --card-line:rgba(255,255,255,.13);
+  --sel-bg:rgba(45,212,191,.11); --opt-bg:#101329;
+  --font-head:"Cinzel", Georgia, serif;
+  --font-body:"Barlow", system-ui, sans-serif;
+  --font-mono:"Share Tech Mono", monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.55}
+a{color:var(--accent)}
+button{font:inherit}
+
+.bgfx{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% 10%, rgba(167,139,250,.22), transparent 50%),
+    radial-gradient(ellipse at 85% 18%, rgba(45,212,191,.18), transparent 50%),
+    radial-gradient(ellipse at 50% 96%, rgba(251,191,36,.11), transparent 50%), var(--bg);}
+.bgfx::before{content:""; position:absolute; right:-90px; bottom:-90px; width:540px; height:540px; opacity:.18;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%232dd4bf' stroke-width='1.1'%3E%3Ccircle cx='200' cy='200' r='175' stroke-dasharray='3 7'/%3E%3Ccircle cx='200' cy='200' r='130' stroke='%23a78bfa'/%3E%3Cpath d='M200,25 C255,120 280,280 200,375 C120,280 145,120 200,25 Z' stroke='%23fbbf24' stroke-opacity='.65'/%3E%3Cpath d='M25,200 C120,145 280,120 375,200 C280,280 120,255 25,200 Z' stroke='%232dd4bf' stroke-opacity='.65'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;}
+.bgfx::after{content:""; position:absolute; inset:0; opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg%3E%3Ccircle cx='24' cy='32' r='1.4' fill='%232dd4bf' opacity='.7'/%3E%3Ccircle cx='96' cy='22' r='1.1' fill='%23fbbf24' opacity='.65'/%3E%3Ccircle cx='66' cy='88' r='1.5' fill='%23a78bfa' opacity='.7'/%3E%3Ccircle cx='118' cy='112' r='1' fill='%23fff' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");}
+
+.topbar{position:relative; z-index:2; display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  padding:1rem 1.5rem; border-bottom:1px solid var(--line); background:rgba(8,9,23,.80);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.back{font-family:var(--font-mono); text-decoration:none; color:var(--muted); font-size:.9rem}
+.back:hover{color:var(--accent)}
+.brand{flex:1; min-width:240px}
+.brand h1{margin:0; font-family:var(--font-head); font-weight:700; font-size:1.42rem; letter-spacing:.11em;
+  background:linear-gradient(90deg, #ffffff 0%, #99f6e4 46%, #ddd6fe 78%, #fde68a 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent}
+.brand p{margin:0; font-family:var(--font-mono); font-size:.78rem; color:var(--accent2); letter-spacing:.1em; text-transform:uppercase}
+.tools{display:flex; gap:.5rem; flex-wrap:wrap}
+
+.btn{font-family:var(--font-mono); font-size:.88rem; letter-spacing:.03em; border:1px solid var(--accent);
+  background:transparent; color:var(--accent); padding:.48rem .92rem; border-radius:8px; cursor:pointer;
+  transition:background .2s, box-shadow .2s, color .2s}
+.btn:hover{background:rgba(45,212,191,.14); box-shadow:0 0 14px rgba(45,212,191,.3)}
+.btn.primary{background:linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%); border-color:#99f6e4; color:var(--btn-text); font-weight:700}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.pink{border-color:var(--accent3); color:var(--accent3)}
+.btn.pink:hover{background:rgba(251,191,36,.14); box-shadow:0 0 14px rgba(251,191,36,.28)}
+.btn.ghost{border-color:var(--card-line); color:var(--muted)}
+.btn.small{padding:.28rem .6rem; font-size:.79rem}
+.btn:disabled{opacity:.35; cursor:not-allowed; box-shadow:none; background:transparent}
+.btn:focus-visible,.choice:focus-visible,.rail button:focus-visible,.tile:focus-visible{outline:2px solid var(--accent3); outline-offset:2px}
+
+input[type=text], input[type=number], textarea, select{width:100%; font:inherit; color:var(--text);
+  background:var(--input-bg); border:1px solid rgba(45,212,191,.34); border-radius:8px; padding:.58rem .75rem}
+textarea{min-height:92px; resize:vertical}
+select{cursor:pointer}
+select option{background:var(--opt-bg); color:var(--text)}
+input:focus, textarea:focus, select:focus{outline:none; border-color:var(--accent3); box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+label.fl{display:block; font-family:var(--font-mono); font-size:.8rem; color:var(--accent3); letter-spacing:.07em; text-transform:uppercase; margin:1.05rem 0 .32rem}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:0 16px}
+
+.shell{position:relative; z-index:1; display:grid; grid-template-columns:245px minmax(0,1fr); gap:26px; max-width:1280px; margin:0 auto; padding:24px 20px 60px}
+main{min-width:0}
+.rail{position:sticky; top:16px; align-self:start}
+.rail h3{font-family:var(--font-mono); font-weight:400; font-size:.76rem; color:var(--muted); letter-spacing:.18em; margin:0 0 .6rem .3rem}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.rail button{width:100%; display:flex; align-items:center; gap:.6rem; text-align:left; background:transparent; border:1px solid transparent; border-radius:8px; padding:.38rem .55rem; color:var(--muted); cursor:pointer}
+.rail button:hover{background:var(--card); color:var(--text)}
+.rail button.cur{border-color:var(--line); background:var(--sel-bg); color:#fff}
+.rail .n{font-family:var(--font-mono); font-size:.8rem; color:var(--accent2); width:1.4rem}
+.rail .lbl{flex:1; font-size:.91rem}
+.rail .st{width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:.65rem; border:1px solid var(--card-line); color:transparent; flex:none}
+.rail .st.done{background:var(--ok); border-color:var(--ok); color:#041a0b}
+.rail .st.warn{background:var(--accent3); border-color:var(--accent3); color:#1f1300}
+
+.dossier{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:center; font-family:var(--font-mono); font-size:.84rem;
+  padding:.68rem 1rem; margin-bottom:14px; border:1px solid var(--line); border-radius:10px; background:rgba(8,9,23,.72)}
+.dossier .who{font-family:var(--font-head); font-weight:700; font-size:.88rem; letter-spacing:.08em; color:#fff}
+.dossier .k{color:var(--muted)}
+.dossier .v{color:var(--accent)}
+.dossier .sep{flex:1}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 28px 28px;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.eyebrow{font-family:var(--font-mono); color:var(--accent2); font-size:.8rem; letter-spacing:.15em; margin:0 0 .25rem}
+.panel h2{margin:0 0 .55rem; font-family:var(--font-head); font-weight:700; font-size:1.5rem; letter-spacing:.08em; text-transform:uppercase; color:#f4fbff; text-shadow:0 0 16px rgba(45,212,191,.32)}
+.lead{color:var(--soft); max-width:74ch; margin:.2rem 0 1rem}
+.panel h4{font-family:var(--font-head); font-size:.86rem; letter-spacing:.13em; text-transform:uppercase; color:var(--accent3); margin:1.45rem 0 .6rem}
+.stepnav{display:flex; justify-content:space-between; gap:1rem; margin-top:18px}
+
+.msgs{display:flex; flex-direction:column; gap:.4rem; margin:0 0 1rem}
+.msg{padding:.55rem .85rem; border-radius:8px; font-size:.92rem; border-left:3px solid}
+.msg.warn{border-color:var(--accent3); background:rgba(251,191,36,.1); color:#fef0c7}
+.msg.err{border-color:#fb7185; background:rgba(251,113,133,.12); color:#fecdd3}
+.msg.ok{border-color:var(--ok); background:rgba(74,222,128,.09); color:#dcfce7}
+.msg.info{border-color:var(--accent2); background:rgba(167,139,250,.11); color:#ede9fe}
+
+.choice-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(262px,1fr)); gap:15px}
+.choice-grid.two{grid-template-columns:repeat(auto-fill, minmax(320px,1fr))}
+.choice{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer;
+  background:var(--card); border:1px solid var(--card-line); border-radius:12px; padding:15px;
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .2s}
+.choice:hover{border-color:rgba(45,212,191,.65); transform:translateY(-2px)}
+.choice.sel{border-color:var(--accent3); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent3), 0 0 24px rgba(45,212,191,.24)}
+.choice.sel::after{content:"✓ CHOSEN"; position:absolute; top:10px; right:10px; z-index:4;
+  font-family:var(--font-mono); font-size:.7rem; color:var(--accent3);
+  background:rgba(8,9,23,.9); border:1px solid var(--accent3); border-radius:999px; padding:.16rem .52rem}
+.choice .ttl{display:block; font-family:var(--font-head); font-weight:700; font-size:1.02rem; letter-spacing:.06em; color:#fff; margin-bottom:.12rem; padding-right:5rem}
+.choice .sub{display:block; font-family:var(--font-mono); font-size:.76rem; color:var(--accent2); margin-bottom:.45rem}
+.choice .body{display:block; font-size:.91rem; color:var(--soft)}
+
+.choice.has-img{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.choice.has-img .ttl{padding-right:0}
+.choice-media{position:relative; display:block; width:100%; aspect-ratio:16 / 10; overflow:hidden;
+  background:#0c0e22; border-bottom:1px solid rgba(45,212,191,.26); flex:none}
+.choice-media.dual{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(167,139,250,.32); aspect-ratio:8 / 5}
+.choice-media-pane{position:relative; display:block; width:100%; height:100%; min-height:0; overflow:hidden; background:#0c0e22}
+.choice-media img{width:100%; height:100%; object-fit:cover; display:block;
+  filter:contrast(1.04) saturate(1.06) brightness(.95); transition:transform .38s ease, filter .38s ease}
+.choice:hover .choice-media img{transform:scale(1.04); filter:contrast(1.08) saturate(1.16) brightness(1)}
+.choice-media::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(180deg, rgba(8,9,23,.04) 0%, rgba(8,9,23,.18) 60%, rgba(16,18,38,.93) 100%)}
+.choice-content{display:block; padding:13px 15px 14px; flex:1}
+
+.step-banner{position:relative; width:100%; height:168px; border-radius:12px; overflow:hidden;
+  border:1px solid var(--line); margin:.2rem 0 1.2rem; background:#0c0e22; box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.step-banner img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.08) contrast(1.04)}
+.step-banner::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(8,9,23,.8) 0%, rgba(8,9,23,.18) 50%, rgba(8,9,23,.72) 100%),
+    linear-gradient(180deg, transparent 42%, rgba(16,18,38,.94) 100%)}
+.step-banner-cap{position:absolute; bottom:9px; left:13px; z-index:2;
+  font-family:var(--font-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); text-shadow:0 1px 8px #000}
+
+.slot-path-tag{position:absolute; bottom:6px; left:6px; right:6px; z-index:3;
+  font-family:var(--font-mono); font-size:.63rem; color:#fef0c7; text-align:center;
+  background:rgba(8,9,23,.92); border:1px solid rgba(251,191,36,.7); border-radius:5px;
+  padding:.14rem .35rem; pointer-events:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem}
+.chip{font-family:var(--font-mono); font-size:.73rem; padding:.12rem .5rem; border-radius:20px; border:1px solid var(--card-line); color:var(--soft)}
+.chip.c{border-color:rgba(45,212,191,.55); color:#99f6e4}
+.chip.v{border-color:rgba(167,139,250,.55); color:#ddd6fe}
+.chip.a{border-color:rgba(251,191,36,.6); color:var(--accent3)}
+.chip.ok{border-color:rgba(74,222,128,.6); color:#86efac}
+.chip.p{border-color:#fb7185; color:#fecdd3}
+
+.pool{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.72rem 1rem; border:1px dashed rgba(45,212,191,.45); border-radius:10px; margin:.4rem 0 1rem; background:rgba(0,0,0,.34)}
+.pool .big{font-family:var(--font-mono); font-size:1.75rem; color:var(--accent3); line-height:1}
+.pool .big.over{color:#fb7185}
+.pool .of{font-family:var(--font-mono); color:var(--muted); font-size:.88rem}
+
+.hgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:.6rem}
+.hcol{border:1px solid var(--card-line); border-radius:10px; padding:12px; background:var(--card)}
+.hcol h5{margin:0 0 .35rem; font-family:var(--font-head); text-transform:uppercase; letter-spacing:.09em; color:var(--accent3); font-size:.94rem; display:flex; justify-content:space-between; align-items:center}
+.prio-bar{display:flex; gap:4px; margin-bottom:.65rem}
+.prio-bar button{flex:1; font-family:var(--font-mono); font-size:.73rem; padding:.26rem .3rem; border-radius:6px; border:1px solid var(--card-line); background:rgba(0,0,0,.3); color:var(--muted); cursor:pointer}
+.prio-bar button.on{border-color:var(--accent3); background:rgba(251,191,36,.16); color:#fff; font-weight:700}
+.hrow{display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.28rem 0; border-bottom:1px dashed rgba(255,255,255,.08)}
+.hrow:last-child{border-bottom:0}
+.hrow span small{display:block; color:var(--muted); font-size:.75rem; line-height:1.2}
+
+.dotpick{display:inline-flex; gap:4px; align-items:center; flex:none}
+.dotpick button{width:19px; height:19px; border-radius:50%; border:1.8px solid rgba(153,246,228,.55); background:transparent; cursor:pointer; padding:0; transition:transform .12s}
+.dotpick button.on{background:var(--accent); border-color:var(--accent)}
+.dotpick button.freebie{background:var(--accent3); border-color:var(--accent3)}
+.dotpick button.locked{background:rgba(251,191,36,.45); border-color:var(--accent3); cursor:default}
+.dotpick button:not(:disabled):hover{border-color:#fff; transform:scale(1.1)}
+.dotpick button:disabled{opacity:.25; cursor:not-allowed}
+.dotpick button.zero{border-radius:4px; width:19px; border-style:dashed; border-color:rgba(255,255,255,.28); color:var(--muted); font-size:.66rem; font-family:var(--font-mono)}
+
+.rows{display:flex; flex-direction:column; gap:8px}
+.row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; padding:10px 14px; border:1px solid var(--card-line); border-radius:10px; background:var(--card)}
+.row .nm{font-weight:700; color:#fff}
+.row .ds{font-size:.85rem; color:var(--soft); margin-top:.1rem}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:12px; margin:1rem 0}
+.stat{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:rgba(0,0,0,.35)}
+.stat .t{font-family:var(--font-head); font-size:.76rem; letter-spacing:.12em; color:var(--accent3); text-transform:uppercase}
+.stat .n{font-family:var(--font-mono); font-size:2.35rem; line-height:1.15; color:#fff}
+
+.slot{border:1px solid var(--card-line); border-radius:12px; padding:13px; background:var(--card); display:flex; flex-direction:column; gap:.55rem}
+.slot.filled{border-color:rgba(45,212,191,.55)}
+.slot-head{display:flex; justify-content:space-between; font-family:var(--font-head); font-size:.74rem; letter-spacing:.12em; color:var(--accent3); text-transform:uppercase}
+.slot-head .dt{font-family:var(--font-mono); color:var(--accent2); font-size:.82rem}
+.slot-main{display:flex; gap:.8rem; align-items:flex-start; min-height:54px}
+.die-face{flex:none; width:46px; height:46px; border-radius:10px; border:1px solid var(--accent); display:grid; place-items:center; font-family:var(--font-mono); font-size:1.35rem; color:#fff; background:rgba(45,212,191,.12)}
+.die-face.rolling{animation:shake .12s linear infinite; border-color:var(--accent3)}
+@keyframes shake{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+.slot-text{font-size:.92rem}
+.slot-ctrl{display:flex; gap:.5rem; align-items:center}
+.slot-ctrl .btn{white-space:nowrap; flex:none}
+.slot-ctrl select{padding:.4rem .5rem; font-size:.84rem}
+
+.list-edit{display:flex; flex-direction:column; gap:8px}
+.list-edit .li{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 74px auto; gap:8px; align-items:center}
+.list-edit .li.cantrip{grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.35fr) auto}
+
+.example{border-left:3px solid var(--accent2); padding:.55rem .9rem; margin:.75rem 0; background:rgba(167,139,250,.09); color:var(--soft); font-style:italic; font-size:.92rem}
+.counter{font-family:var(--font-mono); font-size:.74rem; color:var(--muted); text-align:right; margin-top:.22rem}
+.inline-actions{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.75rem 0 .35rem}
+
+.export-bar{display:flex; gap:.6rem; flex-wrap:wrap; margin:.2rem 0 1rem}
+.sheet-wrap{position:relative; width:100%; overflow:hidden; border-radius:6px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.6)}
+.sheet-wrap .sheet{transform-origin:top left; position:absolute; top:0; left:0}
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; z-index:50; background:#11142b; border:1px solid var(--accent); color:#fff; padding:.68rem 1.1rem; border-radius:10px; font-family:var(--font-mono); font-size:.88rem; transition:opacity .3s, transform .3s; pointer-events:none; max-width:90vw}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+#exportStage{position:fixed; left:-12000px; top:0; width:816px; z-index:-1}
+#printArea{display:none}
+.credit{max-width:1280px; margin:0 auto; padding:0 20px 30px; position:relative; z-index:1; font-size:.76rem; color:var(--muted); font-family:var(--font-mono)}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr); padding:16px 12px 50px}
+  .rail{position:static}
+  .rail h3{display:none}
+  .rail ol{flex-direction:row; overflow-x:auto; padding-bottom:6px}
+  .rail button{flex-direction:column; gap:2px; width:auto; min-width:54px; padding:.35rem .4rem}
+  .rail .lbl{display:none}
+  .panel{padding:20px 16px}
+  .hgrid{grid-template-columns:1fr}
+  .list-edit .li, .list-edit .li.cantrip{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none !important; transition:none !important} }
+
+/* US Letter Printable C20 Sheet */
+.sheet{width:816px; height:1056px; background:#fff; color:#151829; padding:18px; font-family:"Barlow", Arial, sans-serif; position:relative}
+.sheet *{box-sizing:border-box}
+.sheet .fit{overflow:hidden; white-space:pre-wrap; word-wrap:break-word}
+.sheet .one{white-space:nowrap; overflow:hidden}
+.csheet .sh{border:2px solid #1d223b; height:100%; display:flex; flex-direction:column}
+.csheet .top{display:flex; justify-content:space-between; align-items:center; padding:5px 12px; border-bottom:2px solid #1d223b; background:#f2f7f8; flex:none}
+.csheet .top .t{font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:20px; letter-spacing:.09em; color:#182038}
+.csheet .top .t small{font-family:"Barlow Condensed", sans-serif; font-size:11px; letter-spacing:.25em; margin-left:8px; color:#0f766e}
+.csheet .top .s{font-family:"Barlow Condensed", sans-serif; font-size:10px; font-weight:600; letter-spacing:.24em; color:#555}
+.csheet .id{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:3px 12px; padding:5px 12px 6px; border-bottom:1.8px solid #1d223b; flex:none}
+.csheet .lbl{font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:#495678}
+.csheet .f{font-family:"Courier Prime", monospace; font-size:10.8px; font-weight:700; border-bottom:1px solid #a6b0c4; min-height:15px; line-height:15px; color:#111}
+.csheet .sec{font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:10.2px; letter-spacing:.25em; text-align:center; background:#1d223b; color:#fff; padding:2px 0; flex:none}
+.csheet .tri{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 14px; padding:4px 12px 5px; border-bottom:1.5px solid #1d223b; flex:none}
+.csheet .tri h6{margin:0 0 2px; font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:9.5px; letter-spacing:.22em; text-align:center; color:#1f2d52; border-bottom:1px solid #dce2ec}
+.csheet .tr{display:flex; justify-content:space-between; align-items:center; font-size:10.1px; line-height:14.8px}
+.csheet .d{display:inline-flex; gap:2px; flex:none}
+.csheet .d i{width:8.5px; height:8.5px; border-radius:50%; border:1.2px solid #1d223b; display:inline-block}
+.csheet .d i.on{background:#1d223b}
+.csheet .bottom{display:grid; grid-template-columns:1.05fr 1fr 1.05fr; flex:1; min-height:0}
+.csheet .bcol{border-right:1.5px solid #1d223b; padding:5px 9px; display:flex; flex-direction:column; gap:5px; min-height:0}
+.csheet .bcol:last-child{border-right:0}
+.csheet .bcol h6{margin:0; font-family:"Cinzel", Georgia, serif; font-weight:700; font-size:9.3px; letter-spacing:.16em; color:#1d223b; border-bottom:1.2px solid #1d223b; padding-bottom:1px}
+.csheet .trow{display:flex; gap:2.5px; flex-wrap:wrap; justify-content:center; margin-top:2px}
+.csheet .trow i{width:12px; height:12px; border:1.2px solid #1d223b; display:inline-block}
+.csheet .trow i.rnd{border-radius:50%}
+.csheet .trow i.on{background:#1d223b}
+.csheet .txt{font-family:"Courier Prime", monospace; font-size:9.6px; line-height:13.2px; color:#111; white-space:pre-wrap}
+.csheet .hlth{display:grid; grid-template-columns:1fr 1fr; gap:0 8px; font-size:9.4px}
+.csheet .hlth div{display:flex; justify-content:space-between; align-items:center; border-bottom:1px dotted #ccc; line-height:14px}
+.csheet .hlth b{width:11px; height:11px; border:1.1px solid #1d223b; display:inline-block; margin-left:3px}
+.csheet .foot{height:18px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; border-top:1.8px solid #1d223b; background:#f2f7f8; font-family:"Barlow Condensed", sans-serif; font-size:8.3px; font-weight:600; letter-spacing:.2em; color:#444; flex:none}
+
+@page{size:letter; margin:0}
+@media print{
+  body{background:#fff}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important}
+  #printArea .sheet{width:8.5in; height:11in; break-after:page}
+}
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="index.html">← All systems</a>
+  <div class="brand">
+    <h1>Changeling: The Dreaming</h1>
+    <p>Freehold Chronicle · 20th Anniversary Rules · Guard the Spark</p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn small ghost" data-act="saveJson">Save file</button>
+    <button type="button" class="btn small ghost" data-act="loadJson">Load file</button>
+    <button type="button" class="btn small pink" data-act="reset">Start over</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Character creation steps">
+    <h3>// CHRYSALIS PATH</h3>
+    <ol id="rail"></ol>
+  </nav>
+  <main>
+    <div class="dossier" id="dossier" aria-live="polite"></div>
+    <section class="panel" id="panel"></section>
+    <nav class="stepnav" id="stepnav"></nav>
+  </main>
+</div>
+
+<p class="credit">Changeling: The Dreaming (20th Anniversary Edition) is property of Paradox Interactive / Onyx Path Publishing. Summaries are adapted for classroom character creation; see the C20 core rulebook for complete Art, Realm, and Birthright rules.</p>
+
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+<div id="exportStage" aria-hidden="true"></div>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SHOW_IMAGE_SLOT_PATHS = new URLSearchParams(window.location.search).get('slots') === '1';
+
+const CF = [
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80'
+];
+const CM = [
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80'
+];
+
+function dualSlot(prefix, labelBase, idx, accent){
+  return [
+    {local:`images/changeling/${prefix}-1.jpg`, web:CF[idx % CF.length], label:`${labelBase} // A`, accent:accent||'teal',   fig:'f', pos:'center 18%'},
+    {local:`images/changeling/${prefix}-2.jpg`, web:CM[idx % CM.length], label:`${labelBase} // B`, accent:accent||'violet', fig:'m', pos:'center 18%'}
+  ];
+}
+
+const IMAGE_SLOTS = {
+  kith: {
+    boggan: dualSlot('kith-boggan', 'BOGGAN // HEARTHKEEPER',  0, 'gold'),
+    eshu:   dualSlot('kith-eshu',   'ESHU // WAYFARER',        1, 'teal'),
+    nocker: dualSlot('kith-nocker', 'NOCKER // ARTIFICER',     2, 'gold'),
+    pooka:  dualSlot('kith-pooka',  'POOKA // SHAPESHIFTER',   3, 'teal'),
+    redcap: dualSlot('kith-redcap', 'REDCAP // IRONCLAD',      4, 'violet'),
+    satyr:  dualSlot('kith-satyr',  'SATYR // REVELER',        5, 'gold'),
+    sidhe:  dualSlot('kith-sidhe',  'SIDHE // ARCADIAN NOBLE', 0, 'violet'),
+    sluagh: dualSlot('kith-sluagh', 'SLUAGH // SECRET-KEEPER', 1, 'violet'),
+    troll:  dualSlot('kith-troll',  'TROLL // SWORN GUARDIAN', 2, 'teal')
+  },
+  court: {
+    seelie:   dualSlot('court-seelie',   'SEELIE COURT // SUMMER HONOR',    3, 'gold'),
+    unseelie: dualSlot('court-unseelie', 'UNSEELIE COURT // WINTER CHANGE', 4, 'violet')
+  },
+  seeming: {
+    childling: {local:'images/changeling/seeming-childling.jpg', web:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', label:'CHILDLING // UNTAMED WONDER', pos:'center 45%'},
+    wilder:    {local:'images/changeling/seeming-wilder.jpg',    web:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80', label:'WILDER // RESTLESS FIRE',     pos:'center 45%'},
+    grump:     {local:'images/changeling/seeming-grump.jpg',     web:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80', label:'GRUMP // STEADFAST KEEPER',   pos:'center 45%'}
+  },
+  banners: {
+    concept:    {local:'images/changeling/banner-chrysalis.jpg', web:'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80', label:'THE CHRYSALIS // AWAKENING THE FAE SOUL WITHIN',        pos:'center 45%'},
+    thresholds: {local:'images/changeling/banner-glamour.jpg',   web:'https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=80', label:'GLAMOUR & BANALITY // KINDLING WONDER IN A GREY WORLD', pos:'center 48%'},
+    identity:   {local:'images/changeling/banner-freehold.jpg',  web:'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80', label:'THE FREEHOLD // HEARTH, MOTLEY & SWORN OATHS',          pos:'center 45%'}
+  }
+};
+
+function faeSvg(label, accent, fig){
+  const pal = {teal:{a:'#2dd4bf',b:'#0d292b'}, violet:{a:'#a78bfa',b:'#1e1438'}, gold:{a:'#fbbf24',b:'#2b200d'}}[accent] || {a:'#2dd4bf',b:'#0d292b'};
+  const safe = String(label || 'FREEHOLD').replace(/[<>&"']/g, '');
+  if(fig === 'f' || fig === 'm'){
+    const bust = fig === 'f'
+      ? `<circle cx="160" cy="118" r="62" fill="none" stroke="${pal.a}" stroke-opacity="0.35" stroke-dasharray="3 5"/><path d="M160 56 C118 56 96 90 98 136 C100 166 90 190 82 206 L124 206 C130 186 138 176 160 176 C182 176 190 186 196 206 L238 206 C230 190 220 166 222 136 C224 90 202 56 160 56 Z" fill="${pal.a}" fill-opacity="0.22"/><ellipse cx="160" cy="122" rx="34" ry="42" fill="#0d1024" stroke="${pal.a}" stroke-opacity="0.6" stroke-width="2"/><path d="M60 365 C68 258 110 230 160 230 C210 230 252 258 260 365 Z" fill="#0d1024" stroke="${pal.a}" stroke-opacity="0.5" stroke-width="2"/>`
+      : `<circle cx="160" cy="118" r="62" fill="none" stroke="${pal.a}" stroke-opacity="0.35" stroke-dasharray="3 5"/><rect x="124" y="80" width="72" height="86" rx="34" fill="#0d1024" stroke="${pal.a}" stroke-opacity="0.6" stroke-width="2"/><path d="M44 365 C54 250 98 222 160 222 C222 222 266 250 276 365 Z" fill="#0d1024" stroke="${pal.a}" stroke-opacity="0.5" stroke-width="2"/>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.b}"/><stop offset="100%" stop-color="#080917"/></linearGradient></defs><rect width="320" height="400" fill="url(#g)"/>${bust}<text x="160" y="382" text-anchor="middle" fill="${pal.a}" font-family="monospace" font-size="13" letter-spacing="2">${safe}</text></svg>`).replace(/'/g,'%27');
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${pal.b}"/><stop offset="100%" stop-color="#080917"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><circle cx="320" cy="175" r="95" fill="none" stroke="${pal.a}" stroke-opacity="0.35" stroke-dasharray="4 6"/><text x="28" y="346" fill="${pal.a}" font-family="monospace" font-size="15" letter-spacing="3">${safe}</text></svg>`).replace(/'/g,'%27');
+}
+
+window.handleSlotImgError = function(img){
+  const st = img.dataset.fbStage || '0';
+  if(st === '0' && img.dataset.web){ img.dataset.fbStage = '1'; img.src = img.dataset.web; }
+  else if(st !== '2'){ img.dataset.fbStage = '2'; img.onerror = null; img.src = faeSvg(img.dataset.label, img.dataset.accent, img.dataset.fig); }
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum = o => Object.values(o||{}).reduce((a,b)=>a+(+b||0), 0);
+const rollDie = n => 1 + Math.floor(Math.random()*n);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+function slotImgTag(s, defPos){
+  const src = s.local || s.web, web = s.local ? (s.web || '') : '';
+  const tag = SHOW_IMAGE_SLOT_PATHS && s.local ? `<span class="slot-path-tag">${esc(s.local)}</span>` : '';
+  return `<img src="${esc(src)}" data-web="${esc(web)}" data-label="${esc(s.label||'')}" data-accent="${esc(s.accent||'teal')}" data-fig="${esc(s.fig||'')}" alt="${esc(s.label||'')}" loading="lazy" style="object-position:${esc(s.pos||defPos||'center 20%')}" onerror="handleSlotImgError(this)">${tag}`;
+}
+function choiceMediaHTML(cfg){
+  if(!cfg) return '';
+  if(Array.isArray(cfg)){
+    const v = cfg.filter(x => x && (x.local || x.web));
+    return v.length ? `<span class="choice-media dual">${v.slice(0,2).map(x=>`<span class="choice-media-pane">${slotImgTag(x, 'center 18%')}</span>`).join('')}</span>` : '';
+  }
+  return (cfg.local || cfg.web) ? `<span class="choice-media">${slotImgTag(cfg, 'center 40%')}</span>` : '';
+}
+function stepBannerHTML(stepId){
+  const cfg = IMAGE_SLOTS.banners && IMAGE_SLOTS.banners[stepId];
+  return (cfg && (cfg.local || cfg.web)) ? `<div class="step-banner">${slotImgTag(cfg, 'center 45%')}${cfg.label?`<span class="step-banner-cap">${esc(cfg.label)}</span>`:''}</div>` : '';
+}
+
+/* =========================================================
+   CHANGELING: THE DREAMING (C20) DATA
+   ========================================================= */
+const KITHS = [
+  {id:'boggan', name:'Boggan', sub:'Hearthkeepers & Artisans', desc:'Warm-hearted makers and community anchors who notice every unspoken social current around the table.', birth:'Craftwork (3× speed unobserved) & Social Dynamics (-2 diff to read group ties).', frail:'Call of the Needy — Cannot turn away someone genuinely asking for help.'},
+  {id:'eshu',   name:'Eshu',   sub:'Storytellers & Wayfarers', desc:'Silver-tongued wanderers who follow auspicious roads, trade tall tales, and land on their feet.', birth:'Spirit Pathways (instinct for timing/routes) & Tale-craft (-2 Performance/Expression diff).', frail:'Recklessness — Hard-pressed to decline a worthy wager or unexplored crossroads.'},
+  {id:'nocker', name:'Nocker', sub:'Master Artificers',        desc:'Perfectionist engineers who forge impossible chimera and coax stubborn machines to obey.', birth:'Make It Work (craft marvelous devices) & Fix-It (coax broken gear back to life).', frail:'Flaw-Bound — Every creation carries one tiny eccentric quirk.'},
+  {id:'pooka',  name:'Pooka',  sub:'Animal Tricksters',        desc:'Affectionate shapeshifters tied to an animal affinity who disarm heavy truths with sideways humor.', birth:'Shapechanging (shift into chosen animal) & Confidant (draw out honest feelings).', frail:'Never the Straight Truth — Must weave a playful twist into plain statements.'},
+  {id:'redcap', name:'Redcap', sub:'Fierce Street Survivors',  desc:'Unflinching boundary-testers whose intimidating grit masks fierce loyalty to their motley.', birth:'Dark Appetite (bite through anything) & Bully Browbeat (-2 Intimidation diff).', frail:'Rough Reputation — Social rolls with wary strangers carry +2 diff until trust is earned.'},
+  {id:'satyr',  name:'Satyr',  sub:'Passionate Philosophers',  desc:'Musicians, athletes, and mentors who believe wisdom comes from living wholeheartedly.', birth:'Gift of Pan (song kindles courage) & Fleetness (+1 Physical stamina/speed).', frail:'Passion\'s Pull — Sweeping mood swings when celebration or grief runs high.'},
+  {id:'sidhe',  name:'Sidhe',  sub:'Arcadian Nobles',          desc:'Radiant nobles of high glamour whose presence inspires awe—and feels Autumn\'s ache keenly.', birth:'Awe & Beauty (+2 Appearance, even above 5) & Noble Bearing (+2 bonus Realm dots).', frail:'Curse of Banality — Everyday Banality stings doubly hard when hope falters.'},
+  {id:'sluagh', name:'Sluagh', sub:'Whispering Archivists',    desc:'Hushed, observant keepers of forgotten corners who see clearly through shadows and illusions.', birth:'Sharpened Senses (-2 Alertness/Kenning diff) & Contortion (slip tight bonds).', frail:'Hushed Voice — Never speak above a whisper; brash crowds rattle your poise.'},
+  {id:'troll',  name:'Troll',  sub:'Sworn Titans of Honor',    desc:'Steadfast protectors whose towering strength grows from the promises they refuse to break.', birth:'Titan\'s Might (extra Bruised level & power) & Stalwart Will (+1 Willpower).', frail:'Bond of Duty — Breaking a sworn oath drains your strength until mended.'}
+];
+
+const SEEMINGS = [
+  {id:'childling', name:'Childling', sub:'Wonder & Discovery',   gl:5, wp:2, ban:1, bonus:'Highest starting Glamour (5) and lowest Banality (1); shines when appealing to curiosity.'},
+  {id:'wilder',    name:'Wilder',    sub:'Passion & Becoming',   gl:4, wp:3, ban:3, bonus:'Balanced Glamour (4), Willpower (3), and Banality (3); thrives on bold action.'},
+  {id:'grump',     name:'Grump',     sub:'Wisdom & Stewardship', gl:3, wp:5, ban:5, bonus:'Strongest starting Willpower (5) to weather Banality (5); steady anchor for the motley.'}
+];
+
+const COURTS = [
+  {id:'seelie',   name:'Seelie Court',   sub:'Guardians of Honor, Harmony & Tradition', code:'Honor above convenience · Beauty is life · Never forget a debt · Protect the hearth.'},
+  {id:'unseelie', name:'Unseelie Court', sub:'Champions of Change, Freedom & Passion',  code:'Change renews the world · Glamour belongs to the bold · Question stale rules.'}
+];
+
+const LEGACIES = {
+  seelie:   ['Courtier','Crafter','Dandy','Hermit','Orchid','Paladin','Regent','Sage','Squire','Troubadour','Wayfarer'],
+  unseelie: ['Beast','Fatalist','Fool','Knave','Outlaw','Peacock','Philanthropist','Ringleader','Rogue','Savage','Visionary']
+};
+
+const ATTRS = [
+  {g:'Physical', id:'phys', items:[['strength','Strength','Physical power.'],['dexterity','Dexterity','Grace & precision.'],['stamina','Stamina','Endurance.']]},
+  {g:'Social',   id:'soc',  items:[['charisma','Charisma','Warmth & charm.'],['manipulation','Manipulation','Persuasion & wit.'],['appearance','Appearance','Presence & radiance.']]},
+  {g:'Mental',   id:'ment', items:[['perception','Perception','Spotting subtle cues.'],['intelligence','Intelligence','Memory & lore.'],['wits','Wits','Quick thinking.']]}
+];
+
+const ABILS = [
+  {g:'Talents',    id:'tal', items:['Alertness','Athletics','Brawl','Empathy','Expression','Intimidation','Kenning','Leadership','Streetwise','Subterfuge']},
+  {g:'Skills',     id:'skl', items:['Animal Ken','Crafts','Drive','Etiquette','Firearms','Larceny','Melee','Performance','Stealth','Survival']},
+  {g:'Knowledges', id:'knw', items:['Academics','Computer','Enigmas','Gremayre','Investigation','Law','Medicine','Mythology','Politics','Science']}
+];
+
+const ARTS = [
+  {id:'chicanery',    name:'Chicanery',    d:'Illusions, disguises, misdirection, and slipping unseen past watchful eyes.'},
+  {id:'legerdemain',  name:'Legerdemain',  d:'Telekinetic sleight-of-hand and conjuring small chimera into motion.'},
+  {id:'metamorphosis',name:'Metamorphosis',d:'Shapeshifting size, features, or form into mythic or woodland creatures.'},
+  {id:'naming',       name:'Naming',       d:'Reading and reweaving the True Names that give things their nature.'},
+  {id:'oneiromancy',  name:'Oneiromancy',  d:'Stepping into dreams, soothing nightmares, and shaping slumber.'},
+  {id:'primal',       name:'Primal',       d:'Calling on elemental vitality—oak, wind, hearth-fire, and healing bloom.'},
+  {id:'pyretics',     name:'Pyretics',     d:'Kindling inner courage, warmth, candlelight, and dazzling foxfire.'},
+  {id:'skycraft',     name:'Skycraft',     d:'Summoning gusts, mist, thunderclaps, and riding rooftop currents.'},
+  {id:'soothsay',     name:'Soothsay',     d:'Reading omens, auspicious threads of fate, and turning points.'},
+  {id:'sovereign',    name:'Sovereign',    d:'Courtly presence, binding oaths of truce, and compelling parley.'},
+  {id:'wayfare',      name:'Wayfare',      d:'Impossible leaps, wind-swift sprints, and opening trods across distance.'}
+];
+
+const REALMS = [
+  {id:'actor',  name:'Actor',  d:'Affects mortals and social ties—from close allies (●) to strangers (●●●+).'},
+  {id:'fae',    name:'Fae',    d:'Affects Changelings, chimera, trods, and Dreaming-born beings.'},
+  {id:'nature', name:'Nature', d:'Affects living plants, animals, weather, stone, and wild elements.'},
+  {id:'prop',   name:'Prop',   d:'Affects crafted objects—keys, garments, instruments, doors, and gear.'},
+  {id:'scene',  name:'Scene',  d:'Expands a cantrip across an entire room, alley, stage, or glade.'},
+  {id:'time',   name:'Time',   d:'Delays, extends, or triggers a cantrip at an exact future beat.'}
+];
+
+const BACKGROUNDS = [
+  {id:'Chimera',     d:'Dream-forged companions, tools, or keepsakes visible to fae eyes.'},
+  {id:'Contacts',    d:'Everyday mortals and Dreamers who trade news and favors.'},
+  {id:'Dreamers',    d:'Inspired artists or visionaries whose creative spark replenishes Glamour.'},
+  {id:'Holdings',    d:'Stewardship over a Freehold hearth and its balefire.'},
+  {id:'Mentor',      d:'An older Kithain guide who teaches Gremayre and courtly survival.'},
+  {id:'Remembrance', d:'Past-life fae echoes offering intuition in a pinch.'},
+  {id:'Resources',   d:'Mortal income, workspace, and material stability.'},
+  {id:'Retinue',     d:'Loyal mortal friends or helpers assisting your household.'},
+  {id:'Title',       d:'Recognized rank or sworn office in local Kithain society.'},
+  {id:'Treasure',    d:'A permanent enchanted heirloom holding Glamour or a stored cantrip.'}
+];
+
+const CHRYSALIS_TABLE = [
+  {t:'Mid-song or mid-canvas, shimmering light spilled off your hands—and a winged courier bowed from the rafters.'},
+  {t:'An ordinary childhood keepsake blazed into an ornate chimerical key when someone you loved needed protection.'},
+  {t:'Lost in fog between city blocks, you stepped under a rusted archway straight into a hidden Freehold market.'},
+  {t:'When harsh routine nearly crushed your spirit, something stubborn and ancient inside refused to turn grey.'},
+  {t:'You began seeing horns, gossamer cloaks, and clockwork sparks around strangers—until one smiled and welcomed you home.'},
+  {t:'A recurring dream of silver woods and sworn oaths followed you awake, leaving real autumn leaves on your floor.'},
+  {t:'While repairing an antique or tending a neglected garden, it whispered its True Name and answered your touch.'},
+  {t:'Standing up for an underdog, chimerical armor flared around your shoulders visible to a passing Changeling.'},
+  {t:'A traveling storyteller handed you a cup of starlight tea and asked why you were sleeping through your own legend.'},
+  {t:'During a storm blackout, fluorescent hum gave way to the hidden mythic heartbeat of your city.'}
+];
+
+const MUSING_TABLE = [
+  {t:'Inspire Hope — Help someone take a creative risk they were talked out of trying.'},
+  {t:'Craft & Wonder — Leave handmade art, music, or repair where it surprises strangers.'},
+  {t:'Rekindle Awe — Show someone jaded a hidden corner of beauty in everyday life.'},
+  {t:'Keep the Hearth — Turn a lonely room into warm hospitality where stories flow.'},
+  {t:'Speak the Unspoken — Give honest voice to a truth everyone else tiptoes around.'},
+  {t:'Champion the Small — Stand beside an overlooked dreamer until their idea takes flight.'},
+  {t:'Weave a Legend — Share a performance or tale so vivid the room forgets the clock.'},
+  {t:'Playful Mischief — Upend a pompous, joyless rule without harming the innocent.'},
+  {t:'Mend What Broke — Restore something discarded so its story can continue.'},
+  {t:'Chart New Roads — Lead companions somewhere none of you have ever set foot before.'}
+];
+
+const SAMPLE_CANTRIPS = {
+  chicanery:    ['Hopscotch Veil', 'Weave prism-glint and shadow so onlookers glance right past your motley.'],
+  legerdemain:  ['Gossamer Fingers', 'Flick an unattended latch or dropped keepsake smoothly into your palm.'],
+  metamorphosis:['Sparrow\'s Coat', 'Slip into small feathered or furred shape to scout rooftops unseen.'],
+  naming:       ['Ken the True Thread', 'Hear an object or threshold\'s hidden history by touch.'],
+  oneiromancy:  ['Lantern in Nightmare', 'Steady a troubled sleeper\'s dream from panic into calm resolve.'],
+  primal:       ['Heather-Balm', 'Coax herbal vigor to mend bruised ribs and weary spirits.'],
+  pyretics:     ['Hearth-Spark', 'Kindle fearless warmth in cold hands or flare foxfire in the dark.'],
+  skycraft:     ['Whistling Gust', 'Call a sudden swirl of wind and mist to cushion a leap.'],
+  soothsay:     ['Toss of Silver Leaves', 'Read the breeze to sense which path holds opportunity or ambush.'],
+  sovereign:    ['Parley of the Ring', 'Command a hush of courtly truce so every voice is heard first.'],
+  wayfare:      ['Seven-League Stride', 'Bound effortlessly over walls and rain-slick alleys in one breath.']
+};
+
+/* =========================================================
+   STATE & CALCULATIONS
+   ========================================================= */
+let S = null;
+const STORE_KEY = 'c20-character-v1';
+
+function fresh(){
+  const attrs={}, freeAttrs={}, abils={}, freeAbils={}, arts={}, freeArts={}, realms={}, freeRealms={}, bgs={}, freeBgs={};
+  ATTRS.forEach(g=>g.items.forEach(([id])=>{ attrs[id]=1; freeAttrs[id]=0; }));
+  ABILS.forEach(g=>g.items.forEach(n=>{ abils[n]=0; freeAbils[n]=0; }));
+  ARTS.forEach(a=>{ arts[a.id]=0; freeArts[a.id]=0; });
+  REALMS.forEach(r=>{ realms[r.id]=0; freeRealms[r.id]=0; });
+  BACKGROUNDS.forEach(b=>{ bgs[b.id]=0; freeBgs[b.id]=0; });
+  return {
+    step:0, concept:'', chronicle:'', chrRoll:null, chrText:'',
+    kith:null, animalForm:'',
+    seeming:'wilder', court:'seelie', legSeelie:'Wayfarer', legUnseelie:'Rogue',
+    attrPrio:{soc:7, ment:5, phys:3}, attrs, freeAttrs,
+    abilPrio:{tal:13, skl:9, knw:5}, abils, freeAbils, specialties:'',
+    arts, freeArts, realms, freeRealms, bgs, freeBgs,
+    musRoll:null, musText:'', antithesis:'',
+    freeGlamour:0, freeWill:0,
+    merits:[{name:'', note:'', dots:0}], flaws:[{name:'', note:'', dots:0}],
+    cantrips:[{name:'', art:'', realm:'', desc:''}],
+    name:'', faeName:'', pronouns:'', motley:'', mienDesc:'', oaths:''
+  };
+}
+
+function deepMerge(base, inc){
+  if(!inc || typeof inc !== 'object') return base;
+  for(const k of Object.keys(base)){
+    if(!(k in inc)) continue;
+    const bv = base[k], iv = inc[k];
+    base[k] = (bv && typeof bv==='object' && !Array.isArray(bv) && iv && typeof iv==='object' && !Array.isArray(iv)) ? Object.assign({}, bv, iv) : iv;
+  }
+  return base;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
+function setPath(path, val){ const p=path.split('.'); let o=S; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=val; }
+function getPath(path){ return path.split('.').reduce((o,k)=>o?.[k], S); }
+
+const kithObj    = () => KITHS.find(k=>k.id===S.kith) || null;
+const seemingObj = () => SEEMINGS.find(s=>s.id===S.seeming) || SEEMINGS[1];
+const courtObj   = () => COURTS.find(c=>c.id===S.court) || COURTS[0];
+
+const glamour   = () => seemingObj().gl + (S.freeGlamour||0);
+const willpower = () => seemingObj().wp + (S.freeWill||0) + (S.kith==='troll'?1:0);
+const banality  = () => seemingObj().ban;
+
+const totalAttr  = id => (S.attrs[id]||1) + (S.freeAttrs[id]||0) + (S.kith==='sidhe' && id==='appearance' ? 2 : 0);
+const totalAbil  = n  => (S.abils[n]||0) + (S.freeAbils[n]||0);
+const totalArt   = id => (S.arts[id]||0) + (S.freeArts[id]||0);
+const totalRealm = id => (S.realms[id]||0) + (S.freeRealms[id]||0);
+const totalBg    = id => (S.bgs[id]||0) + (S.freeBgs[id]||0);
+
+const attrCatSpent = gid => ATTRS.find(g=>g.id===gid).items.reduce((a,[id])=>a+((S.attrs[id]||1)-1), 0);
+const abilCatSpent = gid => ABILS.find(g=>g.id===gid).items.reduce((a,n)=>a+(S.abils[n]||0), 0);
+const artBaseSpent = () => sum(S.arts);
+const realmBudget  = () => 5 + (S.kith==='sidhe' ? 2 : 0);
+const realmBaseSpent = () => sum(S.realms);
+const bgBaseSpent  = () => sum(S.bgs);
+
+const meritDots    = () => S.merits.reduce((a,m)=>a+(+m.dots||0), 0);
+const flawBonus    = () => Math.min(7, S.flaws.reduce((a,f)=>a+(+f.dots||0), 0));
+const freebieBudget= () => 15 + flawBonus();
+const freebieSpent = () => (S.freeGlamour||0)*3 + (S.freeWill||0) + sum(S.freeArts)*5 + sum(S.freeRealms)*2 + sum(S.freeAttrs)*5 + sum(S.freeAbils)*2 + sum(S.freeBgs) + meritDots();
+const freebieLeft  = () => freebieBudget() - freebieSpent();
+
+function prioUnique(obj, vals){
+  const got = Object.values(obj).slice().sort((a,b)=>b-a);
+  return vals.every((v,i)=>got[i]===v);
+}
+
+function dotRow(label, sub, baseVal, freeVal, maxVal, actBase, arg, minBase, capMax){
+  const tot = baseVal + freeVal;
+  let b = `<span class="dotpick" role="group" aria-label="${esc(label)}">`;
+  if(minBase === 0) b += `<button type="button" class="zero" data-act="${actBase}" data-arg="${esc(arg)}:0" title="Clear to 0">0</button>`;
+  for(let i=1;i<=maxVal;i++){
+    const isLock = minBase===1 && i===1, isFree = i>baseVal && i<=tot, isOn = i<=baseVal, dis = capMax!=null && i>capMax;
+    const cls = isLock ? 'locked' : (isFree ? 'freebie' : (isOn ? 'on' : ''));
+    b += `<button type="button" class="${cls}" ${isLock||dis?'disabled':''} data-act="${actBase}" data-arg="${esc(arg)}:${i}" aria-label="${i} dots"></button>`;
+  }
+  return `<div class="hrow"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span>${b}</span></div>`;
+}
+
+const UI = {
+  head(title, lead){
+    return `<p class="eyebrow">STEP ${String(S.step+1).padStart(2,'0')} / ${STEPS.length}</p><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${stepBannerHTML(STEPS[S.step]?.id)}`;
+  },
+  msgs(list){ return list && list.length ? `<div class="msgs">${list.map(x=>`<div class="msg ${x.t}">${x.m}</div>`).join('')}</div>` : ''; },
+  pool(left, total, label, extra){
+    return `<div class="pool"><span class="big ${left<0?'over':''}">${left}</span><span class="of">of ${total} ${label} left</span>${extra||''}</div>`;
+  },
+  slot(path, label, table, dieN){
+    const v = getPath(path), it = (v!=null && v!=='') ? table[v] : null;
+    return `<div class="slot ${it?'filled':''}">
+      <div class="slot-head"><span>${label}</span><span class="dt">d${dieN}</span></div>
+      <div class="slot-main"><div class="die-face" id="face-${path.replace(/\./g,'-')}">${it ? v+1 : '–'}</div><div class="slot-text">${it ? esc(it.t) : '<span style="color:var(--muted)">Roll or choose…</span>'}</div></div>
+      <div class="slot-ctrl">
+        <button type="button" class="btn small pink" data-act="rollTable" data-arg="${path}">Roll d${dieN}</button>
+        <select data-pick="${path}" aria-label="Choose ${esc(label.toLowerCase())}">
+          <option value="">Choose…</option>
+          ${table.map((o,i)=>`<option value="${i}" ${v===i?'selected':''}>${i+1}. ${esc(o.t.slice(0,72))}${o.t.length>72?'…':''}</option>`).join('')}
+        </select>
+      </div></div>`;
+  },
+  text(path, label, opts){
+    opts = opts || {};
+    const v = getPath(path) ?? '', id = 'f-' + path.replace(/\./g,'-');
+    return `<div><label class="fl" for="${id}">${label}</label>${opts.area
+      ? `<textarea id="${id}" data-field="${path}" maxlength="${opts.max||320}" placeholder="${esc(opts.ph||'')}">${esc(v)}</textarea><div class="counter" data-count="${path}">${String(v).length} / ${opts.max||320}</div>`
+      : `<input type="text" id="${id}" data-field="${path}" maxlength="${opts.max||100}" value="${esc(v)}" placeholder="${esc(opts.ph||'')}">`}</div>`;
+  }
+};
+
+/* =========================================================
+   STEPS
+   ========================================================= */
+const STEPS = [
+  {
+    id:'concept', label:'Concept & Chrysalis',
+    status:()=> (S.concept.trim() && (S.chrText.trim() || S.chrRoll!=null)) ? 'done' : ((S.concept.trim()||S.chrText.trim()||S.chrRoll!=null)?'warn':'todo'),
+    render:()=> UI.head('Concept & The Chrysalis', 'Changelings are mythic fae souls reborn inside everyday human lives—defending imagination, hope, and connection (<b>Glamour</b>) against numbing cynicism (<b>Banality</b>). Pitch your concept and roll or describe your <b>Chrysalis</b>.') +
+      `<div class="example">Examples: "Music therapist weaving lullabies into protective dream-wards." "Night-shift bike courier mapping forgotten city archways into Freehold trods."</div>` +
+      `<div class="grid2">${UI.text('concept','CHARACTER CONCEPT',{max:90, ph:'Mortal life + fae calling in one line'})}${UI.text('chronicle','CHRONICLE / FREEHOLD (optional)',{max:60, ph:'e.g. Freehold of the Glass Conservatory'})}</div>` +
+      `<h4>Your Chrysalis (Fae Awakening)</h4>` +
+      UI.slot('chrRoll', 'HOW DID YOUR FAE SOUL AWAKEN?', CHRYSALIS_TABLE, 10) +
+      UI.text('chrText', 'YOUR CHRYSALIS — in your own words', {area:true, max:300, ph:'What happened when the mortal veil parted for the first time?'})
+  },
+  {
+    id:'kith', label:'Kith (Fae Lineage)',
+    status:()=> S.kith ? 'done' : 'todo',
+    render:()=> UI.head('Choose Your Kith', 'Your <b>Kith</b> is the mythic heritage of your fae soul, granting two innate <b>Birthrights</b> and one narrative <b>Frailty</b>.') +
+      `<div class="choice-grid">${KITHS.map(k=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.kith[k.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.kith===k.id?'sel':''}" data-act="kith" data-arg="${k.id}">${m}<span class="choice-content"><span class="ttl">${k.name}</span><span class="sub">${k.sub}</span><span class="body">${k.desc}</span><span class="chips"><span class="chip c">${esc(k.birth)}</span><span class="chip v">${esc(k.frail)}</span></span></span></button>`;
+      }).join('')}</div>` +
+      (S.kith==='pooka' ? UI.text('animalForm', 'POOKA ANIMAL AFFINITY', {max:44, ph:'e.g. Red Fox, Barn Owl, Coyote, Calico Cat'}) : '')
+  },
+  {
+    id:'seeming', label:'Seeming, Court & Legacies',
+    status:()=> (S.seeming && S.court && S.legSeelie && S.legUnseelie) ? 'done' : 'warn',
+    render:()=> UI.head('Seeming, Court & Dual Legacies', 'Your <b>Seeming</b> sets starting Glamour, Willpower, and Banality. Your <b>Court</b> shows whether you lean toward Seelie harmony or Unseelie change, while your two <b>Legacies</b> reflect both sides of your nature.') +
+      `<h4>1. Choose Seeming</h4>
+      <div class="choice-grid">${SEEMINGS.map(s=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.seeming[s.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.seeming===s.id?'sel':''}" data-act="seeming" data-arg="${s.id}">${m}<span class="choice-content"><span class="ttl">${s.name}</span><span class="sub">${s.sub}</span><span class="body">${s.bonus}</span><span class="chips"><span class="chip c">Glamour ${s.gl}</span><span class="chip a">Willpower ${s.wp}</span><span class="chip v">Banality ${s.ban}</span></span></span></button>`;
+      }).join('')}</div>
+      <h4>2. Primary Court Allegiance</h4>
+      <div class="choice-grid two">${COURTS.map(c=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.court[c.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.court===c.id?'sel':''}" data-act="court" data-arg="${c.id}">${m}<span class="choice-content"><span class="ttl">${c.name}</span><span class="sub">${c.sub}</span><span class="body">${c.code}</span></span></button>`;
+      }).join('')}</div>
+      <h4>3. Dual Legacies (Recover Willpower When Fulfilled)</h4>
+      <div class="grid2">
+        <div><label class="fl" for="legS">SEELIE LEGACY ${S.court==='seelie'?'(PRIMARY)':''}</label><select id="legS" data-sel="legSeelie">${LEGACIES.seelie.map(l=>`<option value="${l}" ${S.legSeelie===l?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div><label class="fl" for="legU">UNSEELIE LEGACY ${S.court==='unseelie'?'(PRIMARY)':''}</label><select id="legU" data-sel="legUnseelie">${LEGACIES.unseelie.map(l=>`<option value="${l}" ${S.legUnseelie===l?'selected':''}>${l}</option>`).join('')}</select></div>
+      </div>`
+  },
+  {
+    id:'attributes', label:'Attributes',
+    status:()=> (prioUnique(S.attrPrio,[7,5,3]) && ['phys','soc','ment'].every(g=>attrCatSpent(g)===S.attrPrio[g])) ? 'done' : (['phys','soc','ment'].some(g=>attrCatSpent(g)>0)?'warn':'todo'),
+    render:()=>{
+      const okP = prioUnique(S.attrPrio, [7,5,3]);
+      return UI.head('Attributes (7 / 5 / 3)', `Every Attribute starts at <b>1 free dot</b>. Assign <b>7 dots</b> to Primary, <b>5</b> to Secondary, and <b>3</b> to Tertiary.${S.kith==='sidhe'?' (Sidhe automatically receive +2 Appearance on your sheet!)':''}`) +
+        `<div class="inline-actions"><button type="button" class="btn small pink" data-act="autoAttrs">⚡ Auto-Distribute for ${kithObj()?kithObj().name:'Kith'}</button></div>` +
+        (!okP ? UI.msgs([{t:'err', m:'Select one 7, one 5, and one 3 across Physical, Social, and Mental.'}]) : '') +
+        `<div class="hgrid">${ATTRS.map(g=>{
+          const b = S.attrPrio[g.id], left = b - attrCatSpent(g.id);
+          return `<div class="hcol">
+            <h5><span>${g.g}</span><span class="chip ${left===0?'ok':(left<0?'p':'a')}">${left} left</span></h5>
+            <div class="prio-bar">${[7,5,3].map(v=>`<button type="button" class="${b===v?'on':''}" data-act="attrPrio" data-arg="${g.id}:${v}">${v} dots</button>`).join('')}</div>
+            ${g.items.map(([id,n,d])=>dotRow(n+(S.kith==='sidhe'&&id==='appearance'?' (+2 Sidhe)':''), d, S.attrs[id], S.freeAttrs[id], 5, 'attr', id, 1)).join('')}
+          </div>`;
+        }).join('')}</div>`;
+    }
+  },
+  {
+    id:'abilities', label:'Abilities',
+    status:()=> (prioUnique(S.abilPrio,[13,9,5]) && ['tal','skl','knw'].every(g=>abilCatSpent(g)===S.abilPrio[g])) ? 'done' : (['tal','skl','knw'].some(g=>abilCatSpent(g)>0)?'warn':'todo'),
+    render:()=>{
+      const okP = prioUnique(S.abilPrio, [13,9,5]);
+      return UI.head('Abilities (13 / 9 / 5)', 'Assign <b>13 dots</b> to Primary, <b>9</b> to Secondary, and <b>5</b> to Tertiary (max <b>3 base dots</b> per Ability before Freebies). Note <b>Kenning</b> (sensing Glamour) and <b>Gremayre</b> (fae lore).') +
+        `<div class="inline-actions"><button type="button" class="btn small pink" data-act="autoAbils">⚡ Auto-Distribute Abilities</button></div>` +
+        (!okP ? UI.msgs([{t:'err', m:'Select one 13, one 9, and one 5 across Talents, Skills, and Knowledges.'}]) : '') +
+        `<div class="hgrid">${ABILS.map(g=>{
+          const b = S.abilPrio[g.id], left = b - abilCatSpent(g.id);
+          return `<div class="hcol">
+            <h5><span>${g.g}</span><span class="chip ${left===0?'ok':(left<0?'p':'a')}">${left} left</span></h5>
+            <div class="prio-bar">${[13,9,5].map(v=>`<button type="button" class="${b===v?'on':''}" data-act="abilPrio" data-arg="${g.id}:${v}">${v} dots</button>`).join('')}</div>
+            ${g.items.map(n=>dotRow(n, '', S.abils[n], S.freeAbils[n], 5, 'abil', n, 0, 3+(S.freeAbils[n]||0))).join('')}
+          </div>`;
+        }).join('')}</div>` +
+        UI.text('specialties', 'OPTIONAL SPECIALTIES', {max:130, ph:'e.g. Crafts (Chimera Toys), Performance (Storytelling), Kenning (Hidden Trods)'});
+    }
+  },
+  {
+    id:'arts', label:'Arts & Realms',
+    status:()=> (artBaseSpent()===3 && realmBaseSpent()===realmBudget()) ? 'done' : ((artBaseSpent()>0||realmBaseSpent()>0)?'warn':'todo'),
+    render:()=>{
+      const rBud = realmBudget();
+      return UI.head(`Arts (3 Dots) & Realms (${rBud} Dots)`, `Every Cantrip combines an <b>Art</b> (what magic you weave) with a <b>Realm</b> (who or what it affects). Assign <b>3 base Art dots</b> and <b>${rBud} base Realm dots</b>${S.kith==='sidhe'?' (includes +2 Sidhe bonus)':''}.`) +
+        `<h4>1. Arts (3 Base Dots)</h4>` + UI.pool(3 - artBaseSpent(), 3, 'base Art dots') +
+        `<div class="rows">${ARTS.map(a=>`<div class="row"><div><div class="nm">${a.name}</div><div class="ds">${a.d}</div></div>${dotRow('','',S.arts[a.id],S.freeArts[a.id],5,'art',a.id,0).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>`).join('')}</div>` +
+        `<h4>2. Realms (${rBud} Base Dots)</h4>` + UI.pool(rBud - realmBaseSpent(), rBud, 'base Realm dots') +
+        `<div class="rows">${REALMS.map(r=>`<div class="row"><div><div class="nm">${r.name}</div><div class="ds">${r.d}</div></div>${dotRow('','',S.realms[r.id],S.freeRealms[r.id],5,'realm',r.id,0).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>`).join('')}</div>`;
+    }
+  },
+  {
+    id:'backgrounds', label:'Backgrounds (5 Dots)',
+    status:()=> bgBaseSpent()===5 ? 'done' : (bgBaseSpent()>0?'warn':'todo'),
+    render:()=> UI.head('Backgrounds (5 Dots)', 'Spend <b>5 base dots</b> on Dreaming and mortal resources—such as Chimera companions, Dreamers, Holdings, Remembrance, or Treasure.') +
+      UI.pool(5 - bgBaseSpent(), 5, 'base Background dots') +
+      `<div class="rows">${BACKGROUNDS.map(b=>`<div class="row"><div><div class="nm">${b.id}</div><div class="ds">${b.d}</div></div>${dotRow('','',S.bgs[b.id],S.freeBgs[b.id],5,'bg',b.id,0).replace(/<div class="hrow"><span><\/span>|<\/div>$/g,'')}</div>`).join('')}</div>`
+  },
+  {
+    id:'thresholds', label:'Glamour & Thresholds',
+    status:()=> ((S.musRoll!=null || S.musText.trim()) && S.antithesis.trim()) ? 'done' : ((S.musRoll!=null||S.musText.trim()||S.antithesis.trim())?'warn':'todo'),
+    render:()=> UI.head('Musing Threshold & Personal Antithesis', 'Your <b>Musing Threshold</b> is how you harvest Glamour by inspiring creativity and wonder. Your <b>Antithesis</b> is what risks inviting grey Banality into your heart.') +
+      UI.slot('musRoll', 'MUSING THRESHOLD (HOW YOU KINDLE GLAMOUR)', MUSING_TABLE, 10) +
+      UI.text('musText', 'PERSONALIZE YOUR MUSING APPROACH (optional)', {max:160, ph:'e.g. Helping burned-out neighbors rediscover art or music they gave up.'}) +
+      UI.text('antithesis', 'PERSONAL ANTITHESIS / BANALITY TRIGGER', {max:160, ph:'e.g. Cynical bureaucracy that reduces struggling people to statistics.'})
+  },
+  {
+    id:'freebies', label:'Freebies, Merits & Cantrips',
+    status:()=> (freebieLeft()===0 && S.cantrips.some(c=>c.name.trim())) ? 'done' : ((freebieSpent()>0||S.cantrips.some(c=>c.name.trim()))?'warn':'todo'),
+    render:()=>{
+      const left = freebieLeft();
+      return UI.head('Freebie Points (15) & Signature Cantrips', 'Customize your Changeling with <b>15 Freebie Points</b> (plus up to <b>+7</b> from optional Flaws), then name at least one favorite <b>Cantrip</b>.') +
+        UI.pool(left, freebieBudget(), 'Freebie Points', `<span class="chip c">Art/Attr: 5</span><span class="chip c">Glamour: 3</span><span class="chip c">Realm/Ability: 2</span><span class="chip c">Bg/Willpower: 1</span>`) +
+        (left<0 ? UI.msgs([{t:'err', m:`Overspent by ${Math.abs(left)} Freebie Points.`}]) : '') +
+        `<div class="inline-actions"><button type="button" class="btn small pink" data-act="autoFreebies">⚡ Auto-Spend Remaining Points</button><button type="button" class="btn small ghost" data-act="clearFreebies">Reset Freebies</button></div>
+        <div class="stats">
+          <div class="stat"><div class="t">Glamour (3 pts)</div><div class="n">${glamour()}</div><div class="inline-actions"><button type="button" class="btn small" data-act="fbGlam" data-arg="-1" ${S.freeGlamour<=0?'disabled':''}>−</button><button type="button" class="btn small" data-act="fbGlam" data-arg="1" ${(glamour()>=10||left<3)?'disabled':''}>+</button></div></div>
+          <div class="stat"><div class="t">Willpower (1 pt)</div><div class="n">${willpower()}</div><div class="inline-actions"><button type="button" class="btn small" data-act="fbWill" data-arg="-1" ${S.freeWill<=0?'disabled':''}>−</button><button type="button" class="btn small" data-act="fbWill" data-arg="1" ${(willpower()>=10||left<1)?'disabled':''}>+</button></div></div>
+          <div class="stat"><div class="t">Bonus Art (+5 pts)</div><div class="n">+${sum(S.freeArts)}</div><select data-fb-art="1" aria-label="Bonus Art"><option value="">+1 Art dot (5 pts)…</option>${ARTS.filter(a=>totalArt(a.id)<5).map(a=>`<option value="${a.id}" ${left<5?'disabled':''}>+1 ${a.name}</option>`).join('')}</select></div>
+          <div class="stat"><div class="t">Bonus Realm (+2 pts)</div><div class="n">+${sum(S.freeRealms)}</div><select data-fb-realm="1" aria-label="Bonus Realm"><option value="">+1 Realm dot (2 pts)…</option>${REALMS.filter(r=>totalRealm(r.id)<5).map(r=>`<option value="${r.id}" ${left<2?'disabled':''}>+1 ${r.name}</option>`).join('')}</select></div>
+        </div>
+        <div class="grid2">
+          <div><label class="fl">MERITS (${meritDots()} pts)</label><div class="list-edit">${S.merits.map((m,i)=>`<div class="li"><input type="text" data-field="merits.${i}.name" maxlength="36" value="${esc(m.name)}" placeholder="e.g. Voice of Silver"><input type="text" data-field="merits.${i}.note" maxlength="40" value="${esc(m.note)}" placeholder="Note"><input type="number" min="0" max="7" data-num="merits.${i}.dots" value="${m.dots||''}" placeholder="pts"><button type="button" class="btn small ghost" data-act="delRow" data-arg="merits:${i}">✕</button></div>`).join('')}</div><div class="inline-actions"><button type="button" class="btn small" data-act="addRow" data-arg="merits">+ Add Merit</button></div></div>
+          <div><label class="fl">FLAWS (+${flawBonus()} bonus pts)</label><div class="list-edit">${S.flaws.map((f,i)=>`<div class="li"><input type="text" data-field="flaws.${i}.name" maxlength="36" value="${esc(f.name)}" placeholder="e.g. Cold Iron Allergy"><input type="text" data-field="flaws.${i}.note" maxlength="40" value="${esc(f.note)}" placeholder="Note"><input type="number" min="0" max="7" data-num="flaws.${i}.dots" value="${f.dots||''}" placeholder="pts"><button type="button" class="btn small ghost" data-act="delRow" data-arg="flaws:${i}">✕</button></div>`).join('')}</div><div class="inline-actions"><button type="button" class="btn small" data-act="addRow" data-arg="flaws">+ Add Flaw</button></div></div>
+        </div>
+        <h4>Signature Cantrips (Art + Realm + Bunk)</h4>
+        <div class="inline-actions"><button type="button" class="btn small pink" data-act="suggestCantrips">✦ Suggest Cantrips From My Arts &amp; Realms</button><button type="button" class="btn small" data-act="addRow" data-arg="cantrips">+ Add Cantrip</button></div>
+        <div class="list-edit">${S.cantrips.map((c,i)=>`<div class="li cantrip"><input type="text" data-field="cantrips.${i}.name" maxlength="38" value="${esc(c.name)}" placeholder="Cantrip name"><input type="text" data-field="cantrips.${i}.art" maxlength="30" value="${esc(c.art)}" placeholder="Art & rank"><input type="text" data-field="cantrips.${i}.realm" maxlength="30" value="${esc(c.realm)}" placeholder="Realm"><input type="text" data-field="cantrips.${i}.desc" maxlength="90" value="${esc(c.desc)}" placeholder="Bunk & effect"><button type="button" class="btn small ghost" data-act="delRow" data-arg="cantrips:${i}">✕</button></div>`).join('')}</div>`;
+    }
+  },
+  {
+    id:'identity', label:'Names, Mien & Oaths',
+    status:()=> (S.name.trim() && S.mienDesc.trim()) ? 'done' : ((S.name.trim()||S.faeName.trim()||S.mienDesc.trim())?'warn':'todo'),
+    render:()=> UI.head('Mortal Name, Fae Mien & Sworn Oaths', 'Describe both your everyday mortal appearance and your shimmering <b>Fae Mien</b> visible to fellow Changelings.') +
+      `<div class="grid2">${UI.text('name','MORTAL NAME',{max:42, ph:'e.g. Hannah Brooks'})}${UI.text('faeName','FAE NAME / TITLE',{max:42, ph:'e.g. Briar-Lark of the Copper Arch'})}</div>` +
+      `<div class="grid2">${UI.text('motley','MOTLEY / HOUSE (optional)',{max:48, ph:'e.g. Lantern-Bridge Motley · House Liam'})}${UI.text('pronouns','PRONOUNS (optional)',{max:24, ph:'e.g. she/her'})}</div>` +
+      UI.text('mienDesc', 'MORTAL LOOK & FAE MIEN', {area:true, max:240, ph:'What do mortals see on the street, and what fae features (starlight eyes, pointed ears, gossamer coat) appear in the Dreaming?'}) +
+      UI.text('oaths', 'MOTLEY OATH OR CHIMERA KEEPSAKE (optional)', {max:160, ph:'e.g. Oath of the Open Hearth; brass pocket-compass chimera'})
+  },
+  {id:'review', label:'Dreaming Sheet & PDF'}
+];
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+const acts = {
+  kith(id){ S.kith = id; },
+  seeming(id){ S.seeming = id; },
+  court(id){ S.court = id; },
+  attrPrio(arg){ const [g,v] = arg.split(':'); S.attrPrio[g] = +v; },
+  abilPrio(arg){ const [g,v] = arg.split(':'); S.abilPrio[g] = +v; },
+  attr(arg){ const [id,v] = arg.split(':'); S.freeAttrs[id]=0; S.attrs[id]=clamp(+v,1,5); },
+  autoAttrs(){
+    const physicalKiths = ['troll','redcap','satyr'];
+    S.attrPrio = physicalKiths.includes(S.kith) ? {phys:7, soc:5, ment:3} : {soc:7, ment:5, phys:3};
+    ATTRS.forEach(g=>{
+      let pool = S.attrPrio[g.id];
+      g.items.forEach(([id])=>{ S.attrs[id]=1; });
+      let idx = 0;
+      while(pool > 0){
+        const id = g.items[idx % g.items.length][0];
+        if(S.attrs[id] < 4){ S.attrs[id]++; pool--; }
+        idx++;
+      }
+    });
+    toast('Attributes distributed—adjust any dots freely.');
+  },
+  abil(arg){ const i=arg.lastIndexOf(':'), n=arg.slice(0,i), v=+arg.slice(i+1); S.freeAbils[n]=0; S.abils[n]=clamp(S.abils[n]===v&&v>0?v-1:v, 0, 3); },
+  autoAbils(){
+    S.abilPrio = {tal:13, skl:9, knw:5};
+    const fav = {
+      tal:['Kenning','Empathy','Expression','Alertness','Subterfuge','Athletics','Streetwise'],
+      skl:['Crafts','Performance','Etiquette','Stealth','Survival','Melee'],
+      knw:['Gremayre','Mythology','Enigmas','Investigation','Academics']
+    };
+    ABILS.forEach(g=>{
+      g.items.forEach(n=>{ S.abils[n]=0; });
+      let pool = S.abilPrio[g.id], i = 0;
+      const list = fav[g.id];
+      while(pool > 0 && i < 40){
+        const n = list[i % list.length];
+        if(S.abils[n] < 3){ S.abils[n]++; pool--; }
+        i++;
+      }
+    });
+    toast('Abilities distributed—tweak any dots you like.');
+  },
+  art(arg){ const [id,v] = arg.split(':'); S.freeArts[id]=0; const nv=clamp(+v,0,5); S.arts[id]=S.arts[id]===nv&&nv>0?nv-1:nv; },
+  realm(arg){ const [id,v] = arg.split(':'); S.freeRealms[id]=0; const nv=clamp(+v,0,5); S.realms[id]=S.realms[id]===nv&&nv>0?nv-1:nv; },
+  bg(arg){ const [id,v] = arg.split(':'); S.freeBgs[id]=0; const nv=clamp(+v,0,5); S.bgs[id]=S.bgs[id]===nv&&nv>0?nv-1:nv; },
+  fbGlam(d){ S.freeGlamour = clamp((S.freeGlamour||0)+(+d), 0, 6); },
+  fbWill(d){ S.freeWill = clamp((S.freeWill||0)+(+d), 0, 6); },
+  clearFreebies(){
+    S.freeGlamour=0; S.freeWill=0;
+    ['freeAttrs','freeAbils','freeArts','freeRealms','freeBgs'].forEach(k=>Object.keys(S[k]).forEach(x=>S[k][x]=0));
+  },
+  autoFreebies(){
+    const topArt = ARTS.find(a=>totalArt(a.id)>0)?.id || 'chicanery';
+    if(freebieLeft()>=5 && totalArt(topArt)<5) S.freeArts[topArt]++;
+    if(freebieLeft()>=3 && glamour()<10) S.freeGlamour++;
+    const topRealm = REALMS.find(r=>totalRealm(r.id)>0)?.id || 'actor';
+    while(freebieLeft()>=2 && totalRealm(topRealm)<4) S.freeRealms[topRealm]++;
+    while(freebieLeft()>=1 && willpower()<8) S.freeWill++;
+    while(freebieLeft()>=1 && totalBg('Dreamers')<5) S.freeBgs.Dreamers++;
+  },
+  suggestCantrips(){
+    const ownedA = ARTS.filter(a=>totalArt(a.id)>0), ownedR = REALMS.filter(r=>totalRealm(r.id)>0);
+    if(!ownedA.length){ toast('Assign at least 1 Art dot on Step 06 first.'); return false; }
+    S.cantrips = ownedA.slice(0,3).map((a,i)=>{
+      const [nm, ds] = SAMPLE_CANTRIPS[a.id];
+      const rl = ownedR[i % Math.max(1, ownedR.length)]?.name || 'Actor';
+      return {name:nm, art:`${a.name} ${totalArt(a.id)}`, realm:rl, desc:ds};
+    });
+    toast('Suggested Cantrips added!');
+  },
+  addRow(key){
+    if(key==='cantrips') S.cantrips.push({name:'', art:'', realm:'', desc:''});
+    else S[key].push({name:'', note:'', dots:0});
+  },
+  delRow(arg){
+    const [key, i] = arg.split(':'); S[key].splice(+i, 1); if(!S[key].length) acts.addRow(key);
+  }
+};
+
+/* =========================================================
+   DOSSIER & US LETTER SHEET
+   ========================================================= */
+function dossier(){
+  return `<span class="who">${esc(S.faeName.trim() || S.name.trim() || 'Unawakened Changeling')}</span>
+    <span><span class="k">KITH</span> <span class="v">${kithObj()?kithObj().name:'—'}</span></span>
+    <span><span class="k">SEEMING</span> <span class="v">${seemingObj().name}</span></span>
+    <span><span class="k">COURT</span> <span class="v">${courtObj().name.replace(' Court','')}</span></span>
+    <span class="sep"></span>
+    <span><span class="k">GLAMOUR</span> <span class="v">${glamour()}</span></span>
+    <span><span class="k">WILL</span> <span class="v">${willpower()}</span></span>
+    <span><span class="k">BANALITY</span> <span class="v">${banality()}</span></span>
+    <span><span class="k">FREEBIES</span> <span class="v">${freebieLeft()}</span></span>`;
+}
+
+function sheet(){
+  const k = kithObj(), sm = seemingObj(), ct = courtObj();
+  const dots = (n, max=5) => `<span class="d">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+  const track = (n, max, rnd) => `<div class="trow">${Array.from({length:max},(_,i)=>`<i class="${rnd?'rnd':''} ${i<n?'on':''}"></i>`).join('')}</div>`;
+  const artLines = ARTS.filter(a=>totalArt(a.id)>0).map(a=>`${a.name} ${'●'.repeat(totalArt(a.id))}`).join('\n');
+  const bgLines  = BACKGROUNDS.filter(b=>totalBg(b.id)>0).map(b=>`${b.id} ${'●'.repeat(totalBg(b.id))}`).join('\n');
+  const bfText   = k ? `Birthrights: ${k.birth}${S.kith==='pooka'&&S.animalForm.trim()?` (${S.animalForm.trim()})`:''}\nFrailty: ${k.frail}` : '';
+  const threshTxt= [
+    (S.musText.trim() || (S.musRoll!=null?MUSING_TABLE[S.musRoll].t:'')) ? `Musing: ${S.musText.trim() || MUSING_TABLE[S.musRoll].t}` : '',
+    S.antithesis.trim() ? `Antithesis: ${S.antithesis.trim()}` : '',
+    (S.chrText.trim() || (S.chrRoll!=null?CHRYSALIS_TABLE[S.chrRoll].t:'')) ? `Chrysalis: ${S.chrText.trim() || CHRYSALIS_TABLE[S.chrRoll].t}` : ''
+  ].filter(Boolean).join('\n');
+  const mfStr = [
+    S.specialties.trim() ? `Spec: ${S.specialties.trim()}` : '',
+    ...S.merits.filter(m=>m.name.trim()).map(m=>`+ ${m.name.trim()} (${m.dots||0})`),
+    ...S.flaws.filter(f=>f.name.trim()).map(f=>`− ${f.name.trim()} (${f.dots||0})`)
+  ].filter(Boolean).join('\n');
+  const cantripStr = S.cantrips.filter(c=>c.name.trim()).map(c=>`${c.name.trim()} [${c.art||'Art'} + ${c.realm||'Realm'}]\n  ${c.desc.trim()}`).join('\n');
+  const healthLvls = [['Bruised','0'],['Hurt','−1'],['Injured','−1'],['Wounded','−2'],['Mauled','−2'],['Crippled','−5'],['Incapacitated','—']];
+  const fullName = [S.name.trim(), S.faeName.trim()?`(${S.faeName.trim()})`:''].filter(Boolean).join(' ');
+
+  return `<div class="sheet csheet"><div class="sh">
+    <div class="top"><div class="t">CHANGELING: THE DREAMING<small>FREEHOLD DOSSIER</small></div><div class="s">20TH ANNIVERSARY EDITION</div></div>
+    <div class="id">
+      <div><div class="lbl">Mortal &amp; Fae Name</div><div class="f one">${esc(fullName)}</div></div>
+      <div><div class="lbl">Pronouns</div><div class="f one">${esc(S.pronouns)}</div></div>
+      <div><div class="lbl">Motley / Freehold</div><div class="f one">${esc([S.motley, S.chronicle].filter(Boolean).join(' · '))}</div></div>
+      <div><div class="lbl">Kith</div><div class="f one">${k?esc(k.name):''}</div></div>
+      <div><div class="lbl">Seeming</div><div class="f one">${sm.name}</div></div>
+      <div><div class="lbl">Court</div><div class="f one">${ct.name}</div></div>
+      <div><div class="lbl">Legacies (Seelie / Unseelie)</div><div class="f one">${esc(`${S.legSeelie} / ${S.legUnseelie}`)}</div></div>
+      <div style="grid-column:span 2"><div class="lbl">Concept</div><div class="f one">${esc(S.concept)}</div></div>
+    </div>
+    <div class="sec">ATTRIBUTES</div>
+    <div class="tri">${ATTRS.map(g=>`<div><h6>${g.g.toUpperCase()}</h6>${g.items.map(([id,n])=>`<div class="tr"><span>${n}</span>${dots(Math.min(5,totalAttr(id)))}${totalAttr(id)>5?`<span style="font-size:9px;font-weight:700">+${totalAttr(id)-5}</span>`:''}</div>`).join('')}</div>`).join('')}</div>
+    <div class="sec">ABILITIES</div>
+    <div class="tri">${ABILS.map(g=>`<div><h6>${g.g.toUpperCase()}</h6>${g.items.map(n=>`<div class="tr"><span>${n}</span>${dots(totalAbil(n))}</div>`).join('')}</div>`).join('')}</div>
+    <div class="sec">REALMS OF GLAMOUR</div>
+    <div class="tri">${[REALMS.slice(0,2), REALMS.slice(2,4), REALMS.slice(4,6)].map(col=>`<div>${col.map(r=>`<div class="tr"><span><b>${r.name}</b></span>${dots(totalRealm(r.id))}</div>`).join('')}</div>`).join('')}</div>
+    <div class="sec">ARTS, BIRTHRIGHTS &amp; THE DREAMING</div>
+    <div class="bottom">
+      <div class="bcol">
+        <h6>ARTS</h6><div class="txt fit" style="height:66px">${esc(artLines)}</div>
+        <h6>BACKGROUNDS</h6><div class="txt fit" style="height:66px">${esc(bgLines)}</div>
+        <h6>BIRTHRIGHTS &amp; FRAILTY</h6><div class="txt fit" style="height:78px">${esc(bfText)}</div>
+        <h6>MERITS, FLAWS &amp; SPECIALTIES</h6><div class="txt fit" style="flex:1">${esc(mfStr)}</div>
+      </div>
+      <div class="bcol">
+        <div><h6>GLAMOUR · ${glamour()}</h6>${track(glamour(), 10, true)}${track(0, 10, false)}</div>
+        <div><h6>WILLPOWER · ${willpower()}</h6>${track(willpower(), 10, true)}${track(0, 10, false)}</div>
+        <div><h6>BANALITY · ${banality()}</h6>${track(banality(), 10, true)}${track(0, 10, false)}</div>
+        <div><h6>NIGHTMARE</h6>${track(0, 10, false)}</div>
+        <h6>THRESHOLDS &amp; CHRYSALIS</h6><div class="txt fit" style="flex:1">${esc(threshTxt)}</div>
+      </div>
+      <div class="bcol">
+        <h6>HEALTH (CHIMERICAL / REAL)</h6>
+        <div class="hlth">${healthLvls.map(([l,p])=>`<div><span>${l} (${p})</span><span><b></b><b></b></span></div>`).join('')}</div>
+        ${S.kith==='troll'?'<div style="font-size:8.6px;color:#0f766e">+1 Titan\'s Might Bruised level</div>':''}
+        <h6>SIGNATURE CANTRIPS</h6><div class="txt fit" style="flex:1">${esc(cantripStr)}</div>
+        <h6>FAE MIEN &amp; OATHS</h6><div class="txt fit" style="height:68px">${esc([S.mienDesc.trim(), S.oaths.trim()].filter(Boolean).join('\n'))}</div>
+      </div>
+    </div>
+    <div class="foot"><span>CHANGELING: THE DREAMING 20TH ANNIVERSARY © PARADOX INTERACTIVE</span><span>RECREATED FOR CLASSROOM USE</span></div>
+  </div></div>`;
+}
+
+/* =========================================================
+   RENDERING, EXPORT & EVENTS
+   ========================================================= */
+function renderRail(){
+  $('#rail').innerHTML = STEPS.map((st,i)=>{
+    const s = st.id==='review' ? '' : st.status();
+    return `<li><button type="button" data-act="goto" data-arg="${i}" class="${i===S.step?'cur':''}" ${i===S.step?'aria-current="step"':''}>
+      <span class="n">${String(i+1).padStart(2,'0')}</span><span class="lbl">${st.label}</span>
+      ${st.id==='review' ? '' : `<span class="st ${s}">${s==='done'?'✓':(s==='warn'?'!':'')}</span>`}
+    </button></li>`;
+  }).join('');
+}
+function renderNav(){
+  const last = S.step === STEPS.length-1;
+  $('#stepnav').innerHTML = `<button type="button" class="btn ghost" data-act="back" ${S.step===0?'disabled':''}>← Back</button>
+    ${last ? '' : `<button type="button" class="btn primary" data-act="next">${S.step===STEPS.length-2 ? 'Review Dreaming Sheet →' : 'Next →'}</button>`}`;
+}
+function renderReview(){
+  const missing = STEPS.slice(0,-1).map((st,i)=>({st,i,s:st.status()})).filter(x=>x.s!=='done');
+  return UI.head('Your Freehold Character Sheet', 'Download your finished C20 sheet as a US Letter PDF or PNG, print it directly, or save an editable JSON file.') +
+    (missing.length ? `<div class="msgs"><div class="msg warn"><b>Still incomplete:</b> ${missing.map(x=>`<button type="button" class="btn small" data-act="goto" data-arg="${x.i}" style="margin:.15rem .2rem">${x.st.label}</button>`).join('')}</div></div>`
+                    : `<div class="msgs"><div class="msg ok">Every step is complete. Keep the Dreaming alive!</div></div>`) +
+    `<div class="export-bar">
+      <button type="button" class="btn primary" data-act="pdf">⬇ Download PDF</button>
+      <button type="button" class="btn" data-act="png">⬇ Download PNG</button>
+      <button type="button" class="btn" data-act="print">Print</button>
+      <button type="button" class="btn ghost" data-act="saveJson">Save editable file</button>
+    </div>
+    <div id="sheetWraps"><div class="sheet-wrap">${sheet()}</div></div>`;
+}
+
+function fitSheet(root){
+  root.querySelectorAll('.one').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && fs > 7 && g++ < 25){ fs -= .5; el.style.fontSize = fs + 'px'; }
+  });
+  root.querySelectorAll('.fit').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize || 9.6), lh = Math.round(fs * 1.35), g = 0;
+    while(el.scrollHeight > el.clientHeight + 1 && fs > 6.2 && g++ < 40){
+      fs = +(fs - .4).toFixed(1); lh = Math.max(7.2, Math.round(fs * 1.3));
+      el.style.fontSize = fs + 'px'; el.style.lineHeight = lh + 'px';
+    }
+  });
+}
+function scaleSheet(){
+  $$('#sheetWraps .sheet-wrap').forEach(wrap=>{
+    const sh = wrap.querySelector('.sheet'); if(!sh) return;
+    const sc = Math.min(1, wrap.clientWidth / 816);
+    sh.style.transform = `scale(${sc})`; wrap.style.height = (1056 * sc) + 'px';
+  });
+}
+
+function render(focusTop){
+  S.step = clamp(S.step|0, 0, STEPS.length-1);
+  const st = STEPS[S.step];
+  $('#panel').innerHTML = st.id === 'review' ? renderReview() : st.render();
+  renderRail(); $('#dossier').innerHTML = dossier(); renderNav();
+  if(st.id === 'review'){
+    const go = () => { $$('#sheetWraps .sheet').forEach(fitSheet); scaleSheet(); };
+    go(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if($('#sheetWraps')) go(); });
+  }
+  if(focusTop) window.scrollTo({top:0, behavior:'smooth'});
+  save();
+}
+function refreshLight(){ renderRail(); $('#dossier').innerHTML = dossier(); save(); }
+
+const LIBS = {
+  h2c:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+};
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    if(document.querySelector(`script[data-src="${src}"]`)) return res();
+    const s = document.createElement('script'); s.src = src; s.dataset.src = src;
+    s.onload = res; s.onerror = () => { s.remove(); rej(new Error('load')); };
+    document.head.appendChild(s);
+  });
+}
+function fileBase(){
+  return ((S.faeName||S.name||'changeling').trim()).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'changeling-character';
+}
+function buildExportSheet(){
+  const stage = $('#exportStage'); stage.innerHTML = sheet();
+  const el = stage.querySelector('.sheet'); fitSheet(el); return el;
+}
+async function exportPDF(){
+  toast('Spinning your PDF…');
+  try{
+    await loadScript(LIBS.h2c); await loadScript(LIBS.pdf);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    const doc = new window.jspdf.jsPDF({unit:'pt', format:'letter', orientation:'portrait'});
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 612, 792);
+    doc.save(fileBase() + '-sheet.pdf'); toast('PDF downloaded.');
+  }catch(e){ toast('Use Print → "Save as PDF" if offline.', 4500); }
+}
+async function exportPNG(){
+  toast('Spinning your PNG…');
+  try{
+    await loadScript(LIBS.h2c);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    canvas.toBlob(b=>download(b, fileBase() + '-sheet.png'), 'image/png'); toast('PNG downloaded.');
+  }catch(e){ toast('Could not build PNG here; try Print instead.', 4500); }
+}
+function preparePrint(){ const pa=$('#printArea'); pa.innerHTML=''; pa.appendChild(buildExportSheet().cloneNode(true)); }
+function download(blob, name){
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u), 1500);
+}
+
+let toastT;
+function toast(m, ms=2600){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'), ms); }
+
+function animateRoll(faceId, n, done){
+  const face = document.getElementById(faceId), res = rollDie(n);
+  if(!face || window.matchMedia('(prefers-reduced-motion: reduce)').matches){ done(res); return; }
+  face.classList.add('rolling'); let t = 0;
+  const iv = setInterval(()=>{ face.textContent = rollDie(n); if((t+=60)>=540){ clearInterval(iv); face.classList.remove('rolling'); done(res); } }, 60);
+}
+
+const TABLES = {chrRoll:CHRYSALIS_TABLE, musRoll:MUSING_TABLE};
+S = fresh();
+try{ const raw = localStorage.getItem(STORE_KEY); if(raw) S = deepMerge(fresh(), JSON.parse(raw)); }catch(e){}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if(!b || b.disabled) return;
+  const act = b.dataset.act, arg = b.dataset.arg;
+  if(act==='goto'){ S.step=+arg; render(true); return; }
+  if(act==='next'){ S.step++; render(true); return; }
+  if(act==='back'){ S.step--; render(true); return; }
+  if(act==='pdf'){ exportPDF(); return; }
+  if(act==='png'){ exportPNG(); return; }
+  if(act==='print'){ preparePrint(); setTimeout(()=>window.print(), 60); return; }
+  if(act==='saveJson'){ download(new Blob([JSON.stringify({system:'changeling-the-dreaming', version:1, character:S}, null, 2)], {type:'application/json'}), fileBase()+'.json'); toast('Changeling file saved.'); return; }
+  if(act==='loadJson'){ $('#loadFile').click(); return; }
+  if(act==='reset'){ if(confirm('Start over and clear this Changeling from your browser?')){ S=fresh(); render(true); toast('Fresh sheet opened.'); } return; }
+  if(act==='rollTable'){ const tbl=TABLES[arg]; animateRoll('face-'+arg, tbl.length, r=>{ setPath(arg, r-1); render(); }); return; }
+  if(acts[act]){ if(acts[act](arg, b) !== false) render(); }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.field){
+    setPath(el.dataset.field, el.value);
+    const c = document.querySelector(`[data-count="${el.dataset.field}"]`);
+    if(c) c.textContent = `${el.value.length} / ${el.maxLength}`;
+    refreshLight();
+  }
+  if(el.dataset.num){
+    setPath(el.dataset.num, el.value==='' ? 0 : clamp(parseInt(el.value,10)||0, 0, 7));
+    render();
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.dataset.pick){ setPath(el.dataset.pick, el.value===''?null:+el.value); render(); return; }
+  if(el.dataset.sel){ setPath(el.dataset.sel, el.value); render(); return; }
+  if(el.dataset.fbArt && el.value){ S.freeArts[el.value] = (S.freeArts[el.value]||0)+1; render(); return; }
+  if(el.dataset.fbRealm && el.value){ S.freeRealms[el.value] = (S.freeRealms[el.value]||0)+1; render(); return; }
+  if(el.id==='loadFile' && el.files[0]){
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(d.system!=='changeling-the-dreaming' || !d.character) throw new Error('bad');
+        S = deepMerge(fresh(), d.character); S.step = STEPS.length-1; save(); render(); toast('Changeling loaded.');
+      }catch(err){ toast('That file is not a Changeling character from this page.', 4000); }
+    };
+    rd.readAsText(el.files[0]); el.value='';
+  }
+});
+
+window.addEventListener('resize', scaleSheet);
+window.addEventListener('beforeprint', preparePrint);
+render();
+</script>
+</body>
+</html>

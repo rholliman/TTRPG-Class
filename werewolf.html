@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter: The Reckoning · Character Creator | Ryan Holliman, PhD</title>
+<meta name="description" content="Guided Hunter: The Reckoning 5th Edition character creation for Therapeutic Applications of Tabletop Roleplaying Games.">
+
+<!-- Fonts (Fontsource via jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/special-elite@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/700.css">
+
+<style>
+/* =========================================================
+   THEME: HUNTER: THE RECKONING 5E (Vigilante Caseboard & Crimson)
+   ========================================================= */
+:root{
+  --bg:#0b0a0a;
+  --panel:rgba(19,16,16,.93);
+  --line:rgba(224,27,27,.42);
+  --accent:#e01b1b;
+  --accent2:#ff5a4f;
+  --accent3:#f0b429;
+  --text:#f2f2f2;
+  --muted:#9e9e9e;
+  --soft:#d0d0d0;
+  --ok:#4ade80;
+  --input-bg:rgba(255,255,255,.045);
+  --card:rgba(255,255,255,.032);
+  --card-line:rgba(255,255,255,.14);
+  --sel-bg:rgba(224,27,27,.13);
+  --opt-bg:#1a1414;
+  --font-head:"Oswald", Impact, sans-serif;
+  --font-body:"Barlow", system-ui, sans-serif;
+  --font-mono:"Special Elite", monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.55}
+a{color:var(--accent2)}
+button{font:inherit}
+
+/* Slash Marks + Caseboard Backdrop */
+.bgfx{position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    linear-gradient(112deg, transparent 72%, rgba(180,12,12,.32) 72.3%, rgba(110,0,0,.14) 72.8%, transparent 73.2%),
+    linear-gradient(112deg, transparent 75.5%, rgba(180,12,12,.27) 75.8%, rgba(110,0,0,.11) 76.2%, transparent 76.6%),
+    linear-gradient(112deg, transparent 79%, rgba(180,12,12,.22) 79.2%, rgba(110,0,0,.09) 79.6%, transparent 80%),
+    radial-gradient(ellipse at 12% 108%, rgba(135,0,0,.42), transparent 55%),
+    radial-gradient(ellipse at 85% -10%, rgba(240,180,41,.08), transparent 45%),
+    var(--bg);}
+.bgfx::after{content:""; position:absolute; inset:0; opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='rgba(255,90,79,0.18)' stroke-width='1'%3E%3Cline x1='0' y1='40' x2='160' y2='40' stroke-dasharray='3 7'/%3E%3Cline x1='40' y1='0' x2='40' y2='160' stroke-dasharray='3 7'/%3E%3C/g%3E%3C/svg%3E");}
+
+/* Topbar */
+.topbar{position:relative; z-index:2; display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  padding:1rem 1.5rem; border-bottom:1px solid var(--line); background:rgba(8,7,7,.84);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.back{font-family:var(--font-mono); text-decoration:none; color:var(--muted); font-size:.9rem}
+.back:hover{color:var(--accent2)}
+.brand{flex:1; min-width:240px}
+.brand h1{margin:0; font-family:"Permanent Marker", cursive; font-weight:400; font-size:1.65rem; letter-spacing:.04em; color:#fff; text-shadow:3px 3px 0 #000, 0 0 18px rgba(224,27,27,.45); transform:rotate(-.8deg)}
+.brand p{margin:0; font-family:var(--font-mono); font-size:.8rem; color:var(--accent2); letter-spacing:.08em}
+.tools{display:flex; gap:.5rem; flex-wrap:wrap}
+
+/* Buttons & Inputs */
+.btn{font-family:var(--font-mono); font-size:.88rem; letter-spacing:.03em; border:1px solid var(--accent);
+  background:transparent; color:var(--accent2); padding:.48rem .92rem; border-radius:4px; cursor:pointer;
+  transition:background .2s, box-shadow .2s, color .2s}
+.btn:hover{background:rgba(224,27,27,.16); box-shadow:0 0 14px rgba(224,27,27,.35); color:#fff}
+.btn.primary{background:var(--accent); border-color:var(--accent2); color:#fff; font-weight:700}
+.btn.primary:hover{filter:brightness(1.14)}
+.btn.pink{border-color:var(--accent3); color:var(--accent3)}
+.btn.pink:hover{background:rgba(240,180,41,.14); box-shadow:0 0 12px rgba(240,180,41,.28)}
+.btn.ghost{border-color:var(--card-line); color:var(--muted)}
+.btn.small{padding:.28rem .6rem; font-size:.78rem}
+.btn:disabled{opacity:.35; cursor:not-allowed; box-shadow:none; background:transparent}
+.btn:focus-visible,.choice:focus-visible,.rail button:focus-visible,.tile:focus-visible,.spec:focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
+
+input[type=text], input[type=number], textarea, select{width:100%; font:inherit; color:var(--text);
+  background:var(--input-bg); border:1px solid rgba(224,27,27,.38); border-radius:5px; padding:.58rem .75rem}
+textarea{min-height:92px; resize:vertical}
+select{cursor:pointer}
+select option{background:var(--opt-bg); color:var(--text)}
+input:focus, textarea:focus, select:focus{outline:none; border-color:var(--accent2); box-shadow:0 0 0 3px rgba(224,27,27,.2)}
+label.fl{display:block; font-family:var(--font-head); font-size:.82rem; color:var(--accent2); letter-spacing:.1em; text-transform:uppercase; margin:1.05rem 0 .32rem}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:0 16px}
+
+/* Layout & Rail */
+.shell{position:relative; z-index:1; display:grid; grid-template-columns:238px minmax(0,1fr); gap:26px; max-width:1280px; margin:0 auto; padding:24px 20px 60px}
+main{min-width:0}
+.rail{position:sticky; top:16px; align-self:start}
+.rail h3{font-family:var(--font-mono); font-weight:400; font-size:.76rem; color:var(--muted); letter-spacing:.18em; margin:0 0 .6rem .3rem}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.rail button{width:100%; display:flex; align-items:center; gap:.6rem; text-align:left; background:transparent; border:1px solid transparent; border-radius:5px; padding:.38rem .55rem; color:var(--muted); cursor:pointer}
+.rail button:hover{background:var(--card); color:var(--text)}
+.rail button.cur{border-color:var(--line); background:var(--sel-bg); color:#fff}
+.rail .n{font-family:var(--font-mono); font-size:.8rem; color:var(--accent2); width:1.4rem}
+.rail .lbl{flex:1; font-size:.91rem}
+.rail .st{width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:.65rem; border:1px solid var(--card-line); color:transparent; flex:none}
+.rail .st.done{background:var(--ok); border-color:var(--ok); color:#041a0b}
+.rail .st.warn{background:var(--accent3); border-color:var(--accent3); color:#1f1300}
+
+/* Dossier & Panel */
+.dossier{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:center; font-family:var(--font-mono); font-size:.84rem;
+  padding:.68rem 1rem; margin-bottom:14px; border:1px solid var(--line); border-radius:6px; background:rgba(0,0,0,.62)}
+.dossier .who{font-family:var(--font-head); font-weight:600; font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; color:#fff}
+.dossier .k{color:var(--muted)}
+.dossier .v{color:var(--accent2)}
+.dossier .sep{flex:1}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:26px 28px 28px;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.eyebrow{font-family:var(--font-mono); color:var(--accent2); font-size:.8rem; letter-spacing:.14em; margin:0 0 .25rem}
+.panel h2{margin:0 0 .55rem; font-family:"Permanent Marker", cursive; font-weight:400; font-size:1.85rem; letter-spacing:.02em; color:#fff; text-shadow:2px 2px 0 #000}
+.lead{color:var(--soft); max-width:74ch; margin:.2rem 0 1rem}
+.panel h4{font-family:var(--font-head); font-size:.9rem; letter-spacing:.13em; text-transform:uppercase; color:var(--accent3); margin:1.45rem 0 .6rem}
+.stepnav{display:flex; justify-content:space-between; gap:1rem; margin-top:18px}
+
+/* Messages */
+.msgs{display:flex; flex-direction:column; gap:.4rem; margin:0 0 1rem}
+.msg{padding:.55rem .85rem; border-radius:5px; font-size:.92rem; border-left:3px solid}
+.msg.warn{border-color:var(--accent3); background:rgba(240,180,41,.1); color:#fef0c7}
+.msg.err{border-color:var(--accent2); background:rgba(224,27,27,.14); color:#fecaca}
+.msg.ok{border-color:var(--ok); background:rgba(74,222,128,.09); color:#dcfce7}
+.msg.info{border-color:var(--accent2); background:rgba(255,90,79,.09); color:#ffe4e6}
+
+/* =========================================================
+   CHOICE CARDS & SINGLE / DUAL IMAGE SLOTS
+   ========================================================= */
+.choice-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:15px}
+.choice-grid.two{grid-template-columns:repeat(auto-fill, minmax(320px,1fr))}
+.choice{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer;
+  background:var(--card); border:1px solid var(--card-line); border-radius:6px; padding:15px;
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .2s}
+.choice:hover{border-color:rgba(255,90,79,.65); transform:translateY(-2px)}
+.choice.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent), 0 0 24px rgba(224,27,27,.3)}
+.choice.sel::after{content:"✓ MARKED"; position:absolute; top:10px; right:10px; z-index:4;
+  font-family:var(--font-mono); font-size:.7rem; color:#fff;
+  background:rgba(160,12,12,.92); border:1px solid var(--accent2); border-radius:4px; padding:.16rem .5rem}
+.choice .ttl{display:block; font-family:var(--font-head); font-weight:600; font-size:1.08rem; letter-spacing:.07em; text-transform:uppercase; color:#fff; margin-bottom:.15rem; padding-right:5rem}
+.choice .sub{display:block; font-family:var(--font-mono); font-size:.76rem; color:var(--accent2); margin-bottom:.45rem}
+.choice .body{display:block; font-size:.92rem; color:var(--soft)}
+
+.choice.has-img{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.choice.has-img .ttl{padding-right:0}
+.choice-media{position:relative; display:block; width:100%; aspect-ratio:16 / 10; overflow:hidden;
+  background:#120d0d; border-bottom:1px solid rgba(224,27,27,.32); flex:none}
+.choice-media.dual{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(224,27,27,.38); aspect-ratio:8 / 5}
+.choice-media-pane{position:relative; display:block; width:100%; height:100%; min-height:0; overflow:hidden; background:#120d0d}
+.choice-media img{width:100%; height:100%; object-fit:cover; display:block;
+  filter:contrast(1.06) saturate(.96) brightness(.94); transition:transform .38s ease, filter .38s ease}
+.choice:hover .choice-media img{transform:scale(1.04); filter:contrast(1.1) saturate(1.08) brightness(1)}
+.choice-media::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(180deg, rgba(11,10,10,.05) 0%, rgba(11,10,10,.22) 60%, rgba(19,16,16,.93) 100%)}
+.choice-content{display:block; padding:13px 15px 14px; flex:1}
+
+/* Scene Banner */
+.step-banner{position:relative; width:100%; height:168px; border-radius:6px; overflow:hidden;
+  border:1px solid var(--line); margin:.2rem 0 1.2rem; background:#120d0d; box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.step-banner img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.06) saturate(.95)}
+.step-banner::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(11,10,10,.8) 0%, rgba(11,10,10,.2) 50%, rgba(11,10,10,.72) 100%),
+    linear-gradient(180deg, transparent 42%, rgba(19,16,16,.94) 100%)}
+.step-banner-cap{position:absolute; bottom:9px; left:13px; z-index:2;
+  font-family:var(--font-mono); font-size:.75rem; letter-spacing:.1em; color:var(--accent2); text-shadow:0 1px 8px #000}
+
+.slot-path-tag{position:absolute; bottom:6px; left:6px; right:6px; z-index:3;
+  font-family:var(--font-mono); font-size:.63rem; color:#fef0c7; text-align:center;
+  background:rgba(11,10,10,.92); border:1px solid rgba(240,180,41,.7); border-radius:4px;
+  padding:.14rem .35rem; pointer-events:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* Chips, Pools & Trait Grids */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem}
+.chip{font-family:var(--font-mono); font-size:.74rem; padding:.12rem .5rem; border-radius:4px; border:1px solid var(--card-line); color:var(--soft)}
+.chip.c{border-color:rgba(255,90,79,.55); color:#ffb4ae}
+.chip.a{border-color:rgba(240,180,41,.6); color:var(--accent3)}
+.chip.ok{border-color:rgba(74,222,128,.6); color:#86efac}
+.chip.p{border-color:#ff5a4f; background:rgba(224,27,27,.18); color:#fff}
+
+.need{display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin:.4rem 0 1rem}
+.pool{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.72rem 1rem; border:1px dashed rgba(224,27,27,.48); border-radius:6px; margin:.4rem 0 1rem; background:rgba(0,0,0,.38)}
+.pool .big{font-family:var(--font-mono); font-size:1.75rem; color:var(--accent2); line-height:1}
+.pool .big.over{color:var(--accent3)}
+.pool .of{font-family:var(--font-mono); color:var(--muted); font-size:.88rem}
+
+.hgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
+.hcol{border:1px solid var(--card-line); border-radius:6px; padding:11px 12px; background:var(--card)}
+.hcol h5{margin:0 0 .5rem; font-family:var(--font-head); text-transform:uppercase; letter-spacing:.1em; color:var(--accent2); font-size:.96rem; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:3px}
+.hrow{display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.28rem 0; border-bottom:1px dashed rgba(255,255,255,.08)}
+.hrow:last-child{border-bottom:0}
+.hrow span small{display:block; color:var(--muted); font-size:.76rem; line-height:1.2}
+
+.dotpick{display:inline-flex; gap:4px; align-items:center; flex:none}
+.dotpick button{width:20px; height:20px; border-radius:50%; border:2px solid #999; background:transparent; cursor:pointer; padding:0; transition:transform .1s}
+.dotpick button.on{background:var(--accent); border-color:var(--accent2)}
+.dotpick button:hover{border-color:#fff; transform:scale(1.1)}
+.dotpick button.zero{border-radius:4px; width:20px; border-style:dashed; border-color:#666; color:#999; font-size:.68rem; font-family:var(--font-mono)}
+
+/* Callouts, Dice Slots, Specs & Lists */
+.stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.stat{border:1px solid var(--line); border-radius:6px; padding:14px 16px; background:rgba(0,0,0,.4)}
+.stat .t{font-family:var(--font-head); font-size:.8rem; letter-spacing:.14em; color:var(--accent3); text-transform:uppercase}
+.stat .n{font-family:var(--font-mono); font-size:2.5rem; line-height:1.1; color:#fff}
+.stat .math{font-family:var(--font-mono); font-size:.82rem; color:var(--soft)}
+
+.slots{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:12px}
+.slot{border:1px solid var(--card-line); border-radius:6px; padding:13px; background:var(--card); display:flex; flex-direction:column; gap:.55rem}
+.slot.filled{border-color:rgba(224,27,27,.6)}
+.slot-head{display:flex; justify-content:space-between; font-family:var(--font-head); font-size:.78rem; letter-spacing:.12em; color:var(--accent3); text-transform:uppercase}
+.slot-head .dt{font-family:var(--font-mono); color:var(--accent2); font-size:.82rem}
+.slot-main{display:flex; gap:.8rem; align-items:flex-start; min-height:54px}
+.die-face{flex:none; width:46px; height:46px; border-radius:6px; border:1.5px solid var(--accent2); display:grid; place-items:center; font-family:var(--font-mono); font-size:1.35rem; color:#fff; background:rgba(224,27,27,.14)}
+.die-face.rolling{animation:shake .12s linear infinite; border-color:var(--accent3)}
+@keyframes shake{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+.slot-text{font-size:.92rem}
+.slot-ctrl{display:flex; gap:.5rem; align-items:center}
+.slot-ctrl .btn{white-space:nowrap; flex:none}
+.slot-ctrl select{padding:.4rem .5rem; font-size:.84rem}
+
+.group-h{font-family:var(--font-head); font-size:.84rem; letter-spacing:.14em; color:var(--accent3); text-transform:uppercase; margin:1.25rem 0 .5rem}
+.spec-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(245px,1fr)); gap:10px}
+.spec{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer; border:1px solid var(--card-line); border-radius:6px; padding:11px 13px; background:var(--card)}
+.spec:hover{border-color:rgba(255,90,79,.6)}
+.spec.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent)}
+.spec .sn{font-weight:700; color:#fff; display:flex; gap:.45rem; align-items:center; flex-wrap:wrap}
+.spec .sd{display:block; font-size:.85rem; color:var(--soft); margin-top:.22rem}
+.spec .sug{font-family:var(--font-mono); font-size:.68rem; color:var(--accent3); border:1px solid rgba(240,180,41,.55); border-radius:4px; padding:0 .4rem}
+.spec .sug.on{color:#fff; border-color:var(--accent2); background:rgba(224,27,27,.4)}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(185px,1fr)); gap:8px}
+.tile{display:flex; gap:.5rem; align-items:center; text-align:left; cursor:pointer; color:var(--text); background:var(--card); border:1px solid var(--card-line); border-radius:5px; padding:.5rem .7rem; font-size:.88rem}
+.tile:hover{border-color:rgba(255,90,79,.6)}
+.tile.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent)}
+.tile .no{font-family:var(--font-mono); color:var(--accent2); font-size:.78rem}
+
+.list-edit{display:flex; flex-direction:column; gap:8px}
+.list-edit .li{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 74px auto; gap:8px; align-items:center}
+.list-edit .li.three{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto}
+
+.example{border-left:3px solid var(--accent); padding:.55rem .9rem; margin:.75rem 0; background:rgba(224,27,27,.08); color:var(--soft); font-style:italic; font-size:.92rem}
+.counter{font-family:var(--font-mono); font-size:.74rem; color:var(--muted); text-align:right; margin-top:.22rem}
+.inline-actions{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.75rem 0 .35rem}
+.note{font-size:.87rem; color:var(--muted)}
+
+/* Export & Sheet Preview */
+.export-bar{display:flex; gap:.6rem; flex-wrap:wrap; margin:.2rem 0 1rem}
+.sheet-wrap{position:relative; width:100%; overflow:hidden; border-radius:4px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.6)}
+.sheet-wrap .sheet{transform-origin:top left; position:absolute; top:0; left:0}
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; z-index:50; background:#181212; border:1px solid var(--accent2); color:#fff; padding:.68rem 1.1rem; border-radius:6px; font-family:var(--font-mono); font-size:.88rem; transition:opacity .3s, transform .3s; pointer-events:none; max-width:90vw}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+#exportStage{position:fixed; left:-12000px; top:0; width:816px; z-index:-1}
+#printArea{display:none}
+.credit{max-width:1280px; margin:0 auto; padding:0 20px 30px; position:relative; z-index:1; font-size:.76rem; color:var(--muted); font-family:var(--font-mono)}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr); padding:16px 12px 50px}
+  .rail{position:static}
+  .rail h3{display:none}
+  .rail ol{flex-direction:row; overflow-x:auto; padding-bottom:6px}
+  .rail button{flex-direction:column; gap:2px; width:auto; min-width:54px; padding:.35rem .4rem}
+  .rail .lbl{display:none}
+  .panel{padding:20px 16px}
+  .hgrid{grid-template-columns:1fr}
+  .list-edit .li, .list-edit .li.three{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none !important; transition:none !important} }
+
+/* =========================================================
+   PRINTABLE H5 CHARACTER SHEET (US Letter 816x1056)
+   ========================================================= */
+.sheet{width:816px; height:1056px; background:#fff; color:#111; padding:18px; font-family:"Barlow", Arial, sans-serif; position:relative}
+.sheet *{box-sizing:border-box}
+.sheet .fit{overflow:hidden; white-space:pre-wrap; word-wrap:break-word}
+.sheet .one{white-space:nowrap; overflow:hidden}
+.hsheet .sh{border:2px solid #111; height:100%; display:flex; flex-direction:column}
+.hsheet .top{display:flex; justify-content:space-between; align-items:center; padding:5px 12px; border-bottom:2px solid #111; flex:none}
+.hsheet .top .t{font-family:"Permanent Marker", cursive; font-size:26px; letter-spacing:.02em; color:#111}
+.hsheet .top .t small{font-family:"Oswald", sans-serif; font-size:12px; letter-spacing:.28em; margin-left:8px; color:#8b0000}
+.hsheet .top .s{font-family:"Oswald", sans-serif; font-size:10px; letter-spacing:.26em; color:#444}
+.hsheet .lbl{font-family:"Oswald", sans-serif; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:#555}
+.hsheet .f{font-family:"Courier Prime", monospace; font-weight:700; font-size:11px; border-bottom:1px solid #999; min-height:16px; line-height:16px}
+.hsheet .id{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:3px 12px; padding:5px 12px 7px; border-bottom:2px solid #111; flex:none}
+.hsheet .sec{font-family:"Oswald", sans-serif; font-weight:600; font-size:11px; letter-spacing:.28em; text-align:center; background:#111; color:#fff; padding:2px 0; flex:none}
+.hsheet .tri{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 14px; padding:4px 12px 5px; flex:none}
+.hsheet .tri h6{margin:1px 0 2px; font-family:"Oswald", sans-serif; font-size:9.5px; letter-spacing:.24em; text-align:center; color:#333; border-bottom:1px solid #ddd}
+.hsheet .tr{display:flex; justify-content:space-between; align-items:center; font-size:10.5px; line-height:16px}
+.hsheet .tr .sp{flex:1; font-family:"Courier Prime", monospace; font-size:8.8px; color:#333; padding:0 4px; text-align:right; white-space:nowrap; overflow:hidden}
+.hsheet .d{display:flex; gap:2px; flex:none}
+.hsheet .d i{width:8.5px; height:8.5px; border-radius:50%; border:1.2px solid #111; display:inline-block}
+.hsheet .d i.on{background:#111}
+.hsheet .bottom{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-top:2px solid #111; flex:1; min-height:0}
+.hsheet .bcol{border-right:2px solid #111; padding:5px 9px; display:flex; flex-direction:column; gap:5px; min-height:0}
+.hsheet .bcol:last-child{border-right:0}
+.hsheet .bcol h6{margin:0; font-family:"Oswald", sans-serif; font-size:10px; letter-spacing:.22em; border-bottom:1.4px solid #111}
+.hsheet .box{display:flex; gap:3px; flex-wrap:wrap; margin-top:2px}
+.hsheet .box i{width:13px; height:13px; border:1.3px solid #111; display:inline-block}
+.hsheet .box i.off{background:#ccc; border-color:#999}
+.hsheet .txt{font-family:"Courier Prime", monospace; font-size:10px; line-height:13.8px; white-space:pre-wrap}
+.hsheet .foot{height:19px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; border-top:2px solid #111; font-family:"Oswald", sans-serif; font-size:8.5px; letter-spacing:.2em; color:#444; flex:none}
+
+@page{size:letter; margin:0}
+@media print{
+  body{background:#fff}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important}
+  #printArea .sheet{width:8.5in; height:11in; break-after:page}
+}
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="index.html">← All systems</a>
+  <div class="brand">
+    <h1>HUNTER: The Reckoning</h1>
+    <p>Cell Intake Dossier · 5th Edition · Trust Your Cell</p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn small ghost" data-act="saveJson" title="Download a file you can load later to keep editing">Save file</button>
+    <button type="button" class="btn small ghost" data-act="loadJson" title="Load a character file you saved earlier">Load file</button>
+    <button type="button" class="btn small pink" data-act="reset">Start over</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Character creation steps">
+    <h3>// CASE FILE</h3>
+    <ol id="rail"></ol>
+  </nav>
+  <main>
+    <div class="dossier" id="dossier" aria-live="polite"></div>
+    <section class="panel" id="panel"></section>
+    <nav class="stepnav" id="stepnav"></nav>
+  </main>
+</div>
+
+<p class="credit">Hunter: The Reckoning 5th Edition is published by Renegade Game Studios under license from Paradox Interactive. Summaries are adapted for classroom use; consult the core rulebook for complete Edge, Perk, Advantage, and Flaw rules.</p>
+
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+<div id="exportStage" aria-hidden="true"></div>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   IMAGE SLOTS CONFIGURATION (Drop files into images/hunter/)
+   Append ?slots=1 to the URL to display filename badges on every slot.
+   ========================================================= */
+const SHOW_IMAGE_SLOT_PATHS = new URLSearchParams(window.location.search).get('slots') === '1';
+
+function dualSlot(prefix, labelBase, webF, webM){
+  return [
+    {local:`images/hunter/${prefix}-1.jpg`, web:webF, label:`${labelBase} // A`, fig:'f', pos:'center 18%'},
+    {local:`images/hunter/${prefix}-2.jpg`, web:webM, label:`${labelBase} // B`, fig:'m', pos:'center 18%'}
+  ];
+}
+
+const IMAGE_SLOTS = {
+  creed: {
+    entrepreneurial: dualSlot('creed-entrepreneurial', 'ENTREPRENEURIAL', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80'),
+    faithful:        dualSlot('creed-faithful',        'FAITHFUL',        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80'),
+    inquisitive:     dualSlot('creed-inquisitive',     'INQUISITIVE',     'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80'),
+    martial:         dualSlot('creed-martial',         'MARTIAL',         'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80'),
+    underground:     dualSlot('creed-underground',     'UNDERGROUND',     'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80')
+  },
+  drive: {
+    curiosity: {local:'images/hunter/drive-curiosity.jpg', web:'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=800&q=80', label:'DRIVE // CURIOSITY', pos:'center 45%'},
+    vengeance: {local:'images/hunter/drive-vengeance.jpg', web:'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80', label:'DRIVE // VENGEANCE', pos:'center 35%'},
+    oath:      {local:'images/hunter/drive-oath.jpg',      web:'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80', label:'DRIVE // OATH',      pos:'center 45%'},
+    greed:     {local:'images/hunter/drive-greed.jpg',     web:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', label:'DRIVE // GREED',     pos:'center 45%'},
+    pride:     {local:'images/hunter/drive-pride.jpg',     web:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80', label:'DRIVE // PRIDE',     pos:'center 45%'},
+    envy:      {local:'images/hunter/drive-envy.jpg',      web:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80', label:'DRIVE // ENVY',      pos:'center 45%'},
+    atonement: {local:'images/hunter/drive-atonement.jpg', web:'https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=800&q=80', label:'DRIVE // ATONEMENT', pos:'center 45%'}
+  },
+  dist: {
+    jack:       {local:'images/hunter/dist-jack.jpg',       web:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80', label:'JACK OF ALL TRADES', pos:'center 45%'},
+    balanced:   {local:'images/hunter/dist-balanced.jpg',   web:'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80', label:'BALANCED CELL ROLE', pos:'center 45%'},
+    specialist: {local:'images/hunter/dist-specialist.jpg', web:'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80', label:'FOCUSED SPECIALIST', pos:'center 45%'}
+  },
+  edgeMode: {
+    '2e1p': {local:'images/hunter/edgemode-2e1p.jpg', web:'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80', label:'2 EDGES + 1 PERK', pos:'center 45%'},
+    '1e2p': {local:'images/hunter/edgemode-1e2p.jpg', web:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80', label:'1 EDGE + 2 PERKS', pos:'center 45%'}
+  },
+  gear: {
+    pistol:    {local:'images/hunter/gear-pistol.jpg',    web:'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80', label:'CONCEALED SIDEARM KIT', pos:'center center'},
+    shotgun:   {local:'images/hunter/gear-shotgun.jpg',   web:'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80', label:'BREACH & HEAVY KIT',    pos:'center center'},
+    melee:     {local:'images/hunter/gear-melee.jpg',     web:'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?auto=format&fit=crop&w=800&q=80', label:'CLOSE-QUARTERS KIT',    pos:'center center'},
+    forensics: {local:'images/hunter/gear-forensics.jpg', web:'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=800&q=80', label:'RECON & SURVEILLANCE',  pos:'center center'}
+  },
+  banners: {
+    concept:    {local:'images/hunter/banner-concept.jpg',    web:'https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=1200&q=80', label:'THE RECKONING // ONCE YOU SEE THE NIGHT, YOU CANNOT UNSEE IT', pos:'center 45%'},
+    advantages: {local:'images/hunter/banner-advantages.jpg', web:'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80', label:'SAFE HOUSES & LIABILITIES // OPERATING OFF THE GRID',           pos:'center 48%'},
+    identity:   {local:'images/hunter/banner-identity.jpg',   web:'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80', label:'TOUCHSTONES // THE PEOPLE WHO KEEP YOU HUMAN',                 pos:'center 45%'}
+  }
+};
+
+function hunterSvg(label, fig){
+  const safe = String(label || 'CELL DOSSIER').replace(/[<>&"']/g, '');
+  if(fig === 'f' || fig === 'm'){
+    const bust = fig === 'f'
+      ? `<path d="M160 58 C118 58 96 92 98 138 C100 166 90 188 82 204 L124 204 C128 188 134 176 160 176 C186 176 192 188 196 204 L238 204 C230 188 220 166 222 138 C224 92 202 58 160 58 Z" fill="#e01b1b" fill-opacity="0.22"/>
+         <ellipse cx="160" cy="124" rx="34" ry="42" fill="#140f0f" stroke="#ff5a4f" stroke-opacity="0.6" stroke-width="2"/>
+         <path d="M62 365 C68 262 110 232 160 232 C210 232 252 262 258 365 Z" fill="#140f0f" stroke="#ff5a4f" stroke-opacity="0.5" stroke-width="2"/>`
+      : `<rect x="124" y="82" width="72" height="86" rx="34" fill="#140f0f" stroke="#ff5a4f" stroke-opacity="0.6" stroke-width="2"/>
+         <path d="M44 365 C52 252 98 224 160 224 C222 224 268 252 276 365 Z" fill="#140f0f" stroke="#ff5a4f" stroke-opacity="0.5" stroke-width="2"/>`;
+    const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b0c0c"/><stop offset="100%" stop-color="#0b0a0a"/></linearGradient></defs><rect width="320" height="400" fill="url(#g)"/><line x1="250" y1="20" x2="295" y2="140" stroke="#e01b1b" stroke-width="3" stroke-opacity="0.45"/>${bust}<text x="160" y="382" text-anchor="middle" fill="#ff5a4f" font-family="monospace" font-size="13" letter-spacing="2">${safe}</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s).replace(/'/g, '%27');
+  }
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b0c0c"/><stop offset="100%" stop-color="#0b0a0a"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><g stroke="#e01b1b" stroke-opacity="0.45" stroke-width="3"><line x1="480" y1="30" x2="540" y2="210"/><line x1="505" y1="30" x2="565" y2="210"/><line x1="530" y1="30" x2="590" y2="210"/></g><text x="28" y="346" fill="#ff5a4f" font-family="monospace" font-size="15" letter-spacing="3">${safe}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s).replace(/'/g, '%27');
+}
+
+window.handleSlotImgError = function(img){
+  const st = img.dataset.fbStage || '0';
+  if(st === '0' && img.dataset.web){ img.dataset.fbStage = '1'; img.src = img.dataset.web; }
+  else if(st !== '2'){ img.dataset.fbStage = '2'; img.onerror = null; img.src = hunterSvg(img.dataset.label, img.dataset.fig); }
+};
+
+function slotImgTag(s, defPos){
+  const src = s.local || s.web;
+  const web = s.local ? (s.web || '') : '';
+  const tag = SHOW_IMAGE_SLOT_PATHS && s.local ? `<span class="slot-path-tag">${esc(s.local)}</span>` : '';
+  return `<img src="${esc(src)}" data-web="${esc(web)}" data-label="${esc(s.label||'')}" data-fig="${esc(s.fig||'')}" alt="${esc(s.label||'')}" loading="lazy" style="object-position:${esc(s.pos||defPos||'center 20%')}" onerror="handleSlotImgError(this)">${tag}`;
+}
+function choiceMediaHTML(cfg){
+  if(!cfg) return '';
+  if(Array.isArray(cfg)){
+    const v = cfg.filter(x => x && (x.local || x.web));
+    if(!v.length) return '';
+    return `<span class="choice-media dual">${v.slice(0,2).map(x=>`<span class="choice-media-pane">${slotImgTag(x, 'center 18%')}</span>`).join('')}</span>`;
+  }
+  return (cfg.local || cfg.web) ? `<span class="choice-media">${slotImgTag(cfg, 'center 40%')}</span>` : '';
+}
+function stepBannerHTML(stepId){
+  const cfg = IMAGE_SLOTS.banners && IMAGE_SLOTS.banners[stepId];
+  if(!cfg || (!cfg.local && !cfg.web)) return '';
+  return `<div class="step-banner">${slotImgTag(cfg, 'center 45%')}${cfg.label?`<span class="step-banner-cap">${esc(cfg.label)}</span>`:''}</div>`;
+}
+
+/* =========================================================
+   CORE HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+const rollDie = n => 1 + Math.floor(Math.random()*n);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* =========================================================
+   HUNTER: THE RECKONING 5E GAME DATA
+   ========================================================= */
+const ATTRS = [
+  {g:'Physical', items:[['strength','Strength','Lifting, striking, raw power.'],['dexterity','Dexterity','Agility, aim, quick hands.'],['stamina','Stamina','Toughness and endurance.']]},
+  {g:'Social',   items:[['charisma','Charisma','Presence, warmth, persuasion.'],['manipulation','Manipulation','Leverage, bluffing, misdirection.'],['composure','Composure','Staying steady under pressure.']]},
+  {g:'Mental',   items:[['intelligence','Intelligence','Research, memory, analysis.'],['wits','Wits','Instincts and split-second reads.'],['resolve','Resolve','Focus and mental grit.']]}
+];
+const ATTR_IDS = ATTRS.flatMap(g=>g.items.map(i=>i[0]));
+const ATTR_NEED = {4:1, 3:3, 2:4, 1:1};
+
+const SKILLS = [
+  {g:'Physical', items:['Athletics','Brawl','Craft','Driving','Firearms','Larceny','Melee','Stealth','Survival']},
+  {g:'Social',   items:['Animal Ken','Etiquette','Insight','Intimidation','Leadership','Performance','Persuasion','Streetwise','Subterfuge']},
+  {g:'Mental',   items:['Academics','Awareness','Finance','Investigation','Medicine','Occult','Politics','Science','Technology']}
+];
+const SKILL_IDS = SKILLS.flatMap(g=>g.items);
+const SPEC_REQUIRED = ['Academics','Craft','Performance','Science'];
+
+const DISTS = [
+  {id:'jack',       n:'Jack of All Trades', d:'Broadly capable across many situations.', need:{3:1, 2:8, 1:10}},
+  {id:'balanced',   n:'Balanced',           d:'Strong core skills with reliable backup.', need:{3:3, 2:5, 1:7}},
+  {id:'specialist', n:'Specialist',         d:'Unmatched at one signature skill, lean elsewhere.', need:{4:1, 3:3, 2:3, 1:3}}
+];
+
+const CREEDS = [
+  {id:'entrepreneurial', n:'Entrepreneurial', sub:'Builders, fixers & tacticians', d:'You fight the unnatural with ingenuity—custom gear, logistics, networks, and turning resources into leverage.', field:'Building, inventing, repairing, improvising',
+   prefAttrs:['intelligence','wits','manipulation','dexterity','composure','resolve','charisma','stamina','strength'],
+   prefSkills:['Craft','Technology','Science','Finance','Persuasion','Driving','Firearms','Awareness','Investigation','Streetwise'],
+   sugEdges:['Improvised Gear','Arsenal','Experimental Tech']},
+  {id:'faithful', n:'Faithful', sub:'Conviction, oaths & wardens', d:'Unshakeable belief—in a creed, sacred duty, or moral code—anchors you when terror freezes everyone else.', field:'Direct confrontation, warding, banishing',
+   prefAttrs:['resolve','composure','charisma','stamina','strength','wits','intelligence','dexterity','manipulation'],
+   prefSkills:['Occult','Insight','Leadership','Conviction','Melee','Academics','Persuasion','Medicine','Awareness','Intimidation'],
+   sugEdges:['Repel the Unnatural','Sense the Unnatural','Artifact']},
+  {id:'inquisitive', n:'Inquisitive', sub:'Investigators & truth-seekers', d:'Every monster leaves a pattern—financial shells, cold cases, or occult traces. Understanding the quarry is how you win.', field:'Discovering, researching, investigating',
+   prefAttrs:['intelligence','resolve','wits','composure','dexterity','perception','manipulation','charisma','stamina'],
+   prefSkills:['Investigation','Occult','Academics','Awareness','Technology','Science','Insight','Medicine','Stealth','Firearms'],
+   sugEdges:['Library','Sense the Unnatural','Global Access']},
+  {id:'martial', n:'Martial', sub:'Frontline protectors & veterans', d:'When diplomacy fails and claws come out, you step between your cell and the dark—trained, disciplined, and ready.', field:'Physical conflict & tactical defense',
+   prefAttrs:['dexterity','stamina','strength','composure','wits','resolve','athletics','charisma','intelligence'],
+   prefSkills:['Firearms','Brawl','Melee','Athletics','Survival','Awareness','Intimidation','Driving','Stealth','Medicine'],
+   sugEdges:['Arsenal','Ordnance','Fleet']},
+  {id:'underground', n:'Underground', sub:'Infiltrators & street ghosts', d:'You move through blind spots, back alleys, and closed doors—gathering intel from people who never talk to authorities.', field:'Subterfuge, hiding, infiltrating',
+   prefAttrs:['dexterity','wits','manipulation','composure','charisma','resolve','stamina','intelligence','strength'],
+   prefSkills:['Stealth','Larceny','Streetwise','Subterfuge','Awareness','Insight','Athletics','Technology','Melee','Persuasion'],
+   sugEdges:['Turncoat','Global Access','Drone Jockey']}
+];
+
+const DRIVES = [
+  {id:'curiosity', n:'Curiosity', d:'You cannot look away until you uncover how the hidden world truly operates.', redeem:'Uncover crucial hidden knowledge about the quarry and act on it.'},
+  {id:'vengeance', n:'Vengeance', d:'Something out there hurt people who mattered to you, and you intend to settle the ledger.', redeem:'Deal a decisive setback directly to the quarry or its power base.'},
+  {id:'oath',      n:'Oath',      d:'You made a solemn promise to someone—living or gone—and your word is iron.', redeem:'Uphold your sworn vow at real personal risk or protect your charge.'},
+  {id:'greed',     n:'Greed',     d:'Monsters hoard wealth, territory, and secrets that belong in human hands.', redeem:'Claim a tangible asset, resource, or trophy from the quarry for the cell.'},
+  {id:'pride',     n:'Pride',     d:'You refuse to be prey; proving human excellence against impossible odds drives you.', redeem:'Overcome a major threat through your own signature skill.'},
+  {id:'envy',      n:'Envy',      d:'Part of you covets the power, longevity, or certainty supernatural beings possess.', redeem:'Turn the quarry\'s own secret, tool, or advantage against it.'},
+  {id:'atonement', n:'Atonement', d:'You once looked the other way or failed when it counted. Never again.', redeem:'Take a serious risk to shield or rescue someone from harm.'}
+];
+
+const EDGES = [
+  {cat:'Assets', n:'Arsenal',         d:'Reliable access to specialized or untraceable weapons.', perks:['Team Stash','Special Munitions','Untraceable Serial']},
+  {cat:'Assets', n:'Fleet',           d:'Access to reinforced, covert, or pursuit-ready vehicles.', perks:['Mobile Surveillance','Armored Chassis','Swap Plates']},
+  {cat:'Assets', n:'Ordnance',        d:'Demolitions know-how and specialized tactical payloads.', perks:['Breaching Charge','Non-Lethal Flash','Remote Trigger']},
+  {cat:'Assets', n:'Library',         d:'Occult archives, cold-case files, and folklore databases.', perks:['Weak-Spot Cross-Ref','Local History','Encrypted Archive']},
+  {cat:'Assets', n:'Improvised Gear', d:'Rigging effective field tools out of hardware-store parts.', perks:['Quick Jury-Rig','Field Alarm','Custom Countermeasure']},
+  {cat:'Aptitudes', n:'Global Access',  d:'Slipping into municipal, corporate, or surveillance networks.', perks:['Backdoor Credentials','Camera Loop','Digital Ghost']},
+  {cat:'Aptitudes', n:'Drone Jockey',   d:'Piloting recon or distraction drones in dangerous zones.', perks:['Thermal Overwatch','Silent Rotor','Relay Repeater']},
+  {cat:'Aptitudes', n:'Beast Whisperer',d:'Trained loyal animal companion aiding patrol and scenting danger.', perks:['Guard & Warn','Track Quarry','Calming Bond']},
+  {cat:'Aptitudes', n:'Turncoat',       d:'Passing as a harmless pawn or insider among supernatural circles.', perks:['Convincing Cover','Double-Agent Read','Clean Exit']},
+  {cat:'Endowments', n:'Sense the Unnatural',  d:'Subtle instinct or tell when supernatural creatures are nearby.', perks:['Pinpoint Direction','Lingering Trace','Shared Warning']},
+  {cat:'Endowments', n:'Repel the Unnatural',  d:'Warding presence or symbol that forces monsters to hesitate.', perks:['Aegis Ward','Hold the Threshold','Steady the Cell']},
+  {cat:'Endowments', n:'Thwart the Unnatural', d:'Shrugging off mental manipulation, dread, or uncanny coercion.', perks:['Iron Mind','Break Compulsion','Anchor Ally']},
+  {cat:'Endowments', n:'Artifact',             d:'A singular relic imbued with inexplicable protective or active power.', perks:['Attuned Relic','Hidden Aura','Second Charge']},
+  {cat:'Endowments', n:'Cleanse the Unnatural',d:'Lifting supernatural thralldom or lingering corruption from victims.', perks:['Clear the Fog','Soothe Aftermath','Sever Tether']},
+  {cat:'Endowments', n:'Great Destiny',        d:'Uncanny synchronicity nudges you toward a larger purpose.', perks:['Clutch Reroll','Omen Flash','Borrowed Time']},
+  {cat:'Endowments', n:'Unnatural Changes',    d:'An encounter left an uncanny sixth sense or physical mark on you.', perks:['Night Sight','Danger Reflex','Resilient Tissue']}
+];
+
+const RECKONING_TABLE = [
+  {t:'Working a late hospital or EMS shift, you saw a "deceased" patient walk out of the bay before dawn.'},
+  {t:'An audit or missing-persons file revealed the exact same suspect photograph forty years apart—unaged.'},
+  {t:'Someone you trusted vanished, leaving behind a frantic voicemail and a symbol scratched into their doorframe.'},
+  {t:'Security footage you were asked to delete showed a respected local official casting no reflection at all.'},
+  {t:'During a roadside breakdown outside town, something paced your headlights—and another Hunter pulled you clear.'},
+  {t:'A neighborhood cold case everyone blamed on "gas leaks" didn\'t match a single law of forensics.'},
+  {t:'You inherited a locked footlocker of journals, silvered tools, and newspaper clippings from an estranged relative.'},
+  {t:'A late-night support client described a predator in your city—and the details matched three sealed police reports.'},
+  {t:'You survived an unexplained blackout where every clock stopped and your phone recorded voices that weren\'t human.'},
+  {t:'You intervened in what looked like a mugging, only to realize the attacker feared open flame far more than your badge.'}
+];
+
+const TOUCHSTONE_TABLE = [
+  {t:'Younger sibling or cousin who thinks you just work strange night-shift hours.'},
+  {t:'Retired mentor or former partner who taught you to stay observant—and doesn\'t know the full truth.'},
+  {t:'Night-diner owner or neighborhood shopkeeper whose block you quietly keep safe.'},
+  {t:'Best friend from before your Reckoning who keeps inviting you back into normal life.'},
+  {t:'Paramedic or clinic nurse who patches up scrapes without asking reckless questions.'},
+  {t:'Spouse or long-term partner noticing the late nights and locked duffel bag.'},
+  {t:'Community librarian or archivist who helps you dig up old city records.'},
+  {t:'Neighbor down the hall whose dog always barks when trouble follows you home.'},
+  {t:'Estranged parent you still check in on every Sunday to remember what you\'re protecting.'},
+  {t:'Survivor from your very first case who finally sleeps through the night because of you.'}
+];
+
+const ADV_PRESETS = [
+  {name:'Safe House', dots:2, note:' off-grid cell meeting spot'},
+  {name:'Contacts',   dots:2, note:'Night-shift dispatch & coroner'},
+  {name:'Resources',  dots:2, note:'Steady day-job savings'},
+  {name:'Allies',     dots:1, note:'Trusted local mechanic'},
+  {name:'Mask',       dots:2, note:'Clean cover identity'},
+  {name:'Linguistics',dots:1, note:'Extra research languages'}
+];
+
+const FLAW_PRESETS = [
+  {name:'Obsession',   dots:1, note:'Cannot drop an unsolved lead'},
+  {name:'Adversary',   dots:1, note:'Watched by local fixer'},
+  {name:'Dark Secret', dots:1, note:'Covered up first hunt'},
+  {name:'Shunned',     dots:2, note:'Burned bridges at old job'},
+  {name:'No Haven',    dots:1, note:'Living out of duffel & motels'}
+];
+
+const LOADOUTS = [
+  {id:'pistol',    name:'Concealed Sidearm Kit',   sub:'9mm Compact (+2 Ranged)', desc:'Easy to hide under a jacket; reliable stopping power in tight corridors.', stats:'9mm Pistol (+2 Dmg, Concealable) + Spare Mag'},
+  {id:'shotgun',   name:'Breach & Heavy Kit',      sub:'12-Gauge Pump (+3 Ranged)', desc:'Unmistakable intimidation and heavy close-range impact stored in the trunk.', stats:'Pump Shotgun (+3 Dmg) + Breaching Crowbar (+2 Melee)'},
+  {id:'melee',     name:'Close-Quarters Kit',      sub:'Silent & Non-Ballistic', desc:'Leaves no shell casings behind; built for quiet entries and tight scrapes.', stats:'Reinforced Baton / Machete (+2 Melee) + Utility Knife (+1)'},
+  {id:'forensics', name:'Recon & Surveillance Kit',sub:'Intel & Warding Focus', desc:'Thermal monocular, EMF/audio sweepers, UV lamp, and light defensive sidearm.', stats:'Field Recon Rig + Compact .38 (+2 Ranged)'}
+];
+
+const EXTRA_GEAR = [
+  {id:'kevlar',  name:'Concealed Ballistic Vest', desc:'Armor value 2 against bullets and blades; heavy under summer clothes.'},
+  {id:'medkit',  name:'Trauma & Triage Bag',      desc:'Tourniquets, sutures, and sterile packs for patching the cell off-grid.'},
+  {id:'burners', name:'Faraday Pouch & Burners',  desc:'Blocks GPS tracking and keeps cell comms off municipal towers.'},
+  {id:'flares',  name:'Road Flares & UV Torch',   desc:'Bright ignition source and ultraviolet trace detection.'},
+  {id:'locks',   name:'Lockpick & Bypass Roll',   desc:'Mechanical picks, shims, and magnetic latch tools.'}
+];
+
+/* =========================================================
+   STATE & DERIVED HELPERS
+   ========================================================= */
+let S = null;
+const STORE_KEY = 'h5-character-v2';
+
+function fresh(){
+  return {
+    step:0,
+    concept:'', ambition:'', desire:'', recRoll:null, recText:'',
+    creed:null, drive:null, driveNote:'',
+    attrs:Object.fromEntries(ATTR_IDS.map(a=>[a,1])),
+    dist:null, skills:Object.fromEntries(SKILL_IDS.map(s=>[s,0])),
+    specs:{Academics:'', Craft:'', Performance:'', Science:'', freeSkill:'', free:''},
+    edgeMode:null, edges:[null, null], perks:[{edge:'', name:''},{edge:'', name:''}],
+    advs:[{name:'', dots:0, note:''}], flaws:[{name:'', dots:0, note:''}],
+    loadout:'pistol', extraGear:['burners','medkit'],
+    tsRoll:null, touchstones:[{name:'', note:''}],
+    name:'', chronicle:'', pronouns:''
+  };
+}
+function deepMerge(base, inc){
+  if(!inc || typeof inc !== 'object') return base;
+  for(const k of Object.keys(base)){
+    if(!(k in inc)) continue;
+    const bv = base[k], iv = inc[k];
+    if(bv && typeof bv === 'object' && !Array.isArray(bv) && iv && typeof iv === 'object' && !Array.isArray(iv)) base[k] = Object.assign({}, bv, iv);
+    else base[k] = iv;
+  }
+  return base;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
+function setPath(path, val){ const p = path.split('.'); let o = S; for(let i=0;i<p.length-1;i++) o = o[p[i]]; o[p[p.length-1]] = val; }
+function getPath(path){ return path.split('.').reduce((o,k)=>o?.[k], S); }
+
+function counts(obj){ const c = {}; Object.values(obj).forEach(v=>{ if(v>0) c[v] = (c[v]||0)+1; }); return c; }
+function needMet(have, need){ return Object.keys(need).every(k=>(have[k]||0)===need[k]) && Object.keys(have).every(k=>need[k]!=null); }
+
+const creedObj = () => S.creed!=null ? CREEDS[S.creed] : null;
+const driveObj = () => S.drive!=null ? DRIVES[S.drive] : null;
+const distObj  = () => DISTS.find(d=>d.id===S.dist) || null;
+const health   = () => (S.attrs.stamina||1) + 3;
+const willpower= () => (S.attrs.composure||1) + (S.attrs.resolve||1);
+const edgeCount= () => S.edgeMode==='2e1p' ? 2 : (S.edgeMode==='1e2p' ? 1 : 0);
+const perkCount= () => S.edgeMode==='2e1p' ? 1 : (S.edgeMode==='1e2p' ? 2 : 0);
+const chosenEdges = () => S.edges.slice(0, edgeCount()).filter(Boolean);
+const advDots  = () => S.advs.reduce((a,x)=>a+(+x.dots||0), 0);
+const flawDots = () => S.flaws.reduce((a,x)=>a+(+x.dots||0), 0);
+const specNeeded = () => SPEC_REQUIRED.filter(s=>S.skills[s]>0);
+
+const UI = {
+  head(title, lead){
+    const curId = STEPS[S.step]?.id;
+    return `<p class="eyebrow">STEP ${String(S.step+1).padStart(2,'0')} / ${STEPS.length}</p><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${stepBannerHTML(curId)}`;
+  },
+  pool(left, total, label, extra){
+    return `<div class="pool"><span class="big ${left<0?'over':''}">${left}</span><span class="of">of ${total} ${label} left</span>${extra||''}</div>`;
+  },
+  slot(path, label, table, dieN){
+    const v = getPath(path), it = (v!=null && v!=='') ? table[v] : null;
+    return `<div class="slot ${it?'filled':''}">
+      <div class="slot-head"><span>${label}</span><span class="dt">d${dieN}</span></div>
+      <div class="slot-main"><div class="die-face" id="face-${path.replace(/\./g,'-')}">${it ? v+1 : '–'}</div><div class="slot-text">${it ? esc(it.t) : '<span style="color:var(--muted)">Roll or choose…</span>'}</div></div>
+      <div class="slot-ctrl">
+        <button type="button" class="btn small pink" data-act="rollTable" data-arg="${path}">Roll d${dieN}</button>
+        <select data-pick="${path}" aria-label="Choose ${esc(label.toLowerCase())}">
+          <option value="">Choose…</option>
+          ${table.map((o,i)=>`<option value="${i}" ${v===i?'selected':''}>${i+1}. ${esc(o.t.slice(0,72))}${o.t.length>72?'…':''}</option>`).join('')}
+        </select>
+      </div></div>`;
+  },
+  text(path, label, opts){
+    opts = opts || {};
+    const v = getPath(path) ?? '', id = 'f-' + path.replace(/\./g,'-');
+    return `<div><label class="fl" for="${id}">${label}</label>${opts.area
+      ? `<textarea id="${id}" data-field="${path}" maxlength="${opts.max||320}" placeholder="${esc(opts.ph||'')}">${esc(v)}</textarea><div class="counter" data-count="${path}">${String(v).length} / ${opts.max||320}</div>`
+      : `<input type="text" id="${id}" data-field="${path}" maxlength="${opts.max||100}" value="${esc(v)}" placeholder="${esc(opts.ph||'')}">`}</div>`;
+  }
+};
+
+function needChips(have, need, unit, extraBtn){
+  return `<div class="need">${Object.keys(need).sort((a,b)=>b-a).map(k=>{
+    const h = have[k]||0;
+    return `<span class="chip ${h===need[k]?'ok':(h>need[k]?'p':'a')}">${'●'.repeat(+k)} ${unit}: ${h}/${need[k]}</span>`;
+  }).join('')}${Object.keys(have).filter(k=>need[k]==null).map(k=>`<span class="chip p">${'●'.repeat(+k)}: ${have[k]} not allowed</span>`).join('')}${extraBtn||''}</div>`;
+}
+
+function dotPicker(kind, id, val, max, allowZero){
+  let h = `<span class="dotpick" role="group" aria-label="${esc(id)} rating">`;
+  if(allowZero) h += `<button type="button" class="zero" data-act="${kind}" data-arg="${esc(id)}:0" title="Clear to 0">0</button>`;
+  for(let i=1;i<=max;i++) h += `<button type="button" class="${i<=val?'on':''}" data-act="${kind}" data-arg="${esc(id)}:${i}" aria-label="${i} dots"></button>`;
+  return h + '</span>';
+}
+
+/* =========================================================
+   STEPS
+   ========================================================= */
+const STEPS = [
+  {
+    id:'concept', label:'Concept & Reckoning',
+    status:()=> (S.concept.trim() && S.ambition.trim() && S.desire.trim()) ? 'done' : ((S.concept.trim()||S.ambition.trim()||S.desire.trim()||S.recRoll!=null)?'warn':'todo'),
+    render:()=> UI.head('Concept, Reckoning, Ambition & Desire', 'Hunters are ordinary people who glimpsed something predatory in the dark—and refused to look away. Pitch your concept, roll or write the night of your Reckoning, and set your <b>Ambition</b> (long-term) and <b>Desire</b> (this session).') +
+      `<div class="example">Examples: "Night-shift paramedic keeping a private map of unexplained ER admissions." "Forensic accountant following shell companies owned by people who died in 1890."</div>` +
+      UI.text('concept', 'CONCEPT (who are you in one line?)', {max:90, ph:'e.g. Burned-out municipal inspector who found hidden sub-basements off the city grid'}) +
+      `<h4>Your Reckoning (First Encounter)</h4>` +
+      UI.slot('recRoll', 'WHAT OPENED YOUR EYES?', RECKONING_TABLE, 10) +
+      UI.text('recText', 'DESCRIBE YOUR RECKONING (optional detail)', {area:true, max:260, ph:'What happened that night, and why couldn\'t you go back to normal life?'}) +
+      `<div class="grid2">${UI.text('ambition','AMBITION (long-term goal)',{max:110, ph:'e.g. Expose who is covering up disappearances in the East District'})}${UI.text('desire','DESIRE (immediate goal right now)',{max:110, ph:'e.g. Secure a safe meeting room before Friday\'s shift'})}</div>`
+  },
+
+  {
+    id:'creed', label:'Creed',
+    status:()=> S.creed!=null ? 'done' : 'todo',
+    render:()=> UI.head('Choose Your Creed', 'Your Creed reflects <i>how</i> you hunt and when you can add the cell\'s <b>Desperation dice</b> to a roll.') +
+      `<div class="choice-grid">${CREEDS.map((c,i)=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.creed[c.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.creed===i?'sel':''}" data-act="creed" data-arg="${i}">${m}<span class="choice-content"><span class="ttl">${c.n}</span><span class="sub">${c.sub}</span><span class="body">${c.d}</span><span class="chips"><span class="chip c">Desperation: ${c.field}</span></span></span></button>`;
+      }).join('')}</div>`
+  },
+
+  {
+    id:'drive', label:'Drive & Redemption',
+    status:()=> S.drive!=null ? 'done' : 'todo',
+    render:()=> UI.head('Choose Your Drive', 'Your Drive is <i>why</i> you keep hunting despite the cost—and defines how you pull yourself and your cell out of <b>Despair</b>.') +
+      `<div class="choice-grid">${DRIVES.map((d,i)=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.drive[d.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.drive===i?'sel':''}" data-act="drive" data-arg="${i}">${m}<span class="choice-content"><span class="ttl">${d.n}</span><span class="body">${d.d}</span><span class="chips"><span class="chip a">Redemption: ${esc(d.redeem)}</span></span></span></button>`;
+      }).join('')}</div>` +
+      UI.text('driveNote', 'MAKE IT PERSONAL — what specific event fuels this Drive?', {max:130, ph:'e.g. My partner took the blame for a botched case and vanished three weeks later.'})
+  },
+
+  {
+    id:'attributes', label:'Attributes',
+    status:()=> needMet(counts(S.attrs), ATTR_NEED) ? 'done' : (ATTR_IDS.every(a=>S.attrs[a]===1) ? 'todo' : 'warn'),
+    render:()=> UI.head('Assign Attributes (4 / 3 / 2 / 1)', 'Set <b>one Attribute at 4</b>, <b>three at 3</b>, <b>four at 2</b>, and <b>one at 1</b>. Tap any dot to set its rating, or auto-fill a starting array tailored to your Creed.') +
+      needChips(counts(S.attrs), ATTR_NEED, 'attributes', `<button type="button" class="btn small pink" style="margin-left:auto" data-act="autoAttrs">⚡ Auto-Array for ${creedObj()?creedObj().n:'Creed'}</button>`) +
+      `<div class="hgrid">${ATTRS.map(g=>`<div class="hcol"><h5>${g.g}</h5>${g.items.map(([id,n,d])=>`<div class="hrow"><span>${n}<small>${d}</small></span>${dotPicker('attr', id, S.attrs[id], 4)}</div>`).join('')}</div>`).join('')}</div>
+      <div class="stats">
+        <div class="stat"><div class="t">Maximum Health</div><div class="n">${health()}</div><div class="math">Stamina (${S.attrs.stamina}) + 3</div></div>
+        <div class="stat"><div class="t">Maximum Willpower</div><div class="n">${willpower()}</div><div class="math">Composure (${S.attrs.composure}) + Resolve (${S.attrs.resolve})</div></div>
+      </div>`
+  },
+
+  {
+    id:'skills', label:'Skills',
+    status:()=> !distObj() ? 'todo' : (needMet(counts(S.skills), distObj().need) ? 'done' : 'warn'),
+    render:()=> UI.head('Assign Skills', 'Pick your skill distribution style first, then assign dots across the 27 skills to match the counts.') +
+      `<div class="choice-grid">${DISTS.map(d=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.dist[d.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.dist===d.id?'sel':''}" data-act="dist" data-arg="${d.id}">${m}<span class="choice-content"><span class="ttl">${d.n}</span><span class="body">${d.d}</span><span class="chips">${Object.keys(d.need).sort((a,b)=>b-a).map(k=>`<span class="chip c">${d.need[k]} × ${'●'.repeat(+k)}</span>`).join('')}</span></span></button>`;
+      }).join('')}</div>` +
+      (distObj() ? `<h4>Your Skills</h4>` +
+        needChips(counts(S.skills), distObj().need, 'skills', `<span style="margin-left:auto;display:flex;gap:.4rem"><button type="button" class="btn small pink" data-act="autoSkills">⚡ Auto-Fill for ${creedObj()?creedObj().n:'Creed'}</button><button type="button" class="btn small ghost" data-act="clearSkills">Clear</button></span>`) +
+        `<div class="hgrid">${SKILLS.map(g=>`<div class="hcol"><h5>${g.g}</h5>${g.items.map(s=>`<div class="hrow"><span>${s}</span>${dotPicker('skill', s, S.skills[s], distObj().id==='specialist'?4:3, true)}</div>`).join('')}</div>`).join('')}</div>` : '')
+  },
+
+  {
+    id:'specialties', label:'Specialties',
+    status:()=>{
+      if(!distObj()) return 'todo';
+      const reqOk = specNeeded().every(s=>S.specs[s].trim());
+      const freeOk = S.specs.freeSkill && S.specs.free.trim();
+      return reqOk && freeOk ? 'done' : ((S.specs.freeSkill||S.specs.free.trim())?'warn':'todo');
+    },
+    render:()=>{
+      if(!distObj()) return UI.head('Skill Specialties') + `<div class="msgs"><div class="msg info">Choose a skill distribution on Step 05 first. <button type="button" class="btn small" data-act="goto" data-arg="4">Go to Skills</button></div></div>`;
+      const req = specNeeded(), owned = SKILL_IDS.filter(s=>S.skills[s]>0);
+      const ex = {Academics:'Urban History', Craft:'Electronics Repair', Performance:'Public Speaking', Science:'Forensic Chemistry'};
+      return UI.head('Skill Specialties', 'Any dots in <b>Academics, Craft, Performance, or Science</b> grant a free specialty in that skill. Every Hunter also gains <b>one additional free specialty</b> in any trained skill.') +
+        (req.length ? req.map(s=>UI.text('specs.'+s, `${s.toUpperCase()} SPECIALTY (required)`, {max:40, ph:`e.g. ${ex[s]}`})).join('') : '<p class="note">No dots in Academics, Craft, Performance, or Science—no required specialties needed.</p>') +
+        `<h4>Your Free Specialty</h4>
+        <div class="grid2">
+          <div><label class="fl" for="fs">TRAINED SKILL</label><select id="fs" data-sel="specs.freeSkill"><option value="">Choose a trained skill…</option>${owned.map(s=>`<option value="${esc(s)}" ${S.specs.freeSkill===s?'selected':''}>${s} (${'●'.repeat(S.skills[s])})</option>`).join('')}</select></div>
+          ${UI.text('specs.free', 'SPECIALTY FOCUS', {max:40, ph:'e.g. Cold Cases, Urban Tracking, Calm Under Fire'})}
+        </div>`;
+    }
+  },
+
+  {
+    id:'edges', label:'Edges & Perks',
+    status:()=>{
+      if(!S.edgeMode) return 'todo';
+      const ok = chosenEdges().length===edgeCount() && S.perks.slice(0,perkCount()).every(p=>p.edge && p.name.trim());
+      return ok ? 'done' : 'warn';
+    },
+    render:()=>{
+      const cats = ['Assets','Aptitudes','Endowments'];
+      const m1 = choiceMediaHTML(IMAGE_SLOTS.edgeMode['2e1p']);
+      const m2 = choiceMediaHTML(IMAGE_SLOTS.edgeMode['1e2p']);
+      return UI.head('Edges & Perks', 'Edges represent the special assets, aptitudes, or uncanny endowments that give your Hunter a fighting chance. Choose <b>2 Edges + 1 Perk</b> (versatile) or <b>1 Edge + 2 Perks</b> (specialized).') +
+        `<div class="choice-grid two">
+          <button type="button" class="choice ${m1?'has-img':''} ${S.edgeMode==='2e1p'?'sel':''}" data-act="edgeMode" data-arg="2e1p">${m1}<span class="choice-content"><span class="ttl">2 Edges + 1 Perk</span><span class="body">A broader toolkit across multiple situations.</span></span></button>
+          <button type="button" class="choice ${m2?'has-img':''} ${S.edgeMode==='1e2p'?'sel':''}" data-act="edgeMode" data-arg="1e2p">${m2}<span class="choice-content"><span class="ttl">1 Edge + 2 Perks</span><span class="body">One signature advantage upgraded twice.</span></span></button>
+        </div>` +
+        (S.edgeMode ? `<h4>1. Pick ${edgeCount()} Edge${edgeCount()>1?'s':''}</h4>` +
+          UI.pool(edgeCount()-chosenEdges().length, edgeCount(), 'Edge picks') +
+          cats.map(c=>`<div class="group-h">${c}</div><div class="spec-grid">${EDGES.filter(e=>e.cat===c).map(e=>{
+            const on = chosenEdges().includes(e.n);
+            const sug = creedObj()?.sugEdges?.includes(e.n);
+            return `<button type="button" class="spec ${on?'sel':''}" data-act="edge" data-arg="${esc(e.n)}"><span class="sn">${e.n}${sug?'<span class="sug">CREED FIT</span>':''}${on?'<span class="sug on">✓ CHOSEN</span>':''}</span><span class="sd">${e.d}</span></button>`;
+          }).join('')}</div>`).join('') +
+          (chosenEdges().length ? `<h4>2. Choose ${perkCount()} Perk${perkCount()>1?'s':''}</h4>` +
+            S.perks.slice(0, perkCount()).map((p,i)=>{
+              const activeEdge = EDGES.find(e=>e.n===p.edge) || EDGES.find(e=>e.n===chosenEdges()[0]);
+              const perkOpts = activeEdge ? activeEdge.perks : [];
+              return `<div style="border:1px solid var(--card-line);border-radius:6px;padding:12px;margin-bottom:10px;background:var(--card)">
+                <div class="grid2">
+                  <div><label class="fl" for="pe${i}">PERK ${i+1} — ATTACHED EDGE</label><select id="pe${i}" data-sel="perks.${i}.edge"><option value="">Choose Edge…</option>${chosenEdges().map(e=>`<option value="${esc(e)}" ${p.edge===e?'selected':''}>${e}</option>`).join('')}</select></div>
+                  ${UI.text(`perks.${i}.name`, 'PERK NAME (click chip below or type custom)', {max:44, ph:'Select a suggested Perk below or type from book'})}
+                </div>
+                ${p.edge ? `<div class="chips" style="margin-top:.6rem">${perkOpts.map(pk=>`<button type="button" class="btn small ${p.name===pk?'primary':''}" data-act="pickPerk" data-arg="${i}:${esc(pk)}">${pk}</button>`).join('')}</div>` : ''}
+              </div>`;
+            }).join('') : '')
+        : '');
+    }
+  },
+
+  {
+    id:'advantages', label:'Advantages & Flaws',
+    status:()=> (advDots()===7 && flawDots()===2) ? 'done' : ((advDots()||flawDots()) ? 'warn' : 'todo'),
+    render:()=> UI.head('Advantages (7 Dots) & Flaws (2 Dots)', 'Spend <b>7 dots</b> on helpful backgrounds/merits and take <b>2 dots</b> of Flaws. Click any preset chip below to add it in one tap, or customize rows freely.') +
+      `<h4>Advantages (7 Dots)</h4>` +
+      UI.pool(7 - advDots(), 7, 'Advantage dots') +
+      `<div class="inline-actions">${ADV_PRESETS.map((p,i)=>`<button type="button" class="btn small" data-act="addPreset" data-arg="adv:${i}">+ ${p.name} (${'●'.repeat(p.dots)})</button>`).join('')}</div>
+      <div class="list-edit">${S.advs.map((a,i)=>`<div class="li"><input type="text" data-field="advs.${i}.name" maxlength="40" value="${esc(a.name)}" placeholder="Advantage name" aria-label="Advantage name"><input type="text" data-field="advs.${i}.note" maxlength="50" value="${esc(a.note)}" placeholder="Detail (optional)" aria-label="Advantage detail"><input type="number" min="0" max="5" data-num="advs.${i}.dots" value="${a.dots||''}" placeholder="dots" aria-label="Advantage dots"><button type="button" class="btn small ghost" data-act="delRow" data-arg="advs:${i}">✕</button></div>`).join('')}</div>
+      <div class="inline-actions"><button type="button" class="btn small ghost" data-act="addRow" data-arg="advs">+ Blank Advantage row</button></div>
+
+      <h4>Flaws (2 Dots)</h4>` +
+      UI.pool(2 - flawDots(), 2, 'Flaw dots') +
+      `<div class="inline-actions">${FLAW_PRESETS.map((p,i)=>`<button type="button" class="btn small" data-act="addPreset" data-arg="flaw:${i}">+ ${p.name} (${'●'.repeat(p.dots)})</button>`).join('')}</div>
+      <div class="list-edit">${S.flaws.map((f,i)=>`<div class="li"><input type="text" data-field="flaws.${i}.name" maxlength="40" value="${esc(f.name)}" placeholder="Flaw name" aria-label="Flaw name"><input type="text" data-field="flaws.${i}.note" maxlength="50" value="${esc(f.note)}" placeholder="Detail (optional)" aria-label="Flaw detail"><input type="number" min="0" max="5" data-num="flaws.${i}.dots" value="${f.dots||''}" placeholder="dots" aria-label="Flaw dots"><button type="button" class="btn small ghost" data-act="delRow" data-arg="flaws:${i}">✕</button></div>`).join('')}</div>
+      <div class="inline-actions"><button type="button" class="btn small ghost" data-act="addRow" data-arg="flaws">+ Blank Flaw row</button></div>`
+  },
+
+  {
+    id:'gear', label:'Cell Kit & Loadout',
+    status:()=> S.loadout ? 'done' : 'todo',
+    render:()=> UI.head('Cell Kit & Primary Loadout', 'Hunters don\'t have magic armories unless they earn them through Edges—they carry what fits in a trunk or coat. Pick your primary field kit and any practical extras.') +
+      `<div class="choice-grid two">${LOADOUTS.map(l=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.gear[l.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.loadout===l.id?'sel':''}" data-act="loadout" data-arg="${l.id}">${m}<span class="choice-content"><span class="ttl">${l.name}</span><span class="sub">${l.sub}</span><span class="body">${l.desc}</span><span class="chips"><span class="chip a">${esc(l.stats)}</span></span></span></button>`;
+      }).join('')}</div>
+      <h4>Additional Field Gear (click to toggle)</h4>
+      <div class="tiles">${EXTRA_GEAR.map(g=>{
+        const on = S.extraGear.includes(g.id);
+        return `<button type="button" class="tile ${on?'sel':''}" data-act="toggleGear" data-arg="${g.id}" title="${esc(g.desc)}"><span class="no">${on?'✓':'+'}</span><span><b>${esc(g.name)}</b><br><small style="color:var(--muted);font-size:.75rem">${esc(g.desc)}</small></span></button>`;
+      }).join('')}</div>`
+  },
+
+  {
+    id:'identity', label:'Name & Touchstones',
+    status:()=> (S.name.trim() && S.touchstones.some(t=>t.name.trim())) ? 'done' : ((S.name.trim()||S.touchstones.some(t=>t.name.trim())) ? 'warn' : 'todo'),
+    render:()=> UI.head('Name, Cell & Touchstones', '<b>Touchstones</b> are the everyday people who keep you anchored to humanity when the hunt gets bleak. Roll for inspiration or name at least one Touchstone below.') +
+      `<div class="grid2">${UI.text('name','HUNTER NAME / ALIAS',{max:44, ph:'e.g. Maya Lin'})}${UI.text('pronouns','PRONOUNS (optional)',{max:24, ph:'e.g. she/her'})}</div>` +
+      UI.text('chronicle', 'CELL / CHRONICLE NAME (optional)', {max:54, ph:'e.g. Nightjar Cell · Tarleton Watch'}) +
+      `<h4>Touchstone Inspiration Roller</h4>` +
+      UI.slot('tsRoll', 'WHO KEEPS YOU GROUNDED?', TOUCHSTONE_TABLE, 10) +
+      `<div class="inline-actions"><button type="button" class="btn small pink" data-act="useTsRoll">Copy Rolled Bond Into Touchstone Row</button><button type="button" class="btn small" data-act="addRow" data-arg="touchstones">+ Add Touchstone</button></div>
+      <div class="list-edit">${S.touchstones.map((t,i)=>`<div class="li three"><input type="text" data-field="touchstones.${i}.name" maxlength="40" value="${esc(t.name)}" placeholder="Touchstone Name" aria-label="Touchstone Name"><input type="text" data-field="touchstones.${i}.note" maxlength="75" value="${esc(t.note)}" placeholder="Who are they to you?" aria-label="Touchstone relationship"><button type="button" class="btn small ghost" data-act="delRow" data-arg="touchstones:${i}">✕</button></div>`).join('')}</div>`
+  },
+
+  {id:'review', label:'Case File & PDF'}
+];
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+const acts = {
+  creed(i){ S.creed = +i; },
+  drive(i){ S.drive = +i; },
+  attr(a){ const [id, v] = a.split(':'); S.attrs[id] = +v; },
+  autoAttrs(){
+    const order = creedObj()?.prefAttrs || ['resolve','wits','dexterity','composure','intelligence','stamina','charisma','manipulation','strength'];
+    const valid = [...new Set([...order.filter(x=>ATTR_IDS.includes(x)), ...ATTR_IDS])];
+    const vals = [4, 3,3,3, 2,2,2,2, 1];
+    valid.forEach((id, idx)=>{ S.attrs[id] = vals[idx]; });
+    toast('Creed attribute array applied—adjust any dots freely.');
+  },
+  dist(d){
+    S.dist = d;
+    if(d!=='specialist') SKILL_IDS.forEach(s=>{ if(S.skills[s]>3) S.skills[s] = 3; });
+  },
+  skill(a){
+    const i = a.lastIndexOf(':'), id = a.slice(0,i), v = +a.slice(i+1);
+    S.skills[id] = S.skills[id]===v && v>0 ? v-1 : v;
+  },
+  autoSkills(){
+    const d = distObj(); if(!d) return;
+    SKILL_IDS.forEach(s=>{ S.skills[s]=0; });
+    const pref = (creedObj()?.prefSkills || []).filter(s=>SKILL_IDS.includes(s));
+    const pool = [...new Set([...pref, 'Awareness','Insight','Athletics','Stealth','Investigation','First Aid','Survival','Persuasion','Firearms','Driving', ...SKILL_IDS])].filter(s=>SKILL_IDS.includes(s));
+    const tiers = [];
+    Object.keys(d.need).sort((a,b)=>b-a).forEach(rating=>{
+      for(let n=0; n<d.need[rating]; n++) tiers.push(+rating);
+    });
+    tiers.forEach((val, idx)=>{ if(pool[idx]) S.skills[pool[idx]] = val; });
+    toast(`${d.n} skills filled for ${creedObj()?creedObj().n:'your Hunter'}.`);
+  },
+  clearSkills(){ SKILL_IDS.forEach(s=>{ S.skills[s]=0; }); },
+  edgeMode(m){
+    S.edgeMode = m;
+    if(m==='1e2p' && S.edges[0]){ S.edges[1]=null; S.perks[0].edge=S.edges[0]; S.perks[1].edge=S.edges[0]; }
+  },
+  edge(n){
+    const k = edgeCount();
+    let list = S.edges.slice(0,k).filter(Boolean);
+    if(list.includes(n)) list = list.filter(x=>x!==n);
+    else if(list.length < k) list.push(n);
+    else if(k===1) list = [n];
+    else { toast(`You already chose ${k} Edges—tap one to unselect it first.`); return false; }
+    S.edges = [list[0]||null, list[1]||null];
+    S.perks.forEach(p=>{ if(!list.includes(p.edge)) p.edge = list[0]||''; });
+  },
+  pickPerk(arg){
+    const idx = +arg.split(':')[0], nm = arg.slice(arg.indexOf(':')+1);
+    if(!S.perks[idx].edge && chosenEdges()[0]) S.perks[idx].edge = chosenEdges()[0];
+    S.perks[idx].name = nm;
+  },
+  addPreset(arg){
+    const [kind, idx] = arg.split(':');
+    const item = kind==='adv' ? ADV_PRESETS[+idx] : FLAW_PRESETS[+idx];
+    const target = kind==='adv' ? S.advs : S.flaws;
+    const empty = target.find(r=>!r.name.trim() && !r.dots);
+    if(empty){ empty.name = item.name; empty.dots = item.dots; empty.note = item.note.trim(); }
+    else target.push({name:item.name, dots:item.dots, note:item.note.trim()});
+  },
+  loadout(id){ S.loadout = id; },
+  toggleGear(id){
+    S.extraGear = S.extraGear.includes(id) ? S.extraGear.filter(x=>x!==id) : [...S.extraGear, id];
+  },
+  useTsRoll(){
+    if(S.tsRoll==null){ toast('Roll or choose a prompt above first.'); return false; }
+    const txt = TOUCHSTONE_TABLE[S.tsRoll].t;
+    const empty = S.touchstones.find(t=>!t.note.trim());
+    if(empty) empty.note = txt;
+    else S.touchstones.push({name:'', note:txt});
+  },
+  addRow(key){ S[key].push(key==='touchstones' ? {name:'', note:''} : {name:'', dots:0, note:''}); },
+  delRow(a){ const [key, i] = a.split(':'); S[key].splice(+i, 1); if(!S[key].length) acts.addRow(key); }
+};
+
+/* =========================================================
+   DOSSIER & PRINTABLE US LETTER SHEET
+   ========================================================= */
+function dossier(){
+  return `<span class="who">${esc(S.name.trim() || 'Unnamed Hunter')}</span>
+    <span><span class="k">CREED</span> <span class="v">${creedObj()?creedObj().n:'—'}</span></span>
+    <span><span class="k">DRIVE</span> <span class="v">${driveObj()?driveObj().n:'—'}</span></span>
+    <span class="sep"></span>
+    <span><span class="k">HEALTH</span> <span class="v">${health()}</span></span>
+    <span><span class="k">WILLPOWER</span> <span class="v">${willpower()}</span></span>`;
+}
+
+function sheet(){
+  const dots = (n, max=5) => `<span class="d">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+  const specOf = s => {
+    const out = [];
+    if(SPEC_REQUIRED.includes(s) && S.skills[s]>0 && S.specs[s].trim()) out.push(S.specs[s].trim());
+    if(S.specs.freeSkill===s && S.specs.free.trim()) out.push(S.specs.free.trim());
+    return out.join(', ');
+  };
+  const track = (n, max) => Array.from({length:max},(_,i)=>`<i class="${i<n?'':'off'}"></i>`).join('');
+  const edgesTxt = chosenEdges().map(e=>{
+    const perks = S.perks.slice(0,perkCount()).filter(p=>p.edge===e && p.name.trim()).map(p=>'  • '+p.name.trim());
+    return [e, ...perks].join('\n');
+  }).join('\n');
+  const advTxt = S.advs.filter(a=>a.name.trim()).map(a=>`${a.name.trim()} ${'●'.repeat(+a.dots||0)}${a.note.trim()?' ('+a.note.trim()+')':''}`).join('\n');
+  const flawTxt = S.flaws.filter(a=>a.name.trim()).map(a=>`${a.name.trim()} ${'●'.repeat(+a.dots||0)}${a.note.trim()?' ('+a.note.trim()+')':''}`).join('\n');
+  const tsTxt = S.touchstones.filter(t=>t.name.trim()||t.note.trim()).map(t=>`${t.name.trim()||'Touchstone'}${t.note.trim()?' — '+t.note.trim():''}`).join('\n');
+  const ld = LOADOUTS.find(l=>l.id===S.loadout);
+  const gearTxt = [
+    ld ? ld.stats : '',
+    ...EXTRA_GEAR.filter(g=>S.extraGear.includes(g.id)).map(g=>'• '+g.name)
+  ].filter(Boolean).join('\n');
+  const recStr = S.recText.trim() || (S.recRoll!=null ? RECKONING_TABLE[S.recRoll].t : '');
+
+  return `<div class="sheet hsheet"><div class="sh">
+    <div class="top"><div class="t">HUNTER<small>THE RECKONING</small></div><div class="s">5TH EDITION · CELL DOSSIER</div></div>
+    <div class="id">
+      <div><div class="lbl">Name</div><div class="f one">${esc(S.name)}</div></div>
+      <div><div class="lbl">Pronouns</div><div class="f one">${esc(S.pronouns)}</div></div>
+      <div><div class="lbl">Chronicle / Cell</div><div class="f one">${esc(S.chronicle)}</div></div>
+      <div><div class="lbl">Creed · Desperation Field</div><div class="f one">${creedObj()?esc(creedObj().n+' · '+creedObj().field):''}</div></div>
+      <div style="grid-column:span 2"><div class="lbl">Drive &amp; Redemption</div><div class="f one">${driveObj()?esc(driveObj().n+' — '+ (S.driveNote.trim() || driveObj().redeem)):''}</div></div>
+      <div style="grid-column:span 3"><div class="lbl">Concept &amp; Reckoning</div><div class="f one">${esc([S.concept.trim(), recStr].filter(Boolean).join(' · '))}</div></div>
+      <div style="grid-column:span 2"><div class="lbl">Ambition</div><div class="f one">${esc(S.ambition)}</div></div>
+      <div><div class="lbl">Desire</div><div class="f one">${esc(S.desire)}</div></div>
+    </div>
+
+    <div class="sec">ATTRIBUTES</div>
+    <div class="tri">${ATTRS.map(g=>`<div><h6>${g.g.toUpperCase()}</h6>${g.items.map(([id,n])=>`<div class="tr"><span>${n}</span>${dots(S.attrs[id])}</div>`).join('')}</div>`).join('')}</div>
+
+    <div class="sec">SKILLS</div>
+    <div class="tri">${SKILLS.map(g=>`<div>${g.items.map(s=>`<div class="tr"><span>${s}</span><span class="sp">${esc(specOf(s))}</span>${dots(S.skills[s])}</div>`).join('')}</div>`).join('')}</div>
+
+    <div class="bottom">
+      <div class="bcol">
+        <div><h6>HEALTH · ${health()}</h6><div class="box">${track(health(), 10)}</div></div>
+        <div><h6>WILLPOWER · ${willpower()}</h6><div class="box">${track(willpower(), 10)}</div></div>
+        <div><h6>CELL DESPERATION / DANGER</h6><div class="box">${'<i></i>'.repeat(5)}<span style="margin:0 4px">/</span>${'<i></i>'.repeat(5)}</div></div>
+        <h6>WEAPONS &amp; CELL KIT</h6>
+        <div class="txt fit" style="flex:1">${esc(gearTxt)}</div>
+      </div>
+      <div class="bcol">
+        <h6>EDGES &amp; PERKS</h6><div class="txt fit" style="height:115px">${esc(edgesTxt)}</div>
+        <h6>TOUCHSTONES</h6><div class="txt fit" style="flex:1">${esc(tsTxt)}</div>
+      </div>
+      <div class="bcol">
+        <h6>ADVANTAGES (7 DOTS)</h6><div class="txt fit" style="height:115px">${esc(advTxt)}</div>
+        <h6>FLAWS (2 DOTS)</h6><div class="txt fit" style="height:64px">${esc(flawTxt)}</div>
+        <h6>NOTES &amp; EXPERIENCE</h6><div class="txt" style="flex:1">XP Total: ____   Spent: ____</div>
+      </div>
+    </div>
+    <div class="foot"><span>HUNTER: THE RECKONING 5E © PARADOX INTERACTIVE · RENEGADE GAME STUDIOS</span><span>RECREATED FOR CLASS USE</span></div>
+  </div></div>`;
+}
+
+/* =========================================================
+   RENDERING, EXPORT & EVENTS
+   ========================================================= */
+function renderRail(){
+  $('#rail').innerHTML = STEPS.map((st,i)=>{
+    const s = st.id==='review' ? '' : (st.status ? st.status() : 'todo');
+    const mark = s==='done' ? '✓' : (s==='warn' ? '!' : '');
+    return `<li><button type="button" data-act="goto" data-arg="${i}" class="${i===S.step?'cur':''}" ${i===S.step?'aria-current="step"':''}>
+      <span class="n">${String(i+1).padStart(2,'0')}</span><span class="lbl">${st.label}</span>
+      ${st.id==='review' ? '' : `<span class="st ${s}">${mark}</span>`}
+    </button></li>`;
+  }).join('');
+}
+function renderNav(){
+  const last = S.step === STEPS.length-1;
+  $('#stepnav').innerHTML = `<button type="button" class="btn ghost" data-act="back" ${S.step===0?'disabled':''}>← Back</button>
+    ${last ? '' : `<button type="button" class="btn primary" data-act="next">${S.step===STEPS.length-2 ? 'Review Case File →' : 'Next →'}</button>`}`;
+}
+function renderReview(){
+  const missing = STEPS.slice(0,-1).map((st,i)=>({st,i,s:st.status()})).filter(x=>x.s!=='done');
+  return UI.head('Your Hunter Case File', 'Download your finished sheet as a US Letter PDF or PNG, print it directly, or save an editable JSON file.') +
+    (missing.length ? `<div class="msgs"><div class="msg warn"><b>Still incomplete:</b> ${missing.map(x=>`<button type="button" class="btn small" data-act="goto" data-arg="${x.i}" style="margin:.15rem .2rem">${x.st.label}</button>`).join('')}</div></div>`
+                    : `<div class="msgs"><div class="msg ok">Every step is complete. Stay together. Watch the dark.</div></div>`) +
+    `<div class="export-bar">
+      <button type="button" class="btn primary" data-act="pdf">⬇ Download PDF</button>
+      <button type="button" class="btn" data-act="png">⬇ Download PNG</button>
+      <button type="button" class="btn" data-act="print">Print</button>
+      <button type="button" class="btn ghost" data-act="saveJson">Save editable file</button>
+    </div>
+    <div id="sheetWraps"><div class="sheet-wrap">${sheet()}</div></div>`;
+}
+
+function fitSheet(root){
+  root.querySelectorAll('.one').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && fs > 7 && g++ < 25){ fs -= .5; el.style.fontSize = fs + 'px'; }
+  });
+  root.querySelectorAll('.fit').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize || 10), lh = Math.round(fs * 1.38), g = 0;
+    while(el.scrollHeight > el.clientHeight + 1 && fs > 6.2 && g++ < 40){
+      fs = +(fs - .4).toFixed(1); lh = Math.max(7.5, Math.round(fs * 1.32));
+      el.style.fontSize = fs + 'px'; el.style.lineHeight = lh + 'px';
+    }
+  });
+}
+function scaleSheet(){
+  $$('#sheetWraps .sheet-wrap').forEach(wrap=>{
+    const sh = wrap.querySelector('.sheet'); if(!sh) return;
+    const sc = Math.min(1, wrap.clientWidth / 816);
+    sh.style.transform = `scale(${sc})`;
+    wrap.style.height = (1056 * sc) + 'px';
+  });
+}
+
+function render(focusTop){
+  S.step = clamp(S.step|0, 0, STEPS.length-1);
+  const st = STEPS[S.step];
+  $('#panel').innerHTML = st.id === 'review' ? renderReview() : st.render();
+  renderRail(); $('#dossier').innerHTML = dossier(); renderNav();
+  if(st.id === 'review'){
+    const go = () => { $$('#sheetWraps .sheet').forEach(fitSheet); scaleSheet(); };
+    go(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if($('#sheetWraps')) go(); });
+  }
+  if(focusTop) window.scrollTo({top:0, behavior:'smooth'});
+  save();
+}
+function refreshLight(){
+  renderRail(); $('#dossier').innerHTML = dossier();
+  if(STEPS[S.step]?.id === 'advantages'){
+    const bigs = $$('#panel .pool .big');
+    if(bigs[0]){ const l1 = 7 - advDots(); bigs[0].textContent = l1; bigs[0].classList.toggle('over', l1<0); }
+    if(bigs[1]){ const l2 = 2 - flawDots(); bigs[1].textContent = l2; bigs[1].classList.toggle('over', l2<0); }
+  }
+  save();
+}
+
+const LIBS = {
+  h2c:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+};
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    if(document.querySelector(`script[data-src="${src}"]`)) return res();
+    const s = document.createElement('script'); s.src = src; s.dataset.src = src;
+    s.onload = res; s.onerror = () => { s.remove(); rej(new Error('load')); };
+    document.head.appendChild(s);
+  });
+}
+function fileBase(){
+  return (S.name.trim() || 'hunter-character').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'hunter-character';
+}
+function buildExportSheet(){
+  const stage = $('#exportStage'); stage.innerHTML = sheet();
+  const el = stage.querySelector('.sheet'); fitSheet(el); return el;
+}
+async function exportPDF(){
+  toast('Building your PDF…');
+  try{
+    await loadScript(LIBS.h2c); await loadScript(LIBS.pdf);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    const doc = new window.jspdf.jsPDF({unit:'pt', format:'letter', orientation:'portrait'});
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 612, 792);
+    doc.save(fileBase() + '-sheet.pdf');
+    toast('PDF downloaded.');
+  }catch(e){ toast('Use Print → "Save as PDF" if offline.', 4500); }
+}
+async function exportPNG(){
+  toast('Building your PNG…');
+  try{
+    await loadScript(LIBS.h2c);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    canvas.toBlob(b=>download(b, fileBase() + '-sheet.png'), 'image/png');
+    toast('PNG downloaded.');
+  }catch(e){ toast('Could not build PNG here; try Print instead.', 4500); }
+}
+function preparePrint(){
+  const pa = $('#printArea'); pa.innerHTML = ''; pa.appendChild(buildExportSheet().cloneNode(true));
+}
+function download(blob, name){
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u), 1500);
+}
+
+let toastT;
+function toast(m, ms=2600){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'), ms); }
+
+function animateRoll(faceId, n, done){
+  const face = document.getElementById(faceId), res = rollDie(n);
+  if(!face || window.matchMedia('(prefers-reduced-motion: reduce)').matches){ done(res); return; }
+  face.classList.add('rolling'); let t = 0;
+  const iv = setInterval(()=>{ face.textContent = rollDie(n); if((t+=60)>=540){ clearInterval(iv); face.classList.remove('rolling'); done(res); } }, 60);
+}
+
+const TABLES = {recRoll:RECKONING_TABLE, tsRoll:TOUCHSTONE_TABLE};
+S = fresh();
+try{ const raw = localStorage.getItem(STORE_KEY); if(raw) S = deepMerge(fresh(), JSON.parse(raw)); }catch(e){}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if(!b || b.disabled) return;
+  const act = b.dataset.act, arg = b.dataset.arg;
+  if(act==='goto'){ S.step=+arg; render(true); return; }
+  if(act==='next'){ S.step++; render(true); return; }
+  if(act==='back'){ S.step--; render(true); return; }
+  if(act==='pdf'){ exportPDF(); return; }
+  if(act==='png'){ exportPNG(); return; }
+  if(act==='print'){ preparePrint(); setTimeout(()=>window.print(), 60); return; }
+  if(act==='saveJson'){ download(new Blob([JSON.stringify({system:'hunter-the-reckoning', version:2, character:S}, null, 2)], {type:'application/json'}), fileBase()+'.json'); toast('Hunter file saved.'); return; }
+  if(act==='loadJson'){ $('#loadFile').click(); return; }
+  if(act==='reset'){ if(confirm('Start over and clear this Hunter from your browser?')){ S=fresh(); render(true); toast('Fresh case file opened.'); } return; }
+  if(act==='rollTable'){ const tbl=TABLES[arg]; animateRoll('face-'+arg, tbl.length, r=>{ setPath(arg, r-1); render(); }); return; }
+  if(acts[act]){ if(acts[act](arg, b) !== false) render(); }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.field){
+    setPath(el.dataset.field, el.value);
+    const c = document.querySelector(`[data-count="${el.dataset.field}"]`);
+    if(c) c.textContent = `${el.value.length} / ${el.maxLength}`;
+    refreshLight();
+  }
+  if(el.dataset.num){
+    const v = el.value==='' ? 0 : clamp(parseInt(el.value,10)||0, 0, 5);
+    setPath(el.dataset.num, v);
+    refreshLight();
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.dataset.pick){ setPath(el.dataset.pick, el.value===''?null:+el.value); render(); return; }
+  if(el.dataset.sel){ setPath(el.dataset.sel, el.value); render(); return; }
+  if(el.id==='loadFile' && el.files[0]){
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(d.system!=='hunter-the-reckoning' || !d.character) throw new Error('bad');
+        S = deepMerge(fresh(), d.character); S.step = STEPS.length-1; save(); render(); toast('Hunter loaded.');
+      }catch(err){ toast('That file is not a Hunter character from this page.', 4000); }
+    };
+    rd.readAsText(el.files[0]); el.value='';
+  }
+});
+
+window.addEventListener('resize', scaleSheet);
+window.addEventListener('beforeprint', preparePrint);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster of the Week · Hunter Creator | Ryan Holliman, PhD</title>
+<meta name="description" content="Guided Monster of the Week Hardcover Edition character creation for Therapeutic Applications of Tabletop Roleplaying Games.">
+
+<!-- Fonts (Fontsource via jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/special-elite@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/700.css">
+
+<style>
+/* =========================================================
+   THEME: MONSTER OF THE WEEK (Roadhouse Diner Amber & Crimson)
+   ========================================================= */
+:root{
+  --bg:#0b0c10;
+  --panel:rgba(20,22,29,.92);
+  --line:rgba(245,158,11,.34);
+  --accent:#f59e0b;
+  --accent2:#ef4444;
+  --accent3:#38bdf8;
+  --text:#f4f4f6;
+  --muted:#9ca3af;
+  --soft:#d1d5db;
+  --ok:#4ade80;
+  --btn-text:#181002;
+  --input-bg:rgba(8,9,13,.68);
+  --card:rgba(255,255,255,.034);
+  --card-line:rgba(255,255,255,.13);
+  --sel-bg:rgba(245,158,11,.12);
+  --opt-bg:#151720;
+  --font-head:"Oswald", Impact, sans-serif;
+  --font-body:"Barlow", system-ui, sans-serif;
+  --font-mono:"Special Elite", monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.55}
+a{color:var(--accent)}
+button{font:inherit}
+
+/* Highway Headlights & Caseboard String Backdrop */
+.bgfx{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 16% 10%, rgba(245,158,11,.17), transparent 48%),
+    radial-gradient(ellipse at 86% 14%, rgba(239,68,68,.16), transparent 48%),
+    radial-gradient(ellipse at 50% 102%, rgba(56,189,248,.10), transparent 52%),
+    var(--bg);}
+.bgfx::before{content:""; position:absolute; inset:0; opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke='%23ef4444' stroke-width='1' stroke-opacity='.38'%3E%3Cline x1='18' y1='24' x2='196' y2='82' stroke-dasharray='4 6'/%3E%3Cline x1='196' y1='82' x2='84' y2='194' stroke-dasharray='3 7'/%3E%3C/g%3E%3Cg fill='%23f59e0b' opacity='.5'%3E%3Ccircle cx='18' cy='24' r='2.5'/%3E%3Ccircle cx='196' cy='82' r='2.5' fill='%23ef4444'/%3E%3Ccircle cx='84' cy='194' r='2.5'/%3E%3C/g%3E%3C/svg%3E");}
+
+/* Topbar */
+.topbar{position:relative; z-index:2; display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  padding:1rem 1.5rem; border-bottom:1px solid var(--line); background:rgba(11,12,16,.84);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.back{font-family:var(--font-mono); text-decoration:none; color:var(--muted); font-size:.9rem}
+.back:hover{color:var(--accent)}
+.brand{flex:1; min-width:240px}
+.brand h1{margin:0; font-family:var(--font-head); font-weight:700; font-size:1.52rem; letter-spacing:.09em; text-transform:uppercase;
+  color:#fff; text-shadow:2px 2px 0 #000, 0 0 18px rgba(245,158,11,.42)}
+.brand h1 span{color:var(--accent)}
+.brand p{margin:0; font-family:var(--font-mono); font-size:.8rem; color:var(--accent2); letter-spacing:.07em}
+.tools{display:flex; gap:.5rem; flex-wrap:wrap}
+
+/* Buttons & Inputs */
+.btn{font-family:var(--font-mono); font-size:.86rem; letter-spacing:.03em; border:1px solid var(--accent);
+  background:transparent; color:var(--accent); padding:.48rem .92rem; border-radius:6px; cursor:pointer;
+  transition:background .2s, box-shadow .2s, color .2s}
+.btn:hover{background:rgba(245,158,11,.15); box-shadow:0 0 14px rgba(245,158,11,.3)}
+.btn.primary{background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color:#fcd34d; color:var(--btn-text); font-weight:700}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.pink{border-color:var(--accent2); color:#fca5a5}
+.btn.pink:hover{background:rgba(239,68,68,.15); box-shadow:0 0 14px rgba(239,68,68,.28)}
+.btn.ghost{border-color:var(--card-line); color:var(--muted)}
+.btn.small{padding:.28rem .6rem; font-size:.78rem}
+.btn:disabled{opacity:.35; cursor:not-allowed; box-shadow:none; background:transparent}
+.btn:focus-visible,.choice:focus-visible,.rail button:focus-visible,.tile:focus-visible,.spec:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+input[type=text], input[type=number], textarea, select{width:100%; font:inherit; color:var(--text);
+  background:var(--input-bg); border:1px solid rgba(245,158,11,.36); border-radius:6px; padding:.58rem .75rem}
+textarea{min-height:88px; resize:vertical}
+select{cursor:pointer}
+select option{background:var(--opt-bg); color:var(--text)}
+input:focus, textarea:focus, select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+label.fl{display:block; font-family:var(--font-head); font-size:.82rem; color:var(--accent); letter-spacing:.1em; text-transform:uppercase; margin:1.05rem 0 .32rem}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:0 16px}
+
+/* Shell & Rail */
+.shell{position:relative; z-index:1; display:grid; grid-template-columns:242px minmax(0,1fr); gap:26px; max-width:1280px; margin:0 auto; padding:24px 20px 60px}
+main{min-width:0}
+.rail{position:sticky; top:16px; align-self:start}
+.rail h3{font-family:var(--font-mono); font-weight:400; font-size:.76rem; color:var(--muted); letter-spacing:.16em; margin:0 0 .6rem .3rem}
+.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.rail button{width:100%; display:flex; align-items:center; gap:.6rem; text-align:left; background:transparent; border:1px solid transparent; border-radius:6px; padding:.38rem .55rem; color:var(--muted); cursor:pointer}
+.rail button:hover{background:var(--card); color:var(--text)}
+.rail button.cur{border-color:var(--line); background:var(--sel-bg); color:#fff}
+.rail .n{font-family:var(--font-mono); font-size:.8rem; color:var(--accent); width:1.4rem}
+.rail .lbl{flex:1; font-size:.91rem}
+.rail .st{width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:.65rem; border:1px solid var(--card-line); color:transparent; flex:none}
+.rail .st.done{background:var(--ok); border-color:var(--ok); color:#041a0b}
+.rail .st.warn{background:var(--accent); border-color:var(--accent); color:#1f1300}
+
+/* Dossier & Panel */
+.dossier{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:center; font-family:var(--font-mono); font-size:.84rem;
+  padding:.68rem 1rem; margin-bottom:14px; border:1px solid var(--line); border-radius:8px; background:rgba(9,10,14,.76)}
+.dossier .who{font-family:var(--font-head); font-weight:700; font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; color:#fff}
+.dossier .k{color:var(--muted)}
+.dossier .v{color:var(--accent)}
+.dossier .sep{flex:1}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px 28px 28px;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.eyebrow{font-family:var(--font-mono); color:var(--accent2); font-size:.8rem; letter-spacing:.14em; margin:0 0 .25rem}
+.panel h2{margin:0 0 .55rem; font-family:var(--font-head); font-weight:700; font-size:1.62rem; letter-spacing:.06em; text-transform:uppercase; color:#fff; text-shadow:2px 2px 0 #000}
+.lead{color:var(--soft); max-width:74ch; margin:.2rem 0 1rem}
+.panel h4{font-family:var(--font-head); font-size:.92rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:1.45rem 0 .6rem}
+.stepnav{display:flex; justify-content:space-between; gap:1rem; margin-top:18px}
+
+/* Messages */
+.msgs{display:flex; flex-direction:column; gap:.4rem; margin:0 0 1rem}
+.msg{padding:.55rem .85rem; border-radius:6px; font-size:.92rem; border-left:3px solid}
+.msg.warn{border-color:var(--accent); background:rgba(245,158,11,.1); color:#fef0c7}
+.msg.err{border-color:var(--accent2); background:rgba(239,68,68,.13); color:#fecaca}
+.msg.ok{border-color:var(--ok); background:rgba(74,222,128,.09); color:#dcfce7}
+.msg.info{border-color:var(--accent3); background:rgba(56,189,248,.1); color:#e0f2fe}
+
+/* Choice Cards & Dual Image Slots */
+.choice-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(262px,1fr)); gap:15px}
+.choice-grid.two{grid-template-columns:repeat(auto-fill, minmax(320px,1fr))}
+.choice{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer;
+  background:var(--card); border:1px solid var(--card-line); border-radius:9px; padding:15px;
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .2s}
+.choice:hover{border-color:rgba(245,158,11,.65); transform:translateY(-2px)}
+.choice.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent), 0 0 24px rgba(245,158,11,.26)}
+.choice.sel::after{content:"✓ CHOSEN"; position:absolute; top:10px; right:10px; z-index:4;
+  font-family:var(--font-mono); font-size:.7rem; color:#181002; font-weight:700;
+  background:var(--accent); border:1px solid #fde68a; border-radius:4px; padding:.14rem .5rem}
+.choice .ttl{display:block; font-family:var(--font-head); font-weight:700; font-size:1.08rem; letter-spacing:.06em; text-transform:uppercase; color:#fff; margin-bottom:.12rem; padding-right:5rem}
+.choice .sub{display:block; font-family:var(--font-mono); font-size:.76rem; color:var(--accent); margin-bottom:.45rem}
+.choice .body{display:block; font-size:.91rem; color:var(--soft)}
+
+.choice.has-img{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.choice.has-img .ttl{padding-right:0}
+.choice-media{position:relative; display:block; width:100%; aspect-ratio:16 / 10; overflow:hidden;
+  background:#11131a; border-bottom:1px solid rgba(245,158,11,.28); flex:none}
+.choice-media.dual{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(245,158,11,.34); aspect-ratio:8 / 5}
+.choice-media-pane{position:relative; display:block; width:100%; height:100%; min-height:0; overflow:hidden; background:#11131a}
+.choice-media img{width:100%; height:100%; object-fit:cover; display:block;
+  filter:contrast(1.05) saturate(1.04) brightness(.95); transition:transform .38s ease, filter .38s ease}
+.choice:hover .choice-media img{transform:scale(1.04); filter:contrast(1.09) saturate(1.14) brightness(1)}
+.choice-media::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(180deg, rgba(11,12,16,.04) 0%, rgba(11,12,16,.2) 60%, rgba(20,22,29,.93) 100%)}
+.choice-content{display:block; padding:13px 15px 14px; flex:1}
+
+/* Scene Banner */
+.step-banner{position:relative; width:100%; height:168px; border-radius:9px; overflow:hidden;
+  border:1px solid var(--line); margin:.2rem 0 1.2rem; background:#11131a; box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.step-banner img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.05) saturate(1.04)}
+.step-banner::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(11,12,16,.82) 0%, rgba(11,12,16,.2) 50%, rgba(11,12,16,.74) 100%),
+    linear-gradient(180deg, transparent 42%, rgba(20,22,29,.94) 100%)}
+.step-banner-cap{position:absolute; bottom:9px; left:13px; z-index:2;
+  font-family:var(--font-mono); font-size:.76rem; letter-spacing:.1em; color:var(--accent); text-shadow:0 1px 8px #000}
+
+.slot-path-tag{position:absolute; bottom:6px; left:6px; right:6px; z-index:3;
+  font-family:var(--font-mono); font-size:.63rem; color:#fef0c7; text-align:center;
+  background:rgba(11,12,16,.92); border:1px solid rgba(245,158,11,.7); border-radius:4px;
+  padding:.14rem .35rem; pointer-events:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* Chips, Pools, Rating Lines & Move Cards */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem}
+.chip{font-family:var(--font-mono); font-size:.73rem; padding:.14rem .52rem; border-radius:5px; border:1px solid var(--card-line); color:var(--soft)}
+.chip.c{border-color:rgba(245,158,11,.55); color:#fde68a}
+.chip.r{border-color:rgba(239,68,68,.55); color:#fca5a5}
+.chip.b{border-color:rgba(56,189,248,.55); color:#bae6fd}
+
+.pool{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.7rem 1rem; border:1px dashed rgba(245,158,11,.48); border-radius:8px; margin:.4rem 0 1rem; background:rgba(0,0,0,.36)}
+.pool .big{font-family:var(--font-mono); font-size:1.7rem; color:var(--accent); line-height:1}
+.pool .big.over{color:var(--accent2)}
+.pool .of{font-family:var(--font-mono); color:var(--muted); font-size:.88rem}
+
+.rline-grid{display:flex; flex-direction:column; gap:8px; margin:.6rem 0 1rem}
+.rline{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; width:100%; text-align:center; cursor:pointer;
+  padding:10px 12px; border-radius:8px; border:1px solid var(--card-line); background:var(--card); color:var(--text); transition:border-color .2s, background .2s}
+.rline:hover{border-color:rgba(245,158,11,.6)}
+.rline.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent)}
+.rline span{font-family:var(--font-mono); font-size:.88rem}
+.rline b{display:block; font-family:var(--font-head); font-size:.74rem; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
+.rline.sel b{color:var(--accent)}
+
+.spec-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(265px,1fr)); gap:10px}
+.spec{position:relative; display:block; width:100%; text-align:left; color:inherit; cursor:pointer; border:1px solid var(--card-line); border-radius:8px; padding:11px 13px; background:var(--card)}
+.spec:hover{border-color:rgba(245,158,11,.6)}
+.spec.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent)}
+.spec.locked{border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.07); cursor:default}
+.spec .sn{font-weight:700; color:#fff; display:flex; gap:.45rem; align-items:center; flex-wrap:wrap}
+.spec .sd{display:block; font-size:.85rem; color:var(--soft); margin-top:.24rem}
+.spec .sug{font-family:var(--font-mono); font-size:.68rem; color:var(--accent); border:1px solid rgba(245,158,11,.55); border-radius:4px; padding:0 .4rem}
+.spec .sug.lock{color:#86efac; border-color:rgba(74,222,128,.6)}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(175px,1fr)); gap:8px}
+.tile{display:flex; gap:.5rem; align-items:center; text-align:left; cursor:pointer; color:var(--text); background:var(--card); border:1px solid var(--card-line); border-radius:7px; padding:.5rem .72rem; font-size:.88rem}
+.tile:hover{border-color:rgba(245,158,11,.6)}
+.tile.sel{border-color:var(--accent); background:var(--sel-bg); box-shadow:0 0 0 1px var(--accent)}
+.tile .no{font-family:var(--font-mono); color:var(--accent); font-size:.78rem}
+
+.list-edit{display:flex; flex-direction:column; gap:8px}
+.list-edit .li{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) auto; gap:8px; align-items:center}
+
+.example{border-left:3px solid var(--accent); padding:.55rem .9rem; margin:.75rem 0; background:rgba(245,158,11,.08); color:var(--soft); font-style:italic; font-size:.92rem}
+.inline-actions{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.75rem 0 .35rem}
+.note{font-size:.86rem; color:var(--muted)}
+
+/* Export & Sheet Preview */
+.export-bar{display:flex; gap:.6rem; flex-wrap:wrap; margin:.2rem 0 1rem}
+.sheet-wrap{position:relative; width:100%; overflow:hidden; border-radius:6px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.6)}
+.sheet-wrap .sheet{transform-origin:top left; position:absolute; top:0; left:0}
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; z-index:50; background:#171923; border:1px solid var(--accent); color:#fff; padding:.68rem 1.1rem; border-radius:8px; font-family:var(--font-mono); font-size:.86rem; transition:opacity .3s, transform .3s; pointer-events:none; max-width:90vw}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+#exportStage{position:fixed; left:-12000px; top:0; width:816px; z-index:-1}
+#printArea{display:none}
+.credit{max-width:1280px; margin:0 auto; padding:0 20px 30px; position:relative; z-index:1; font-size:.76rem; color:var(--muted); font-family:var(--font-mono)}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr); padding:16px 12px 50px}
+  .rail{position:static}
+  .rail h3{display:none}
+  .rail ol{flex-direction:row; overflow-x:auto; padding-bottom:6px}
+  .rail button{flex-direction:column; gap:2px; width:auto; min-width:54px; padding:.35rem .4rem}
+  .rail .lbl{display:none}
+  .panel{padding:20px 16px}
+  .rline{grid-template-columns:repeat(3, 1fr)}
+  .list-edit .li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none !important; transition:none !important} }
+
+/* =========================================================
+   PRINTABLE MOTW PLAYBOOK SHEET (US Letter 816x1056)
+   ========================================================= */
+.sheet{width:816px; height:1056px; background:#fff; color:#141414; padding:18px; font-family:"Barlow", Arial, sans-serif; position:relative}
+.sheet *{box-sizing:border-box}
+.sheet .fit{overflow:hidden; white-space:pre-wrap; word-wrap:break-word}
+.sheet .one{white-space:nowrap; overflow:hidden}
+.motwsheet .sh{border:2.2px solid #181818; height:100%; display:flex; flex-direction:column}
+.motwsheet .top{display:flex; justify-content:space-between; align-items:center; padding:6px 12px; border-bottom:2.2px solid #181818; background:#181818; color:#fff; flex:none}
+.motwsheet .top .t{font-family:"Oswald", Impact, sans-serif; font-weight:700; font-size:22px; letter-spacing:.08em; text-transform:uppercase}
+.motwsheet .top .t span{color:#fbbf24; margin-left:8px}
+.motwsheet .top .s{font-family:"Special Elite", monospace; font-size:10.5px; letter-spacing:.08em; color:#e5e7eb}
+.motwsheet .id{display:grid; grid-template-columns:1.2fr .6fr 1.2fr; gap:4px 12px; padding:6px 12px; border-bottom:1.8px solid #181818; flex:none}
+.motwsheet .lbl{font-family:"Oswald", sans-serif; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:#555}
+.motwsheet .f{font-family:"Courier Prime", monospace; font-weight:700; font-size:11px; border-bottom:1px solid #999; min-height:15px; line-height:15px; color:#111}
+.motwsheet .ratings{display:grid; grid-template-columns:repeat(5, 1fr); border-bottom:2px solid #181818; background:#f5f5f4; flex:none}
+.motwsheet .rbox{padding:5px 6px; border-right:1.5px solid #181818; text-align:center}
+.motwsheet .rbox:last-child{border-right:0}
+.motwsheet .rbox .rn{font-family:"Oswald", sans-serif; font-weight:700; font-size:11px; letter-spacing:.18em; text-transform:uppercase}
+.motwsheet .rbox .rv{font-family:"Courier Prime", monospace; font-weight:700; font-size:21px; line-height:22px; color:#111}
+.motwsheet .rbox .rh{font-size:8.2px; color:#444; line-height:10px}
+.motwsheet .tracks{display:grid; grid-template-columns:1.1fr 1.15fr .75fr; border-bottom:2px solid #181818; flex:none}
+.motwsheet .tbox{padding:5px 10px; border-right:1.5px solid #181818}
+.motwsheet .tbox:last-child{border-right:0}
+.motwsheet .tbox h6{margin:0 0 3px; font-family:"Oswald", sans-serif; font-size:9.8px; letter-spacing:.18em; text-transform:uppercase; display:flex; justify-content:space-between}
+.motwsheet .chkrow{display:flex; align-items:center; gap:4px; font-family:"Barlow Condensed", sans-serif; font-size:9.5px; font-weight:600}
+.motwsheet .chkrow i{width:13px; height:13px; border:1.4px solid #181818; display:inline-block}
+.motwsheet .chkrow b.div{border-left:2px solid #181818; height:15px; margin:0 2px}
+.motwsheet .lucknote{font-family:"Courier Prime", monospace; font-size:8.4px; line-height:10.8px; color:#333; margin-top:3px}
+.motwsheet .body{display:grid; grid-template-columns:1.22fr .95fr; flex:1; min-height:0}
+.motwsheet .col{padding:6px 10px; border-right:1.8px solid #181818; display:flex; flex-direction:column; gap:5px; min-height:0}
+.motwsheet .col:last-child{border-right:0}
+.motwsheet .sec-h{font-family:"Oswald", sans-serif; font-weight:700; font-size:10px; letter-spacing:.2em; text-transform:uppercase; background:#e7e5e4; padding:2px 6px; border-left:3px solid #181818; flex:none}
+.motwsheet .txt{font-family:"Courier Prime", monospace; font-size:9.6px; line-height:13px; color:#111; white-space:pre-wrap}
+.motwsheet .bstrip{padding:4px 10px; border-top:1.8px solid #181818; background:#fafaf9; font-size:8.6px; line-height:11.5px; flex:none}
+.motwsheet .bstrip b{font-family:"Oswald", sans-serif; letter-spacing:.08em; text-transform:uppercase}
+.motwsheet .foot{height:18px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; border-top:1.8px solid #181818; background:#181818; color:#e5e7eb; font-family:"Barlow Condensed", sans-serif; font-size:8.3px; letter-spacing:.2em; flex:none}
+
+@page{size:letter; margin:0}
+@media print{
+  body{background:#fff}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important}
+  #printArea .sheet{width:8.5in; height:11in; break-after:page}
+}
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="index.html">← All systems</a>
+  <div class="brand">
+    <h1>Monster of the Week <span>// Hunter Playbooks</span></h1>
+    <p>Hardcover Edition · Powered by the Apocalypse · Grab the Salt &amp; Silver</p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn small ghost" data-act="saveJson">Save file</button>
+    <button type="button" class="btn small ghost" data-act="loadJson">Load file</button>
+    <button type="button" class="btn small pink" data-act="reset">Start over</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Character creation steps">
+    <h3>// HUNTER SETUP</h3>
+    <ol id="rail"></ol>
+  </nav>
+  <main>
+    <div class="dossier" id="dossier" aria-live="polite"></div>
+    <section class="panel" id="panel"></section>
+    <nav class="stepnav" id="stepnav"></nav>
+  </main>
+</div>
+
+<p class="credit">Monster of the Week Hardcover Edition © Michael Sands &amp; Evil Hat Productions. Playbook options and summaries are formatted for personal/classroom character creation.</p>
+
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+<div id="exportStage" aria-hidden="true"></div>
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   IMAGE SLOTS CONFIGURATION (Drop files into images/motw/)
+   Append ?slots=1 to the URL to display filename badges on every slot.
+   ========================================================= */
+const SHOW_IMAGE_SLOT_PATHS = new URLSearchParams(window.location.search).get('slots') === '1';
+
+const MF = [
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
+];
+const MM = [
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80'
+];
+
+function dualSlot(prefix, labelBase, idx){
+  return [
+    {local:`images/motw/${prefix}-1.jpg`, web:MF[idx % MF.length], label:`${labelBase} // A`, fig:'f', pos:'center 18%'},
+    {local:`images/motw/${prefix}-2.jpg`, web:MM[idx % MM.length], label:`${labelBase} // B`, fig:'m', pos:'center 18%'}
+  ];
+}
+
+const IMAGE_SLOTS = {
+  playbook: {
+    chosen:       dualSlot('pb-chosen',       'THE CHOSEN',       0),
+    crooked:      dualSlot('pb-crooked',      'THE CROOKED',      1),
+    divine:       dualSlot('pb-divine',       'THE DIVINE',       2),
+    expert:       dualSlot('pb-expert',       'THE EXPERT',       3),
+    flake:        dualSlot('pb-flake',        'THE FLAKE',        4),
+    initiate:     dualSlot('pb-initiate',     'THE INITIATE',     5),
+    monstrous:    dualSlot('pb-monstrous',    'THE MONSTROUS',    6),
+    mundane:      dualSlot('pb-mundane',      'THE MUNDANE',      0),
+    professional: dualSlot('pb-professional', 'THE PROFESSIONAL', 1),
+    snoop:        dualSlot('pb-snoop',        'THE SNOOP',        2),
+    spellslinger: dualSlot('pb-spellslinger', 'THE SPELL-SLINGER',3),
+    spooktacular: dualSlot('pb-spooktacular', 'THE SPOOKTACULAR', 4),
+    spooky:       dualSlot('pb-spooky',       'THE SPOOKY',       5),
+    wronged:      dualSlot('pb-wronged',      'THE WRONGED',      6)
+  },
+  team: {
+    slayer:      {local:'images/motw/team-slayer.jpg',      web:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', label:'SLAYER & ENTOURAGE',       pos:'center 45%'},
+    agency:      {local:'images/motw/team-agency.jpg',      web:'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=80', label:'UNEXPLAINED CASES TEAM',   pos:'center 45%'},
+    order:       {local:'images/motw/team-order.jpg',       web:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80', label:'THE ANCIENT ORDER',        pos:'center 45%'},
+    family:      {local:'images/motw/team-family.jpg',      web:'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80', label:'ROAD-TRIPPING FAMILY',     pos:'center 50%'},
+    revelations: {local:'images/motw/team-revelations.jpg', web:'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80', label:'MONSTER REVELATIONS CREW', pos:'center 45%'},
+    freestyle:   {local:'images/motw/team-freestyle.jpg',   web:'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80', label:'HOMETOWN WATCH / OPEN',    pos:'center 45%'}
+  },
+  banners: {
+    feature: {local:'images/motw/banner-feature.jpg', web:'https://images.unsplash.com/photo-1501426026826-31c667bdf23d?auto=format&fit=crop&w=1200&q=80', label:'PLAYBOOK CORE // DESTINY, HAVENS, AGENCIES & DARK BARGAINS', pos:'center 45%'},
+    gear:    {local:'images/motw/banner-gear.jpg',    web:'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1200&q=80',    label:'TRUNK OF THE CAR // SALT, IRON, SHOTGUNS & SPELL FOCI',      pos:'center 45%'},
+    history: {local:'images/motw/banner-history.jpg', web:'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80', label:'SHARED HISTORY // WHY YOU TRUST EACH OTHER IN THE DARK',     pos:'center 45%'}
+  }
+};
+
+function motwSvg(label, fig){
+  const safe = String(label || 'HUNTER FILE').replace(/[<>&"']/g, '');
+  if(fig === 'f' || fig === 'm'){
+    const bust = fig === 'f'
+      ? `<path d="M160 58 C118 58 96 92 98 138 C100 166 90 188 82 204 L124 204 C128 188 134 176 160 176 C186 176 192 188 196 204 L238 204 C230 188 220 166 222 138 C224 92 202 58 160 58 Z" fill="#f59e0b" fill-opacity="0.22"/><ellipse cx="160" cy="124" rx="34" ry="42" fill="#13151d" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="2"/><path d="M60 365 C68 260 110 230 160 230 C210 230 252 260 260 365 Z" fill="#13151d" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="2"/>`
+      : `<rect x="124" y="82" width="72" height="86" rx="34" fill="#13151d" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="2"/><path d="M44 365 C52 252 98 224 160 224 C222 224 268 252 276 365 Z" fill="#13151d" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="2"/>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#271b09"/><stop offset="100%" stop-color="#0b0c10"/></linearGradient></defs><rect width="320" height="400" fill="url(#g)"/>${bust}<text x="160" y="382" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="13" letter-spacing="2">${safe}</text></svg>`).replace(/'/g,'%27');
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#271b09"/><stop offset="100%" stop-color="#0b0c10"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><text x="28" y="346" fill="#f59e0b" font-family="monospace" font-size="15" letter-spacing="3">${safe}</text></svg>`).replace(/'/g,'%27');
+}
+
+window.handleSlotImgError = function(img){
+  const st = img.dataset.fbStage || '0';
+  if(st === '0' && img.dataset.web){ img.dataset.fbStage = '1'; img.src = img.dataset.web; }
+  else if(st !== '2'){ img.dataset.fbStage = '2'; img.onerror = null; img.src = motwSvg(img.dataset.label, img.dataset.fig); }
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const fmtSign = n => (n >= 0 ? '+' + n : String(n));
+
+function slotImgTag(s, defPos){
+  const src = s.local || s.web, web = s.local ? (s.web || '') : '';
+  const tag = SHOW_IMAGE_SLOT_PATHS && s.local ? `<span class="slot-path-tag">${esc(s.local)}</span>` : '';
+  return `<img src="${esc(src)}" data-web="${esc(web)}" data-label="${esc(s.label||'')}" data-fig="${esc(s.fig||'')}" alt="${esc(s.label||'')}" loading="lazy" style="object-position:${esc(s.pos||defPos||'center 20%')}" onerror="handleSlotImgError(this)">${tag}`;
+}
+function choiceMediaHTML(cfg){
+  if(!cfg) return '';
+  if(Array.isArray(cfg)){
+    const v = cfg.filter(x => x && (x.local || x.web));
+    return v.length ? `<span class="choice-media dual">${v.slice(0,2).map(x=>`<span class="choice-media-pane">${slotImgTag(x, 'center 18%')}</span>`).join('')}</span>` : '';
+  }
+  return (cfg.local || cfg.web) ? `<span class="choice-media">${slotImgTag(cfg, 'center 40%')}</span>` : '';
+}
+function stepBannerHTML(stepId){
+  const cfg = IMAGE_SLOTS.banners && IMAGE_SLOTS.banners[stepId];
+  return (cfg && (cfg.local || cfg.web)) ? `<div class="step-banner">${slotImgTag(cfg, 'center 45%')}${cfg.label?`<span class="step-banner-cap">${esc(cfg.label)}</span>`:''}</div>` : '';
+}
+
+/* =========================================================
+   MONSTER OF THE WEEK HARDCOVER EDITION DATA
+   ========================================================= */
+const TEAM_CONCEPTS = [
+  {id:'freestyle',   n:'Hometown Watch / Open Team', sub:'Flexible group origin', d:'Defending your town or college campus, or piecing together why fate threw you together through your History bonds.'},
+  {id:'slayer',      n:'Slayer & Entourage',         sub:'Centered on The Chosen', d:'A Chosen One backed up by a mentor, loyal friends, and supernatural allies trying to save the world together.'},
+  {id:'agency',      n:'Unexplained Cases Team',     sub:'Centered on The Professional', d:'Special division handling the cases regular agents cannot explain—cryptids, anomalies, and things in the dark.'},
+  {id:'order',       n:'The Ancient Order',          sub:'Centered on The Initiate', d:'Sworn chapter members and field operatives of a centuries-old monster-slaying society.'},
+  {id:'family',      n:'Road-Tripping Hunter Family',sub:'Nomadic family business', d:'Drifting from town to town in a beat-up classic car or van just long enough to track and stop whatever is hunting locals.'},
+  {id:'revelations', n:'Monster Revelations Crew',   sub:'Centered on The Snoop', d:'Production crew of an internet video series or podcast uncovering the real supernatural world behind urban legends.'}
+];
+
+const WEIRD_MOVES = [
+  {id:'usemagic',    n:'Use Magic (Default)',   d:'Roll +Weird to cast spells, bar portals, banish spirits, heal 1-harm, enchant weapons, or observe another place/time.'},
+  {id:'empath',      n:'Empath',                d:'Roll +Weird to open your mind to feel the immediate emotions and intentions of someone or something in front of you.'},
+  {id:'illuminated', n:'Illuminated',           d:'Roll +Weird to telepathically request key facts, clues, or aid from the enigmatic Secret Masters.'},
+  {id:'nolimits',    n:'No Limits',             d:'Roll +Weird to push your physical body to the absolute limits of human possibility for a crucial moment.'},
+  {id:'pastlives',   n:'Past Lives',            d:'Roll +Weird to channel memories, skills, and warnings from your previous incarnations across history.'},
+  {id:'sensitive',   n:'Sensitive',             d:'Roll +Weird to open your mind to the psychic environment and receive visions or tangible auras.'},
+  {id:'trustgut',    n:'Trust Your Gut',        d:'Roll +Weird to consult your instincts on where you need to go next (+1 ongoing on the way there).'},
+  {id:'telekinesis', n:'Telekinesis',           d:'Roll +Weird to hurl, pin, or smash objects with your mind at the cost of physical strain.'},
+  {id:'weirdscience',n:'Weird Science',         d:'Roll +Weird to invent or adapt fringe-science gadgets to analyze or counter supernatural threats.'}
+];
+
+const HAVEN_OPTS = [
+  ['Lore Library','+1 forward to Investigate a Mystery with historical/reference books.'],
+  ['Mystical Library','+1 forward to Use Magic when preparing with occult tomes.'],
+  ['Protection Spells','Warded so monsters cannot easily enter your haven.'],
+  ['Armory','Roll +Weird to pull a needed special monster-killing weapon from stockpile.'],
+  ['Infirmary','Dedicated space and medical supplies for healing and recovery.'],
+  ['Workshop','Tools and space to build or repair weapons, cars, and gadgets.'],
+  ['Oubliette','Mystically isolated room where stashed items/monsters cannot be found or cast magic.'],
+  ['Panic Room','Stocked, warded shelter safe for several days from almost anything.'],
+  ['Magical Laboratory','Ingredients and apparatus for Use Magic and Big Magic rituals.']
+];
+
+const PLAYBOOKS = [
+  {
+    id:'chosen', name:'The Chosen', tag:'Fated champion with a custom weapon',
+    desc:'Your birth was prophesied. You have been given the power—and burden—of saving the world.',
+    looks:[
+      ['Build / Demeanor',['Kid','Teen','Young','Burnt-out']],
+      ['Face',['Fresh face','Haggard face','Young face','Haunted face','Hopeful face','Controlled face']],
+      ['Clothes',['Preppy clothes','Casual wear','Urban wear','Normal clothes','Neat clothes','Street wear']]
+    ],
+    ratings:[[2,-1,1,2,-1],[-1,2,1,2,-1],[1,2,1,1,-1],[-1,1,2,-1,2],[1,2,-1,-1,2]],
+    fixedMoves:[
+      ['Destiny\'s Plaything','Start of mystery: roll +Weird for a useful detail (10+) or vague hint (7-9) about the coming mystery.'],
+      ['I\'m Here For A Reason','You cannot die until your destined task comes to pass; spend 1 Luck to recover or return if slain.']
+    ],
+    pickMoves:1,
+    moves:[
+      ['The Big Entrance','Roll +Cool when making a showy entrance into danger so everyone stops to watch and listen.'],
+      ['Devastating','When you inflict harm, you may inflict +1 harm.'],
+      ['Dutiful','When your fate rears its head and you act in accordance with a fate tag, mark XP (+1 forward if Heroic).'],
+      ['Invincible','You always count as having 2-armour (doesn\'t stack with other gear).'],
+      ['Resilience','Heal +1 extra point whenever healed; wounds count as 1-harm less for Keeper harm moves.']
+    ],
+    luckSpecial:'When you spend Luck, the Keeper brings something from your Fate into play.',
+    imps:['Get +1 Charm (max +3)','Get +1 Cool (max +3)','Get +1 Sharp (max +3)','Get +1 Tough (max +3)','Get +1 Weird (max +3)','Take another Chosen move','Take another Chosen move','Gain an ally','Take a move from another playbook'],
+    history:['We are close blood relations.','They are destined to be my mentor.','My best friend in the world, whom I trust totally.','Rivals at first, before coming to a working arrangement.','Fated or past romantic entanglement.','Friends from school or work before the monsters.','They could have been the Chosen One, but failed a trial.','I saved their life before they knew monsters were real.']
+  },
+  {
+    id:'crooked', name:'The Crooked', tag:'Underworld operator turned monster hunter',
+    desc:'You know the shady side of town—and when you found out about monsters, you found an angle just like before.',
+    looks:[
+      ['Eyes',['Hard eyes','Friendly eyes','Watchful eyes','Smiling eyes','Calculating eyes']],
+      ['Clothes',['Street wear','Tailored suit','Cheap suit','Tracksuit','Nondescript clothes']]
+    ],
+    ratings:[[1,1,2,0,-1],[-1,1,1,2,0],[-1,2,2,0,-1],[2,1,1,0,-1],[2,0,1,-1,1]],
+    fixedMoves:[], pickMoves:2,
+    moves:[
+      ['Artifact','You kept a "found" magic item (Protective amulet 1-armour, Lucky charm, Grimoire +1 Use Magic, Skeleton key, or Imp stone).'],
+      ['Crew','You have a regular crew of 3–4 people who help out as an ally team.'],
+      ['Deal with the Devil','Gain 1–2 boons (wealth, fame, youth, skill: +1 to two ratings); payment comes due later.'],
+      ['Friends on the Force','Act Under Pressure to have police contacts divert law-enforcement heat (for a future favor).'],
+      ['Made','You are made in a gang you can call on for paid backup—though bosses ask favors too.'],
+      ['Driver','+1 ongoing while driving, can hotwire anything, and own two handy vehicles.'],
+      ['Home Ground','Back in your old neighborhood, locals will hide you or do minor favors no questions asked.'],
+      ['Notorious','Revealing your fearsome reputation counts as leverage for Manipulate Someone.']
+    ],
+    gearGroups:[{label:'Effective Weapons (pick 3)', pick:3, items:['.22 revolver (1-harm close reload small)','.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Shotgun (3-harm close messy)','Hunting rifle (2-harm far loud)','Big knife (1-harm hand)','Baseball bat (1-harm hand)','Submachinegun (2-harm close reload area)','Assault rifle (3-harm close/far area)']}],
+    luckSpecial:'Whenever you spend Luck, someone from your past (Heat or Underworld) reappears soon.',
+    imps:['Get +1 Sharp (max +3)','Get +1 Tough (max +2)','Get +1 Cool (max +2)','Get +1 Charm (max +2)','Take another Crooked move','Take another Crooked move','Gain an ally (old crew member)','Recover a stash of money','Take a move from another playbook'],
+    history:['Knows about my past crimes—saw me commit them.','Was there when I gave up the life to hunt monsters.','Like a younger sibling or ward I look out for.','Cousin or distant relative.','Saved my life when a monster had the drop on me.','Worked a semi-legal job together once.','Acts as my moral compass when we talk things over.','Someone I admire and hope to live up to one day.']
+  },
+  {
+    id:'divine', name:'The Divine', tag:'Agent of a Higher Power on an earthly mission',
+    desc:'Sent to defend the meek from Darkness—wielding holy might and wrestling with mortal ties.',
+    looks:[
+      ['Nature',['Human','Marked by divinity','Inhuman']],
+      ['Eyes',['Blazing eyes','Terrifying eyes','Placid eyes','Sparkling eyes','Perceptive eyes','Starry eyes','Glowing eyes']],
+      ['Clothes',['Dirty clothes','Perfect suit','Rumpled suit','Casual clothes','Practical clothes']]
+    ],
+    ratings:[[1,1,-1,2,0],[-1,2,-1,2,0],[-1,0,1,2,1],[1,1,0,2,-1],[-1,1,0,2,1]],
+    fixedMoves:[], pickMoves:3,
+    moves:[
+      ['Boss from Beyond','Start of mystery: roll +Weird to receive a task from Superiors and ask 1 Investigate question now.'],
+      ['Angel Wings','Go instantly anywhere visited before or to someone known well (roll +Weird to carry 1–2 passengers).'],
+      ['What I Need, When I Need It','Store any small owned object in a magical pocket space and summon it to your hand anytime.'],
+      ['Soothe','Speak quietly for a few seconds to calm panic, anger, or fear even while the threat is present.'],
+      ['Lay On Hands','Roll +Cool to heal 2-harm or cure an illness and stabilize (7-9 transfers it to yourself).'],
+      ['Cast Out Evil','Roll +Tough to banish an unnatural creature from your presence.'],
+      ['Smite','Your body (2-harm intimate/hand) and divine weapon always count as a monster weakness.']
+    ],
+    gearGroups:[
+      {label:'Divine Weapon (pick 1)', pick:1, items:['Flaming sword (3-harm hand fire holy)','Thunder hammer (3-harm hand stun holy)','Razor whip (3-harm hand area messy holy)','Five demon bag (3-harm close magic holy)','Silver trident (3-harm hand silver holy)']},
+      {label:'Divine Protection (included)', pick:1, auto:true, items:['Divine armour (1-armour holy)']}
+    ],
+    luckSpecial:'When you spend Luck, word arrives that your Mission requires something urgent and difficult from you.',
+    imps:['Get +1 Tough (max +3)','Get +1 Cool (max +2)','Get +1 Charm (max +2)','Get +1 Sharp (max +2)','Get +1 Weird (max +2)','Take another Divine move','Take another Divine move','Gain a lesser divine ally','Take a move from another playbook'],
+    history:['My mission is to protect and prepare this hunter.','The prophecies never mentioned them—which fascinates me.','A good and righteous person I must help stay true.','An unnatural being I was supposed to destroy—until we reached a truce.','Their heartfelt prayer is what summoned me.','Mortal emotions around them leave me bewildered.','Saved my life; I understand I owe them a debt.','My go-to guide for everyday mortal customs (food, TV, life).']
+  },
+  {
+    id:'expert', name:'The Expert', tag:'Seasoned lore-master with a supplied Haven',
+    desc:'You have dedicated your life to studying the unnatural—their habits, histories, and fatal weaknesses.',
+    looks:[
+      ['Face',['Thoughtful face','Lined face','Scarred face','Contemplative face','Stern face','Avuncular face','Experienced face','Ancient face']],
+      ['Clothes',['Old fashioned clothes','Casual clothes','Utility clothes','Tailored clothes','Outdoor clothes']]
+    ],
+    ratings:[[-1,1,2,1,0],[0,1,2,-1,1],[1,-1,2,1,0],[-1,1,2,0,1],[-1,0,2,-1,2]],
+    fixedMoves:[], pickMoves:2,
+    moves:[
+      ['I\'ve Read About This Sort Of Thing','Roll +Sharp instead of +Cool when you Act Under Pressure.'],
+      ['Often Right','Give honest advice to a hunter; if followed, they take +1 ongoing and you mark XP.'],
+      ['Preparedness','Roll +Sharp when you need something rare or unusual—on 10+ you have it right here.'],
+      ['It Wasn\'t As Bad As It Looked','Once per mystery, roll +Cool to heal 2-harm and stabilize your injuries.'],
+      ['Precise Strike','Roll +Tough when harming a monster to aim for a weak spot (+2 harm on 10+, +1 on 7-9).'],
+      ['The Person With The Plan','Start of mystery: roll +Sharp (hold 2 on 10+, 1 on 7-9) to be right where needed, prepared.'],
+      ['Dark Past','Roll +Weird to trawl past occult dabbling for clues about the creature or black magic.']
+    ],
+    gearGroups:[{label:'Monster-Slaying Weapons (pick 3)', pick:3, items:['Mallet & wooden stakes (3-harm intimate slow wooden)','Silver sword (2-harm hand messy silver)','Cold iron sword (2-harm hand messy iron)','Blessed knife (2-harm hand holy)','Magical dagger (2-harm hand magic)','Juju bag (1-harm far magic)','Flamethrower (3-harm close fire heavy volatile)','Magnum (3-harm close reload loud)','Shotgun (3-harm close messy loud)']}],
+    luckSpecial:'When you spend Luck, you discover today\'s case ties back to something you were involved in years ago.',
+    imps:['Get +1 Sharp (max +3)','Get +1 Charm (max +2)','Get +1 Cool (max +2)','Get +1 Weird (max +2)','Take another Expert move','Take another Expert move','Add an option to your Haven','Add an option to your Haven','Take a move from another playbook'],
+    history:['My student, apprentice, ward, or child.','Came to me for advice that got them out of deep trouble.','Knows one of my dark secrets and agreed to keep quiet.','A distant relative.','Former members of a now-disbanded eldritch society.','Helped me acquire a singular relic now housed in my Haven.','We were taught by the same master.','I saved their life in a tight spot.']
+  },
+  {
+    id:'flake', name:'The Flake', tag:'Pattern-seeker & conspiracy investigator',
+    desc:'Everything is connected. Most people never look hard enough, but you spot the hidden threads.',
+    looks:[
+      ['Eyes',['Wild eyes','Moving eyes','Focused eyes','Searching eyes','Suspicious eyes','Wide eyes','Guarded eyes']],
+      ['Clothes',['Ratty clothes','Casual clothes','Rumpled suit','Neat clothes','Comfortable clothes','Army surplus gear']]
+    ],
+    ratings:[[1,1,2,-1,0],[0,1,2,-1,1],[1,-1,2,1,0],[1,-1,2,0,1],[-1,-1,2,0,2]],
+    fixedMoves:[], pickMoves:3,
+    moves:[
+      ['Connect the Dots','Start of mystery: roll +Sharp (hold 3 on 10+, 1 on 7-9) to ask how events and mysteries connect.'],
+      ['Crazy Eyes','Gain +1 Weird (max +3).'],
+      ['See, It All Fits Together','Roll +Sharp instead of +Charm when you Manipulate Someone.'],
+      ['Suspicious Mind','If someone lies to you, you know it.'],
+      ['Often Overlooked','Roll +Weird to act eccentric so threats dismiss you as unthreatening and unimportant.'],
+      ['Contrary','Seek honest advice and do something else to mark XP (+1 ongoing if you do the exact opposite).'],
+      ['Net Friends','Roll +Charm to have online contacts break codes, hack systems, or dig up rare intel.'],
+      ['Sneaky','When you attack from ambush or from behind, inflict +2 harm.']
+    ],
+    gearGroups:[
+      {label:'Normal Weapon (pick 1)', pick:1, items:['.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Hunting rifle (2-harm far loud)','Magnum (3-harm close reload loud)','Shotgun (3-harm close messy loud)','Big knife (1-harm hand)']},
+      {label:'Hidden Weapons (pick 2)', pick:2, items:['Throwing knives (1-harm close many)','Holdout pistol (2-harm close loud reload)','Garrote (3-harm intimate)','Watchman\'s flashlight (1-harm hand)','Weighted gloves/brass knuckles (1-harm hand)','Butterfly knife/folding knife (1-harm hand)']}
+    ],
+    luckSpecial:'When you spend Luck, pick an aspect of the case—the Keeper reveals (or creates) a wider conspiracy around it.',
+    imps:['Get +1 Sharp (max +3)','Get +1 Charm (max +2)','Get +1 Cool (max +2)','Get +1 Weird (max +2)','Take another Flake move','Take another Flake move','Get a Haven (2 options)','Add an option to your Haven','Take a move from another playbook'],
+    history:['Tied into the bigger conspiracy—I\'ve been keeping an eye on them.','Close relative.','Old friends who met through a long chain of coincidences.','Went through hell together and trust each other completely.','Members of the same support group.','Fellow outsiders who see what others miss.','All the signs pointed to us working together.','Met on cryptozoology and conspiracy message boards.']
+  },
+  {
+    id:'initiate', name:'The Initiate', tag:'Sworn knight-mystic of an ancient Sect',
+    desc:'Trained in old weapons and secret lore by an ancient monster-slaying Order—with all its politics attached.',
+    looks:[
+      ['Body',['Hardened body','Tattooed body','Agile body','Strong body','Thin body','Angular body','Hunched body']],
+      ['Clothes',['Archaic clothes','Unfashionable clothes','Ceremonial clothes','Mismatched clothes','Formal clothes']]
+    ],
+    ratings:[[-1,1,0,1,2],[0,1,1,-1,2],[-1,0,-1,2,2],[1,-1,1,0,2],[0,0,0,1,2]],
+    fixedMoves:[
+      ['Good Standing with the Sect','Start of mystery: roll +Charm for Sect intel/field aid (10+) or a Sect side-mission (7-9).']
+    ],
+    pickMoves:3,
+    moves:[
+      ['Ancient Fighting Arts','With an old-fashioned hand weapon, inflict +1 harm and get +1 to Protect Someone.'],
+      ['Mystic','Every time you successfully Use Magic, take +1 forward.'],
+      ['Fortunes','Once per mystery, roll +Weird (hold 3 on 10+, 1 on 7-9) for divination prep, timing, or warnings.'],
+      ['Sacred Oath','Bind yourself to a goal while forsaking something; gain +1 on rolls toward it and session-end XP.'],
+      ['Mentor','Roll +Sharp to consult your named Sect mentor for answers.'],
+      ['Apprentice','You have a named Sect apprentice (ally: subordinate).'],
+      ['Helping Hand','When you successfully Help Out another hunter, they get +2 instead of +1.'],
+      ['That Old Black Magic','When you Use Magic, you may ask an Investigate a Mystery question as your effect.']
+    ],
+    luckSpecial:'When you spend Luck, your Sect suffers an ill-advised project or disastrous operation.',
+    imps:['Get +1 Weird (max +3)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Get +1 Tough (max +2)','Take another Initiate move','Take another Initiate move','Gain command of your Sect chapter','Gain a Sect team under your command','Take a move from another playbook'],
+    history:['A lay member of my Sect.','Fought side by side when a tide of monsters seemed unstoppable.','Met me under my cover identity before learning about the Sect.','Close relative or partner.','Fellow martial arts / historical fencing club member.','Mentioned in the Sect\'s prophecies, role unknown.','Ex-member of the Sect—still friends.','Met researching mystical weirdness and stayed comrades.']
+  },
+  {
+    id:'monstrous', name:'The Monstrous', tag:'Half-monster fighting on the side of humanity',
+    desc:'You feel the unnatural pull inside, yet refuse to give in—turning monstrous gifts against worse predators.',
+    looks:[
+      ['Form',['Almost human','Half human','Monstrous']],
+      ['Aura',['Sinister aura','Powerful aura','Dark aura','Unnerving aura','Energetic aura','Bestial aura']],
+      ['Clothes',['Archaic clothes','Casual clothes','Ragged clothes','Tailored clothes','Stylish clothes','Street clothes','Outdoor clothes']]
+    ],
+    ratings:[[-1,-1,0,2,3],[-1,1,1,0,3],[2,0,-1,-1,3],[-2,2,0,0,3],[0,-1,2,-1,3]],
+    fixedMoves:[], pickMoves:2,
+    moves:[
+      ['Immortal','You do not age or sicken, and whenever you suffer harm you take 1-harm less.'],
+      ['Unnatural Appeal','Roll +Weird instead of +Charm when you Manipulate Someone.'],
+      ['Unholy Strength','Roll +Weird instead of +Tough when you Kick Some Ass.'],
+      ['Incorporeal','Move freely through solid objects (though not living people).'],
+      ['Preternatural Speed','Much faster than humans: +1 ongoing when chasing, fleeing, or running.'],
+      ['Claws of the Beast','All your natural attacks gain +1 harm.'],
+      ['Mental Dominion','Roll +Charm when gazing into a human\'s eyes (hold 3 on 10+, 1 on 7-9) to issue commands.'],
+      ['Unquenchable Vitality','Roll +Cool when hurt to heal 2-harm (10+) or 1-harm (7-9) and stabilize yourself.'],
+      ['Dark Negotiator','Use Manipulate Someone on reasoning, speaking monsters as well as people.'],
+      ['Flight','You can fly.'],
+      ['Shapeshifter','Shift into one or more animal forms (+1 Investigate when using keen animal senses).'],
+      ['Something Borrowed','Take one move from a hunter playbook not currently in play.']
+    ],
+    gearGroups:[{label:'Handy Weapon (optional, pick up to 1)', pick:1, optional:true, items:['.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Magnum (3-harm close reload loud)','Shotgun (3-harm close messy)','Big knife (1-harm hand)','Brass knuckles (1-harm hand quiet small)','Sword (2-harm hand messy)','Huge sword (3-harm hand heavy)']}],
+    luckSpecial:'When you spend Luck, your monster side surges: your Curse intensifies or a new breed drawback manifests.',
+    imps:['Get +1 Charm (max +2)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Get +1 Tough (max +2)','Take another Monstrous move','Take another Monstrous move','Gain a Haven (2 options)','Take an extra Natural Attacks pick','Take a move from another playbook'],
+    history:['I lost control once and nearly hurt them—they stopped me.','Tried to slay me until I proved I was fighting for good.','Someone who anchors my humanity more than they realize.','Close relative or distant descendant.','I saved them from another of my kind.','Directly tied to my origin or curse.','Fought together against impossible odds and prevailed.','Stood between me and another hunter who wanted me dead.']
+  },
+  {
+    id:'mundane', name:'The Mundane', tag:'Everyday heart & courage of the team',
+    desc:'No prophecies, no fangs, no eldritch PHD—just loyalty, nerve, and knowing how to talk to regular people.',
+    looks:[
+      ['Age',['Kid','Teen','Adult','Old']],
+      ['Face',['Friendly face','Alluring face','Laughing face','Trustworthy face','Average face','Serious face']],
+      ['Clothes',['Normal clothes','Casual clothes','Goth clothes','Sporty clothes','Work clothes','Street clothes','Nerdy clothes']]
+    ],
+    ratings:[[2,1,0,1,-1],[2,-1,1,1,0],[2,0,-1,1,1],[2,0,1,1,-1],[2,1,1,0,-1]],
+    fixedMoves:[], pickMoves:3,
+    moves:[
+      ['Always The Victim','Another hunter marks XP when Protecting you; you mark XP whenever captured by a monster.'],
+      ['Oops!','Tell the Keeper when you want to stumble across something important and useful.'],
+      ['Let\'s Get Out Of Here!','Roll +Charm instead of +Tough when Protecting someone by leading or directing them out.'],
+      ['Panic Button','Name an escape route and roll +Sharp to get out of danger fast.'],
+      ['The Power of Heart','When helping someone in a monster fight, skip rolling +Cool—it automatically counts as a 10+.'],
+      ['Trust Me','Roll +Charm when telling a normal person the truth to protect them so they follow your lead.'],
+      ['What Could Go Wrong?','Charge into immediate danger without hedging bets to hold 2 (+1 harm, -1 harm taken, or +2 Act Under Pressure).'],
+      ['Don\'t Worry, I\'ll Check It Out','Whenever you go off alone to check out somewhere or something scary, mark XP.']
+    ],
+    gearGroups:[
+      {label:'Mundane Weapons (pick 2)', pick:2, items:['Baseball/cricket bat, golf club, or hockey stick (2-harm hand innocuous messy)','Pocket knife or multitool (1-harm hand useful small)','Small handgun (2-harm close loud reload)','Hunting rifle (3-harm far loud reload)','Sledge-hammer or fire axe (3-harm hand messy)','Nunchuks (2-harm hand area)']},
+      {label:'Means of Transport (pick 1)', pick:1, items:['Skateboard','Bicycle','Fairly new car in decent condition','Classic car in terrible condition','Motorcycle','Van']}
+    ],
+    luckSpecial:'When you spend Luck, you stumble onto something weird—maybe even useful, mostly just weird.',
+    imps:['Get +1 Charm (max +3)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Get +1 Tough (max +2)','Take another Mundane move','Take another Mundane move','Get back one used Luck point','Get back one used Luck point','Take a move from another playbook'],
+    history:['Close family relation.','Started out as rivals, now respect each other\'s talents.','Close crush or partner.','My hero—the exact kind of hunter I aspire to be.','Good friends from way back (or very recently).','Slightly wary of their supernatural powers, though loyal.','Introduced me to the existence of monsters.','Saved their life from a monster via an unlikely chain of events.']
+  },
+  {
+    id:'professional', name:'The Professional', tag:'Tactical Agency operative on the clock',
+    desc:'Hunting monsters is your actual 9-to-5—complete with serious hardware, training, and bureaucratic red tape.',
+    looks:[
+      ['Face',['Chiseled face','Scarred face','Unshaven face','Soft face','Young face','Old face','Determined face']],
+      ['Clothes',['Tailored suit','Shabby suit','Perfect suit','Utility coveralls','Battledress','Paramilitary uniform','Lab coat']]
+    ],
+    ratings:[[0,2,-1,2,-1],[-1,2,1,1,0],[1,2,1,-1,0],[-1,2,1,0,1],[0,2,2,-1,-1]],
+    fixedMoves:[
+      ['Deal with the Agency','Roll +Sharp when requesting Agency gear/personnel or explaining away a mission failure.']
+    ],
+    pickMoves:3,
+    moves:[
+      ['Bottle It Up','Take up to +3 on Act Under Pressure; Keeper holds 1 per +1 to apply -1 penalties later.'],
+      ['Unfazeable','Gain +1 Cool (max +3).'],
+      ['Battlefield Awareness','Gain +1 armour (max 2-armour) on top of protective gear from constant tactical awareness.'],
+      ['Leave No One Behind','In combat, roll +Sharp to extract someone cleanly out of danger.'],
+      ['Tactical Genius','Roll +Cool instead of +Sharp when you Read a Bad Situation.'],
+      ['Medic','Full first aid kit + training: roll +Cool to heal 2-harm and stabilize an injured patient.'],
+      ['Mobility','You have a custom monster-hunting vehicle (pick 2 good tags and 1 bad tag).']
+    ],
+    gearGroups:[
+      {label:'Serious Weapon (pick 1)', pick:1, items:['Assault rifle (3-harm far area loud reload)','Grenade launcher (4-harm far area messy loud reload)','Sniper rifle (4-harm far)','Grenades (4-harm close area messy loud)','Submachine gun (3-harm close area loud reload)']},
+      {label:'Normal Weapons (pick 2)', pick:2, items:['.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Hunting rifle (2-harm far loud)','Shotgun (3-harm close messy)','Big knife (1-harm hand)']},
+      {label:'Protective Gear (pick 1)', pick:1, items:['Flak vest (1-armour hidden)','Combat armour (2-armour heavy)']}
+    ],
+    luckSpecial:'When you spend Luck, your next Agency mission comes buried in extra Red Tape.',
+    imps:['Get +1 Cool (max +3)','Get +1 Charm (max +2)','Get +1 Sharp (max +2)','Get +1 Tough (max +2)','Take another Professional move','Take another Professional move','Add an Agency resource tag or change a red tape tag','Get command of an Agency hunter team','Take a move from another playbook'],
+    history:['Unspoken mutual spark we haven\'t acted on yet.','They\'re on the Agency\'s watch list—I\'ve been monitoring them.','Family relation.','Met on a mission and worked together unofficially (and well).','Worked with the Agency before and well regarded.','Friends back in training before the Agency recruited me.','Pulled me out of a disastrous FUBAR mission.','I was once sent to "deal with them" as an Agency hazard—we worked it out.']
+  },
+  {
+    id:'snoop', name:'The Snoop', tag:'Intrepid reporter & cryptid documentarian',
+    desc:'Armed with cameras, detectors, and press credentials—determined to capture undeniable proof of the weird.',
+    looks:[
+      ['Body',['Slender body','Hefty body','Trim body','Jittery body','Tall body','Short body']],
+      ['Clothes',['Student clothes','Arty clothes','Old suit','Stylish suit','Safari wear','Hat & trenchcoat','Utility wear']]
+    ],
+    ratings:[[2,-1,1,0,1],[2,0,1,-1,1],[2,1,1,0,-1],[2,-1,2,-1,0],[2,1,0,-1,1]],
+    fixedMoves:[], pickMoves:3,
+    moves:[
+      ['"What Does That Feel Like?"','Shove a mic/camera in someone\'s face so they break off what they\'re doing long enough for allies to act.'],
+      ['Minor Celebrity','Start of mystery: roll +Weird (hold 2 on 10+, 1 on 7-9) to meet fans eager to share hot leads.'],
+      ['We\'ll Fix It In Post','Review prior recordings/footage on your laptop to trigger Investigate a Mystery afterward.'],
+      ['Press Accreditation','Roll +Charm instead of +Sharp when Investigating a Mystery by interviewing witnesses or locals.'],
+      ['Truthiness','Normal people always believe you sincerely mean what you say, even when it sounds wild.'],
+      ['The Mojo Wire','Spend time scanning weird news feeds to take +1 forward.'],
+      ['Relaxed Producer','Steady paycheck with minimal oversight as long as you file a bizarre story every few days.']
+    ],
+    gearGroups:[
+      {label:'Recording Devices (pick 3, plus free Laptop)', pick:3, items:['Video camera','Tiny digital camera','Film camera','Digital recorder','Tape recorder','Infrared camera','Pro sound gear','Camera drone','Starlight camera','Steadicam rig','Laser microphone','SLR camera','Nice smartphone']},
+      {label:'Detectors (pick 2)', pick:2, items:['EMF detector','Temperature fluctuation detector','Ouija board','Humidity meter','Dowsing rods','Chemistry test kit','Metal detector','Compass','GPS receiver','Laser rangefinder','Pendulum','Tarot deck']},
+      {label:'Subtle Weapon (pick 1)', pick:1, items:['Multitool/pocket knife (1-harm hand hidden useful)','Stun gun (1-harm hand stun)','Baseball/cricket bat (2-harm hand innocuous messy)','Handgun (2-harm close loud)','Knife (1-harm hand hidden)']}
+    ],
+    luckSpecial:'Whenever you spend Luck, technical difficulties hit—breakdowns, dead batteries, or eerie static on recordings.',
+    imps:['Get +1 Charm (max +3)','Get +1 Cool (max +2)','Get +1 Weird (max +2)','Get +1 Sharp (max +2)','Take another Snoop move','Take another Snoop move','Gain an ally (crew member or full crew)','Get a Haven (1 option + editing suite)','Take a move from another playbook'],
+    history:['Best friends from college or film class.','Met when they slew a monster I was filming a story on.','I accidentally (or purposely) interrupted their monster hunt once.','Killed an unhelpful news story that would have exposed them.','Have a poorly hidden crush on them.','Saved me when I chased footage way too close to danger.','Secretly (or openly) a huge fan of my show/articles.','Close or distant relative.']
+  },
+  {
+    id:'spellslinger', name:'The Spell-Slinger', tag:'Trained battle-wizard fighting fire with fire magic',
+    desc:'Arcane study, warded coats, and focused Combat Magic turn eldritch training into frontline firepower.',
+    looks:[
+      ['Clothes',['Rumpled clothes','Stylish clothes','Goth clothes','Old fashioned clothes']],
+      ['Eyes',['Shadowed eyes','Fierce eyes','Weary eyes','Sparkling eyes']]
+    ],
+    ratings:[[-1,1,1,0,2],[0,-1,1,1,2],[-1,0,2,-1,2],[1,0,1,-1,2],[0,0,1,0,2]],
+    fixedMoves:[
+      ['Tools and Techniques','You rely on 3 of 4 casting pillars (Consumables, Foci, Gestures, Incantations)—cross off 1 on Step 04.']
+    ],
+    pickMoves:3,
+    moves:[
+      ['Advanced Arcane Training','If you have two of your three required Tools & Techniques ready, you may ignore the third.'],
+      ['Arcane Reputation','Pick three supernatural groups who respect your name (+1 Manipulate affected humans; can parley with affected monsters).'],
+      ['Could\'ve Been Worse','On a missed Use Magic roll, choose Fizzle (ruined prep) or This Is Gonna Suck instead of losing control.'],
+      ['Enchanted Clothing','One everyday garment grants -1 harm against attacks passing through it.'],
+      ['Forensic Divination','On a successful Investigate a Mystery, ask "What magic was done here?" as a free bonus question.'],
+      ['Go Big or Go Home','+1 ongoing to Use Magic rolls required as part of a Big Magic ritual.'],
+      ['Not My Fault','+1 to Act Under Pressure when dealing with consequences of your own spellcasting.'],
+      ['Practitioner','Pick two Use Magic effects; gain +1 whenever casting them.'],
+      ['Shield Spell','When you Protect Someone, gain 2-armour against transferred harm.'],
+      ['Third Eye','On Read a Bad Situation (7+), gain +1 hold and see invisible things.']
+    ],
+    gearGroups:[{label:'Backup Weapon (pick 1, plus foci/consumables)', pick:1, items:['Old revolver (2-harm close reload loud)','Ritual knife (1-harm hand)','Heirloom sword (2-harm hand messy)']}],
+    luckSpecial:'When you spend Luck, the official council of wizards pokes its nose into rules you bent or broke.',
+    imps:['Get +1 Weird (max +3)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Get +1 Tough (max +2)','Take another Spell-Slinger move','Take another Spell-Slinger move','Take another Combat Magic pick','Take a move from another playbook'],
+    history:['Acts as my conscience when arcane power goes to my head.','Blood relation reconnected after years apart.','Mentor from another chapter of my life.','My magic-fueled rescue introduced them to the supernatural.','Old rivalry turned into a tight friendship.','Thought they were dead—and now they\'re back.','Complicated on-again/off-again bond.','Comrade-in-arms against the biggest threats.']
+  },
+  {
+    id:'spooktacular', name:'The Spooktacular', tag:'Veteran of a supernatural traveling carnival',
+    desc:'Raised on stagecraft, curiosities, and uncanny deals—disarming folks with charm, spectacle, and misdirection.',
+    looks:[
+      ['Heritage',['Human','Slightly inhuman','Fate-marked']],
+      ['Face',['Friendly face','Guarded face','Observant face','Open face','Weathered face','Young face']],
+      ['Clothes',['Fancy clothes','Old clothes','Stage costume','Working clothes']]
+    ],
+    ratings:[[2,-1,1,0,1],[2,1,0,-1,1],[2,0,-1,-1,2],[1,0,-1,1,2],[1,1,0,-1,2]],
+    fixedMoves:[], pickMoves:2,
+    moves:[
+      ['Put On A Show','Roll +Charm (performance) or +Weird (pinch of magic) to lift troubles and trauma from an audience\'s mind.'],
+      ['A Negligible Price','Fulfill someone\'s desire via magical bargain once they reveal an honest secret of matching scale.'],
+      ['Easygoin\'','Roll +Charm when meeting someone new so they treat you like a trusted acquaintance.'],
+      ['Pay It Backward','Grant 3d6-keep-best-2 advantage on any roll; Keeper holds 1 to inflict 3d6-keep-worst-2 later.'],
+      ['The Old Crew','You have an ally team of carnival folks skilled at staging scenes and distractions.'],
+      ['The Game Is Fixed','+1 forward to Use Magic in chaotic crowds, plus extra carnival/tracking/vanishing spell effects.']
+    ],
+    gearGroups:[
+      {label:'Camp Tool (pick 1)', pick:1, items:['Pocket knife or multi-tool (1-harm hand useful small)','Mallet (1-harm hand useful blunt)','Crowbar (2-harm hand useful messy)','Baseball bat (2-harm hand)','Hatchet (2-harm hand messy)','Sock full of coins (1-harm hand stun)']},
+      {label:'Vehicle (pick 1)', pick:1, items:['Pickup','Van','Truck','Motorcycle & sidecar']},
+      {label:'Mystical Curio (pick 1, plus Show Paraphernalia)', pick:1, items:['Ghost Shades (see into spirit world)','Really Big Animated Plush Dog','Returning $100 Bill','Scamulet (warms when someone runs a scam on you)','Wizard Tent (tiny outside, roomy luxury inside)']}
+    ],
+    luckSpecial:'When you spend Luck, someone you knew from the Show turns up—for better or worse.',
+    imps:['Get +1 Charm (max +3)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Get +1 Weird (max +3)','Take another Spooktacular move','Take another Spooktacular move','Take another Show specialty','Gain an ally','Take a move from another playbook'],
+    history:['Worked the traveling Show together for months.','Knew me as a kid in our hometown before I joined the Show.','"I definitely did not shortchange you at that fairground years ago."','Investigated the Show thinking a monster was hiding in our crew.','Estranged family member.','Helped me recapture something uncanny that broke loose from the Show.','A fortune-teller said our destinies are intertwined.','Helped me get back on my feet when I was in a rough spot.']
+  },
+  {
+    id:'spooky', name:'The Spooky', tag:'Psychic or dark-gifted hunter walking a fine line',
+    desc:'You can do things normal people cannot—telepathy, premonitions, hexes—while keeping a shadowy source at bay.',
+    looks:[
+      ['Age',['Kid','Teen','Adult','Old']],
+      ['Eyes',['Burning eyes','Dark eyes','Pained eyes','Blank eyes','Unblinking eyes','Piercing eyes','Shadowed eyes']],
+      ['Clothes',['Ratty clothes','Casual clothes','Goth clothes','Neat clothes','Nerdy clothes']]
+    ],
+    ratings:[[1,0,1,-1,2],[-1,1,0,1,2],[2,0,-1,-1,2],[0,-1,1,1,2],[-1,-1,2,0,2]],
+    fixedMoves:[], pickMoves:3,
+    moves:[
+      ['Telepathy','Read surface thoughts and project silent words, allowing wordless Investigate, Read Situation, or Manipulate.'],
+      ['Hex','Add extra Use Magic effects (2-harm magic ignore-armour, break something precious, or sudden affliction).'],
+      ['The Sight','See invisible spirits and magical influences, opening extra clues and spirit parley.'],
+      ['Premonitions','Start of mystery: roll +Weird for visions of impending danger (+1 forward and XP if prevented).'],
+      ['Hunches','When trouble erupts elsewhere, roll +Sharp to arrive just in time to intervene.'],
+      ['Tune In','Roll +Weird (hold 3 on 10+, 1 on 7-9) to attune to a monster\'s location, target, or next move (+1 ongoing).'],
+      ['The Big Whammy','Roll +Weird instead of +Tough to Kick Some Ass (2-harm close obvious ignore-armour).'],
+      ['Jinx','Roll +Weird (hold 2 on 10+, 1 on 7-9) to nudge coincidences, accidents, or +1/-1 interference.']
+    ],
+    gearGroups:[{label:'Normal Weapons (pick 2, plus personal talismans/charms)', pick:2, items:['.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Hunting rifle (2-harm far loud)','Shotgun (3-harm close messy)','Big knife (1-harm hand)']}],
+    luckSpecial:'As you mark off Luck boxes, your Dark Side\'s demands grow sharper and harder to ignore.',
+    imps:['Get +1 Weird (max +3)','Get +1 Charm (max +2)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Take another Spooky move','Take another Spooky move','Change some or all Dark Side tags','Gain a Mystical Library','Take a move from another playbook'],
+    history:['Taught me how to control my powers (as much as I can).','Blood-kin.','Partner or close confidant.','Old friends who trust each other completely.','I once used my powers on them—with or without their knowledge.','Known each other a while, though I keep emotional distance to protect them.','I hope they can help me keep my powers steady.','Saw me use my powers recklessly once and knows what it cost.']
+  },
+  {
+    id:'wronged', name:'The Wronged', tag:'Relentless survivor hunting a specific prey',
+    desc:'Monsters took someone irreplaceable from you. You trained, survived, and swore nobody else falls on your watch.',
+    looks:[
+      ['Eyes',['Sad eyes','Icy eyes','Angry eyes','Untouchable eyes','Emotionless eyes','Hurt eyes','Harrowed eyes']],
+      ['Clothes',['Nondescript clothes','Ragged clothes','Casual clothes','Hunting gear','Army surplus gear','Old clothes']]
+    ],
+    ratings:[[0,1,-1,2,1],[0,0,1,2,0],[1,0,1,2,-1],[-1,-1,0,2,2],[1,-1,0,2,1]],
+    fixedMoves:[
+      ['I Know My Prey','+1 ongoing whenever knowingly investigating, pursuing, or fighting the monster breed that caused your loss.']
+    ],
+    pickMoves:2,
+    moves:[
+      ['Berserk','Keep fighting regardless of harm until the current fight ends; you cannot die mid-fight.'],
+      ['NEVER AGAIN','In combat, Protect Someone as an automatic 10+ without rolling (cannot pick "suffer little harm").'],
+      ['What Does Not Kill Me...','If you have suffered harm in a fight, gain +1 ongoing until the fight is over.'],
+      ['Fervor','Roll +Tough instead of +Charm when you Manipulate Someone.'],
+      ['Safety First','Jury-rigged extra protection grants +1 armour (max 2-armour).'],
+      ['DIY Surgery','Roll +Cool for field first aid—on 10+ stabilize and heal 1-harm.'],
+      ['Tools Matter','With your Signature Weapon, gain +1 to Kick Some Ass.']
+    ],
+    gearGroups:[
+      {label:'Signature Weapon (pick 1, plus 1-armour protective wear)', pick:1, items:['Sawn-off shotgun (3-harm hand/close messy loud reload)','Hand cannon (3-harm close loud)','Fighting knife (2-harm hand quiet)','Huge sword or huge axe (3-harm hand messy heavy)','Specialist prey-slayer kit (4-harm vs prey, 1-harm otherwise)','Enchanted dagger (2-harm hand magic)','Chainsaw (3-harm hand messy unreliable loud heavy)']},
+      {label:'Practical Weapons (pick 2)', pick:2, items:['.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Hunting rifle (2-harm far loud)','Shotgun (3-harm close messy loud)','Big knife (1-harm hand)','Brass knuckles (1-harm hand stealthy)','Assault rifle (3-harm close area loud reload)']},
+      {label:'Optional Road Vehicle (pick up to 1)', pick:1, optional:true, items:['Classic car','Classic motorcycle','Plain pickup','Plain van']}
+    ],
+    luckSpecial:'When you spend Luck, you uncover a dangerous lead on your prey—which might be a trap.',
+    imps:['Get +1 Tough (max +3)','Get +1 Cool (max +2)','Get +1 Sharp (max +2)','Get +1 Weird (max +2)','Take another Wronged move','Take another Wronged move','Gain a Haven (2 options)','Add an option to your Haven','Take a move from another playbook'],
+    history:['Helped me at a critical turning point in my quest.','Once stood between me and reckless vengeance—for good reason.','Also lost someone close to these monsters.','Close or distant relative.','I saved their life back when they were a brand-new hunter.','I respect their hard-earned lore and ask their advice.','Showed me the ropes when I was learning to fight.','Saw me lose my cool completely in a fight and helped pick up the pieces.']
+  }
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let S = null;
+const STORE_KEY = 'motw-character-v1';
+
+function fresh(){
+  return {
+    step:0,
+    teamConcept:'freestyle', teamNote:'',
+    playbook:'chosen',
+    name:'', pronouns:'', lookChoices:{}, customLook:'',
+    ratingIdx:0, weirdMove:'usemagic',
+    moves:[],
+    // Playbook-specific subsystem fields
+    fateHow:'Nightmares and visions', fateHeroic:['Sacrifice','Visions'], fateDoom:['Loss of loved ones','A nemesis'],
+    chosenForm:'handle (1-harm hand balanced)', chosenEnds:['blade (+1 harm)','long (+close)','artifact (+magic)'], chosenMat:'Silver', chosenProt:true,
+    crookedBg:'Grifter', crookedHeat:['A police detective','An old rival'], crookedUnder:'Target of a job was a dangerous creature (vampire/werewolf)',
+    divineMission:'Prevent the approaching End of Days by guiding these hunters.',
+    haven:['Lore Library','Protection Spells','Infirmary'],
+    sectGood:['Ancient lore','Fighting arts'], sectBad:'Paranoid and secretive',
+    monOrigin:'Originally human, transformed', monSide:'Always fought to be good', monCurse:'Vulnerability (silver or cold iron)', monAttacks:['Base: claws (2-harm hand)','Extra: +1 harm to base'],
+    agencyType:'Clandestine unexplained-cases unit', agencyRes:['Good intel','Well-financed'], agencyRed:['Bureaucratic','Cryptic missions'],
+    snoopCrew:'The other hunters on the team (camera, sound, research)',
+    combatBases:['Blast (2-harm magical close obvious loud)'], combatEffects:['Fire (+2 harm fire)','Force or Wind (+1 harm forceful)'], crossedTool:'Consumables',
+    showSpec:'Magic & Illusions (weave confounding spells, roll +Weird)',
+    darkTags:['Secrets','Guilt','Paranoia'],
+    wrongedLost:'Sibling / Best friend', wrongedPrey:'Vampires', wrongedWhy:['injured','too late'],
+    // Gear & History
+    gearPicks:{}, extraGearNote:'',
+    bonds:[{who:'', text:''},{who:'', text:''}]
+  };
+}
+
+function deepMerge(base, inc){
+  if(!inc || typeof inc !== 'object') return base;
+  for(const k of Object.keys(base)){
+    if(!(k in inc)) continue;
+    const bv = base[k], iv = inc[k];
+    base[k] = (bv && typeof bv==='object' && !Array.isArray(bv) && iv && typeof iv==='object' && !Array.isArray(iv)) ? Object.assign({}, bv, iv) : iv;
+  }
+  return base;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
+function setPath(path, val){ const p=path.split('.'); let o=S; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=val; }
+function getPath(path){ return path.split('.').reduce((o,k)=>o?.[k], S); }
+
+const pb = () => PLAYBOOKS.find(p=>p.id===S.playbook) || PLAYBOOKS[0];
+
+function activeRatings(){
+  const base = (pb().ratings[S.ratingIdx] || pb().ratings[0]).slice();
+  // Apply automatic stat-boosting moves
+  if(S.playbook==='flake' && S.moves.includes('Crazy Eyes')) base[4] = Math.min(3, base[4]+1);
+  if(S.playbook==='professional' && S.moves.includes('Unfazeable')) base[1] = Math.min(3, base[1]+1);
+  return {charm:base[0], cool:base[1], sharp:base[2], tough:base[3], weird:base[4]};
+}
+
+function initiateGearGroups(){
+  const oldItems = ['Sword (2-harm hand messy)','Axe (2-harm hand messy)','Big sword (3-harm hand messy heavy)','Big axe (3-harm hand messy slow heavy)','Silver knife (1-harm hand silver)','Fighting sticks (1-harm hand quick)','Spear (2-harm hand/close)','Mace (2-harm hand messy)','Crossbow (2-harm close slow)'];
+  const modItems = ['.38 revolver (2-harm close reload loud)','9mm (2-harm close loud)','Magnum (3-harm close reload loud)','Shotgun (3-harm close messy)','Sniper rifle (3-harm far)'];
+  const hasTrad = t => S.sectGood.includes(t) || S.sectBad===t;
+  const oldPick = (hasTrad('Fighting arts') || hasTrad('Obsolete gear')) ? 3 : 2;
+  const modPick = (hasTrad('Modernised') || hasTrad('Nifty gadgets')) ? 2 : (oldPick===3 ? 0 : 1);
+  const out = [{label:`Old-Fashioned Weapons (pick ${oldPick}, plus 1-armour Old-Fashioned Armour)`, pick:oldPick, items:oldItems}];
+  if(modPick > 0) out.push({label:`Modern Weapons (pick ${modPick})`, pick:modPick, items:modItems});
+  return out;
+}
+
+function currentGearGroups(){
+  if(S.playbook==='chosen') return [];
+  if(S.playbook==='initiate') return initiateGearGroups();
+  return pb().gearGroups || [];
+}
+
+function chosenWeaponSummary(){
+  const baseHarm = S.chosenForm.includes('2-harm') ? 2 : 1;
+  const bonusHarm = S.chosenEnds.filter(e=>e.includes('+1 harm')).length;
+  const tags = ['hand'];
+  if(S.chosenForm.includes('balanced')) tags.push('balanced');
+  if(S.chosenForm.includes('heavy')) tags.push('heavy');
+  if(S.chosenForm.includes('area') || S.chosenEnds.some(e=>e.includes('area'))) tags.push('area');
+  if(S.chosenForm.includes('close') || S.chosenEnds.some(e=>e.includes('close'))) tags.push('close');
+  if(S.chosenEnds.some(e=>e.includes('magic'))) tags.push('magic');
+  if(S.chosenEnds.some(e=>e.includes('messy'))) tags.push('messy');
+  if(S.chosenMat.trim()) tags.push(S.chosenMat.trim().toLowerCase());
+  return `Special Weapon [${S.chosenForm.split(' (')[0]}]: ${baseHarm+bonusHarm}-harm ${[...new Set(tags)].join(' ')}`;
+}
+
+function featureSummaryText(){
+  switch(S.playbook){
+    case 'chosen': return `Fate (${S.fateHow})\n• Heroic: ${S.fateHeroic.join(', ')}\n• Doom: ${S.fateDoom.join(', ')}`;
+    case 'crooked': return `Background: ${S.crookedBg}\nHeat: ${S.crookedHeat.join('; ')}\nUnderworld: ${S.crookedUnder}`;
+    case 'divine': return `Divine Mission: ${S.divineMission}`;
+    case 'expert': return `Haven Facilities:\n• ${S.haven.join('\n• ')}`;
+    case 'flake': return `Pattern-Seeker Focus: Connecting hidden threads across cases.`;
+    case 'initiate': return `Sect Good Traditions: ${S.sectGood.join(', ')}\nSect Bad Tradition: ${S.sectBad}`;
+    case 'monstrous': return `Breed: ${S.monOrigin} (${S.monSide})\nCurse: ${S.monCurse}\nNatural Attacks: ${S.monAttacks.join('; ')}`;
+    case 'mundane': return `Everyday Anchor: Ordinary human courage & empathy.`;
+    case 'professional': return `Agency (${S.agencyType})\n• Resources: ${S.agencyRes.join(', ')}\n• Red Tape: ${S.agencyRed.join(', ')}`;
+    case 'snoop': return `Production Crew: ${S.snoopCrew}`;
+    case 'spellslinger': return `Combat Magic: ${[...S.combatBases, ...S.combatEffects].join('; ')}\nRequired Techniques: ${['Consumables','Foci','Gestures','Incantations'].filter(x=>x!==S.crossedTool).join(', ')} (Crossed off: ${S.crossedTool})`;
+    case 'spooktacular': return `The Traveling Show: ${S.showSpec}`;
+    case 'spooky': return `The Dark Side Tags: ${S.darkTags.join(', ')}`;
+    case 'wronged': return `Lost: ${S.wrongedLost} | Prey: ${S.wrongedPrey}\nWhy I Couldn't Save Them: ${S.wrongedWhy.join(', ')}`;
+  }
+  return '';
+}
+
+const UI = {
+  head(title, lead){
+    return `<p class="eyebrow">STEP ${String(S.step+1).padStart(2,'0')} / ${STEPS.length}</p><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${stepBannerHTML(STEPS[S.step]?.id)}`;
+  },
+  pool(left, total, label, extra){
+    return `<div class="pool"><span class="big ${left<0?'over':''}">${left}</span><span class="of">of ${total} ${label} left</span>${extra||''}</div>`;
+  },
+  text(path, label, opts){
+    opts = opts || {};
+    const v = getPath(path) ?? '', id = 'f-' + path.replace(/\./g,'-');
+    return `<div><label class="fl" for="${id}">${label}</label>${opts.area
+      ? `<textarea id="${id}" data-field="${path}" maxlength="${opts.max||280}" placeholder="${esc(opts.ph||'')}">${esc(v)}</textarea>`
+      : `<input type="text" id="${id}" data-field="${path}" maxlength="${opts.max||90}" value="${esc(v)}" placeholder="${esc(opts.ph||'')}">`}</div>`;
+  }
+};
+
+function multiTiles(arrKey, options, maxPick){
+  const cur = S[arrKey] || [];
+  return `<div class="tiles">${options.map(opt=>{
+    const on = cur.includes(opt);
+    return `<button type="button" class="tile ${on?'sel':''}" data-act="toggleArr" data-arg="${arrKey}|${maxPick}|${esc(opt)}"><span class="no">${on?'✓':'+'}</span>${esc(opt)}</button>`;
+  }).join('')}</div>`;
+}
+
+/* =========================================================
+   STEPS
+   ========================================================= */
+const STEPS = [
+  {
+    id:'team', label:'Team Concept',
+    status:()=> S.teamConcept ? 'done' : 'todo',
+    render:()=> UI.head('Choose a Team Concept', 'In <i>Monster of the Week</i>, hunters work as a tight-knit crew investigating mysteries and protecting bystanders. Pick a team framework from the Hardcover rulebook (or choose Open Team to build it from your History bonds).') +
+      `<div class="choice-grid">${TEAM_CONCEPTS.map(tc=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.team[tc.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.teamConcept===tc.id?'sel':''}" data-act="team" data-arg="${tc.id}">${m}<span class="choice-content"><span class="ttl">${tc.n}</span><span class="sub">${tc.sub}</span><span class="body">${tc.d}</span></span></button>`;
+      }).join('')}</div>` +
+      UI.text('teamNote', 'TEAM BASE, VEHICLE ORSHARED CUSTOMIZATION (optional)', {max:110, ph:'e.g. 1979 station wagon, late-night campus radio booth, or shared paranormal podcast'})
+  },
+  {
+    id:'playbook', label:'Hunter Playbook (14)',
+    status:()=> S.playbook ? 'done' : 'todo',
+    render:()=> UI.head('Choose Your Hunter Playbook', 'Only one of each playbook appears on a team—you aren\'t just a professional or a chosen one, you are <i>The</i> archetype. All 14 Hardcover Edition playbooks are available below.') +
+      `<div class="choice-grid">${PLAYBOOKS.map(p=>{
+        const m = choiceMediaHTML(IMAGE_SLOTS.playbook[p.id]);
+        return `<button type="button" class="choice ${m?'has-img':''} ${S.playbook===p.id?'sel':''}" data-act="playbook" data-arg="${p.id}">${m}<span class="choice-content"><span class="ttl">${p.name}</span><span class="sub">${p.tag}</span><span class="body">${p.desc}</span></span></button>`;
+      }).join('')}</div>`
+  },
+  {
+    id:'ratings', label:'Ratings & Weird Move',
+    status:()=> S.ratingIdx!=null ? 'done' : 'todo',
+    render:()=>{
+      const p = pb();
+      return UI.head(`${p.name}: Ratings & Weird Basic Move`, 'In <i>Monster of the Week</i>, you roll <b>2d6 + Rating</b> (10+ full hit, 7–9 mixed hit, 6− miss &amp; mark XP!). Pick one of your playbook\'s five starting Rating arrays, plus your <b>Weird</b> basic move.') +
+        `<h4>1. Choose One Starting Rating Line</h4>
+        <div class="rline-grid">${p.ratings.map((r,i)=>`<button type="button" class="rline ${S.ratingIdx===i?'sel':''}" data-act="rating" data-arg="${i}">
+          <span><b>Charm</b>${fmtSign(r[0])}</span>
+          <span><b>Cool</b>${fmtSign(r[1])}</span>
+          <span><b>Sharp</b>${fmtSign(r[2])}</span>
+          <span><b>Tough</b>${fmtSign(r[3])}</span>
+          <span><b>Weird</b>${fmtSign(r[4])}</span>
+        </button>`).join('')}</div>
+        <h4>2. Weird Basic Move (Hardcover / Tome of Mysteries Options)</h4>
+        <p class="note">Standard rules give everyone <b>Use Magic</b>, or your group can let hunters pick a signature supernatural/intuitive Weird move:</p>
+        <div class="spec-grid">${WEIRD_MOVES.map(wm=>`<button type="button" class="spec ${S.weirdMove===wm.id?'sel':''}" data-act="weirdMove" data-arg="${wm.id}"><span class="sn">${wm.n}</span><span class="sd">${wm.d}</span></button>`).join('')}</div>`;
+    }
+  },
+  {
+    id:'feature', label:'Playbook Feature',
+    status:()=> 'done',
+    render:()=>{
+      const p = pb();
+      let body = '';
+      if(p.id==='chosen'){
+        body = `<h4>How You Found Out About Your Fate</h4>` +
+          `<div class="tiles">${['Nightmares and visions','Some weirdo told you','An ancient cult found you','Sought out by your nemesis','Attacked by monsters','Trained from birth','You found the prophecy'].map(x=>`<button type="button" class="tile ${S.fateHow===x?'sel':''}" data-act="setVal" data-arg="fateHow|${esc(x)}"><span class="no">✦</span>${x}</button>`).join('')}</div>` +
+          `<h4>Heroic Tags (Pick 2 — ${S.fateHeroic.length}/2)</h4>` +
+          multiTiles('fateHeroic', ['Sacrifice','You are the Champion','Visions','Secret training','Magical powers','Mystical inheritance','A normal life','True love','You can save the world','Hidden allies','The end of monsters','Divine help'], 2) +
+          `<h4>Doom Tags (Pick 2 — ${S.fateDoom.length}/2)</h4>` +
+          multiTiles('fateDoom', ['Death','You can\'t save everyone','Impossible love','Failure','A nemesis','No normal life','Loss of loved ones','Treachery','Doubt','Sympathy with the enemy','Hosts of monsters','The end of days','The source of Evil'], 2);
+      } else if(p.id==='crooked'){
+        body = `<h4>Criminal Background (Grants Bonus Ability)</h4>` +
+          `<div class="spec-grid">${[
+            ['Hoodlum','Use Tough instead of Charm to threaten someone.'],
+            ['Burglar','Roll +Sharp when breaking into a secure location.'],
+            ['Grifter','Ask Keeper "What will convince this person?" before Manipulating.'],
+            ['Fixer','Roll +Charm to buy, sell, or hire specialized contacts.'],
+            ['Assassin','First shot against an unsuspecting target inflicts +2 harm.'],
+            ['Charlatan','Roll +Cool to stage fake magic; fortune-telling reveals hopes.'],
+            ['Pickpocket','Roll +Charm to lift small items unnoticed.']
+          ].map(([n,d])=>`<button type="button" class="spec ${S.crookedBg===n?'sel':''}" data-act="setVal" data-arg="crookedBg|${n}"><span class="sn">${n}</span><span class="sd">${d}</span></button>`).join('')}</div>` +
+          `<h4>Heat — Enemies You Made (Pick at least 2)</h4>` +
+          multiTiles('crookedHeat', ['A police detective out to put you away','A background rival who screws you over','A well-connected criminal boss','Someone with powers you took advantage of','An old partner from a botched job'], 3) +
+          UI.text('crookedUnder', 'HOW YOU DISCOVERED THE REAL MONSTER UNDERWORLD', {max:110, ph:'e.g. Broke into a penthouse whose owner turned out to be a century-old vampire'});
+      } else if(p.id==='divine'){
+        body = `<h4>Your Earthly Mission (Pick 1)</h4><div class="spec-grid">${[
+          'Fight the schemes of a specific Adversary.',
+          'The End of Days approaches—guide these hunters to prevent it.',
+          'Exiled from above: work for Good quietly without alerting your former peers.',
+          'One of the other hunters has a crucial destiny—prepare and protect them at all costs.'
+        ].map(m=>`<button type="button" class="spec ${S.divineMission===m?'sel':''}" data-act="setVal" data-arg="divineMission|${esc(m)}"><span class="sn">${esc(m)}</span></button>`).join('')}</div>`;
+      } else if(p.id==='expert'){
+        body = `<h4>Your Haven Facilities (Pick 3 — ${S.haven.length}/3)</h4>
+          <div class="spec-grid">${HAVEN_OPTS.map(([n,d])=>{
+            const on = S.haven.includes(n);
+            return `<button type="button" class="spec ${on?'sel':''}" data-act="toggleArr" data-arg="haven|3|${n}"><span class="sn">${n}</span><span class="sd">${d}</span></button>`;
+          }).join('')}</div>`;
+      } else if(p.id==='initiate'){
+        body = `<h4>Sect Good Traditions (Pick 2 — ${S.sectGood.length}/2)</h4>` +
+          multiTiles('sectGood', ['Knowledgeable','Ancient lore','Magical lore','Fighting arts','Modernised','Chapters everywhere','Secular power','Flexible tactics','Open hierarchy','Integrated in society','Rich','Nifty gadgets','Magical items'], 2) +
+          `<h4>Sect Bad Tradition (Pick 1)</h4>
+          <div class="tiles">${['Dubious motives','Tradition-bound','Short-sighted','Paranoid and secretive','Closed hierarchy','Factionalised','Strict laws','Mystical oaths','Total obedience','Tyrannical leaders','Obsolete gear','Poor'].map(x=>`<button type="button" class="tile ${S.sectBad===x?'sel':''}" data-act="setVal" data-arg="sectBad|${x}"><span class="no">!</span>${x}</button>`).join('')}</div>`;
+      } else if(p.id==='monstrous'){
+        body = `<h4>Quick Monster Breed Presets (or customize below)</h4>
+          <div class="inline-actions">${[
+            ['Vampire','Feed (blood or life-force)','Base: teeth (3-harm intimate)|Extra: +1 harm to base'],
+            ['Werewolf','Vulnerability (silver)','Base: claws (2-harm hand)|Base: teeth (3-harm intimate)'],
+            ['Ghost','Vulnerability (rock salt)','Base: magical force (1-harm magical close)|Extra: +hand range'],
+            ['Faerie','Pure Drive (joy)','Base: magical force (1-harm magical close)|Extra: ignore-armour']
+          ].map(([b,c,a])=>`<button type="button" class="btn small pink" data-act="monPreset" data-arg="${b}^${c}^${a}">Preset: ${b}</button>`).join('')}</div>
+          <h4>Curse (Pick 1)</h4>
+          <div class="tiles">${['Feed (living essence/blood—Act Under Pressure to resist)','Vulnerability (silver, cold iron, rock salt, or sunlight)','Pure Drive (hunger, anger, fear, joy, or pride)','Dark Master (an evil lord who doesn\'t know you switched sides)'].map(c=>`<button type="button" class="tile ${S.monCurse===c?'sel':''}" data-act="setVal" data-arg="monCurse|${esc(c)}"><span class="no">!</span>${esc(c)}</button>`).join('')}</div>
+          <h4>Natural Attacks (Pick 2: 1 Base + 1 Extra, or 2 Bases — ${S.monAttacks.length}/2)</h4>` +
+          multiTiles('monAttacks', ['Base: teeth (3-harm intimate)','Base: claws (2-harm hand)','Base: magical force (1-harm magical close)','Base: life-drain (1-harm intimate life-drain)','Extra: +1 harm to base','Extra: Add ignore-armour to base','Extra: Add extra range (intimate/hand/close)'], 2);
+      } else if(p.id==='professional'){
+        body = UI.text('agencyType', 'AGENCY IDENTITY & GOAL', {max:90, ph:'e.g. Black-budget federal task force studying & containing anomalies'}) +
+          `<h4>Agency Resources (Pick 2 — ${S.agencyRes.length}/2)</h4>` +
+          multiTiles('agencyRes', ['Well-armed','Well-financed','Rigorous training','Official pull','Cover identities','Offices all over the place','Good intel','Recognised authority','Weird tech gadgets','Support teams'], 2) +
+          `<h4>Agency Red Tape (Pick 2 — ${S.agencyRed.length}/2)</h4>` +
+          multiTiles('agencyRed', ['Dubious motives','Bureaucratic','Secretive hierarchy','Cryptic missions','Hostile superiors','Inter-departmental rivalry','Budget cuts','Take no prisoners policy','Live capture policy'], 2);
+      } else if(p.id==='snoop'){
+        body = UI.text('snoopCrew', 'YOUR PRODUCTION CREW (OTHER HUNTERS OR UP TO 3 BYSTANDERS)', {area:true, max:200, ph:'Assign roles (camera, sound, editing, researcher, driver, producer) to fellow hunters or name up to 3 bystander crewmates'});
+      } else if(p.id==='spellslinger'){
+        body = `<h4>Combat Magic: Pick at least 1 Base + Effects (3 Total Picks — ${S.combatBases.length+S.combatEffects.length}/3)</h4>
+          <label class="fl">BASES (ROLL +WEIRD TO KICK SOME ASS)</label>` +
+          multiTiles('combatBases', ['Blast (2-harm magical close obvious loud)','Ball (1-harm magical area close obvious loud)','Missile (1-harm magical far obvious loud)','Wall (1-harm magical barrier close 1-armour obvious loud)'], 3) +
+          `<label class="fl">ELEMENTAL EFFECTS</label>` +
+          multiTiles('combatEffects', ['Fire (+2 harm fire)','Force or Wind (+1 harm forceful / +1 wall armour)','Lightning or Entropy (+1 harm messy)','Frost or Ice (+1 harm restraining / +2 wall armour)','Earth (forceful restraining)','Necromantic (life-drain)'], 2) +
+          `<h4>Tools &amp; Techniques — Cross Off ONE You Do NOT Need</h4>
+          <div class="tiles">${['Consumables','Foci','Gestures','Incantations'].map(t=>`<button type="button" class="tile ${S.crossedTool===t?'sel':''}" data-act="setVal" data-arg="crossedTool|${t}"><span class="no">✕</span>Cross off ${t}</button>`).join('')}</div>`;
+      } else if(p.id==='spooktacular'){
+        body = `<h4>The Traveling Show's Specialty (Pick 1)</h4><div class="spec-grid">${[
+          'Magic & Illusions (weave confounding spells, roll +Weird)',
+          'Problem Solvers (chat/observe a few minutes to learn someone\'s biggest problem)',
+          'Making Money (bamboozle folks so they overlook something, roll +Charm)',
+          'Supernatural Creatures (gain 1 supernatural move from another playbook)',
+          'An Infernal Power (gain 3-box Infernal Favour Luck track with dark strings attached)'
+        ].map(x=>`<button type="button" class="spec ${S.showSpec===x?'sel':''}" data-act="setVal" data-arg="showSpec|${esc(x)}"><span class="sn">${esc(x)}</span></button>`).join('')}</div>`;
+      } else if(p.id==='spooky'){
+        body = `<h4>The Dark Side Tags (Pick 3 — ${S.darkTags.length}/3)</h4>` +
+          multiTiles('darkTags', ['Violence','Depression','Secrets','Dark bargain','Guilt','Soulless','Addiction','Mood swings','Rage','Self-destruction','Greed for power','Poor impulse control','Hallucinations','Pain','Paranoia'], 3);
+      } else if(p.id==='wronged'){
+        body = `<div class="grid2">${UI.text('wrongedLost','WHO YOU LOST',{max:60, ph:'e.g. Older brother & mentor'})}${UI.text('wrongedPrey','MY PREY (MONSTER BREED)',{max:50, ph:'e.g. Werewolves, Ghouls, Vampires'})}</div>
+          <h4>Why Couldn't You Save Them? (Pick 1–3)</h4>` +
+          multiTiles('wrongedWhy', ['At fault','Injured','Weak','Slow','Scared','In denial','Too late'], 3);
+      } else {
+        body = `<div class="msgs"><div class="msg ok">${p.name} relies purely on their playbook moves, quick wits, and team connections—no extra subsystem obligations!</div></div>`;
+      }
+      return UI.head(`${p.name}: Signature Background & Mechanics`, 'Configure the unique story engine built into your playbook.') + body;
+    }
+  },
+  {
+    id:'moves', label:'Playbook Moves',
+    status:()=> S.moves.length === pb().pickMoves ? 'done' : (S.moves.length > 0 ? 'warn' : 'todo'),
+    render:()=>{
+      const p = pb(), left = p.pickMoves - S.moves.length;
+      return UI.head(`${p.name}: Playbook Moves`, `Every hunter starts with all <b>8 Basic Moves</b> plus your playbook's signature moves.`) +
+        (p.fixedMoves.length ? `<h4>Automatic ${p.name} Move${p.fixedMoves.length>1?'s':''}</h4>
+          <div class="spec-grid">${p.fixedMoves.map(([n,d])=>`<div class="spec locked"><span class="sn">${n}<span class="sug lock">✓ INCLUDED</span></span><span class="sd">${d}</span></div>`).join('')}</div>` : '') +
+        `<h4>Choose ${p.pickMoves} ${p.name} Move${p.pickMoves>1?'s':''}</h4>` +
+        UI.pool(left, p.pickMoves, 'Move picks') +
+        `<div class="spec-grid">${p.moves.map(([n,d])=>{
+          const on = S.moves.includes(n);
+          return `<button type="button" class="spec ${on?'sel':''}" data-act="toggleMove" data-arg="${esc(n)}"><span class="sn">${n}${on?'<span class="sug">✓ CHOSEN</span>':''}</span><span class="sd">${d}</span></button>`;
+        }).join('')}</div>`;
+    }
+  },
+  {
+    id:'gear', label:'Weapons & Gear',
+    status:()=>{
+      if(S.playbook==='chosen') return S.chosenEnds.length===3 ? 'done' : 'warn';
+      const grps = currentGearGroups();
+      return grps.every((g,idx)=>g.optional || g.auto || ((S.gearPicks[idx]||[]).length === g.pick)) ? 'done' : 'warn';
+    },
+    render:()=>{
+      const p = pb();
+      if(p.id==='chosen'){
+        return UI.head('The Chosen: Forge Your Special Weapon', 'Design the signature weapon you are fated to wield by choosing 1 Form, 3 Business-End traits, and its Material.') +
+          `<h4>1. Weapon Form (Pick 1)</h4>
+          <div class="tiles">${['staff (1-harm hand/close)','haft (2-harm hand heavy)','handle (1-harm hand balanced)','chain (1-harm hand area)'].map(f=>`<button type="button" class="tile ${S.chosenForm===f?'sel':''}" data-act="setVal" data-arg="chosenForm|${f}"><span class="no">⚔</span>${f}</button>`).join('')}</div>
+          <h4>2. Business-End Options (Pick 3 — ${S.chosenEnds.length}/3)</h4>` +
+          multiTiles('chosenEnds', ['artifact (+magic)','spikes (+1 harm, +messy)','blade (+1 harm)','heavy (+1 harm)','long (+close)','throwable (+close)','chain (+area)'], 3) +
+          `<div class="grid2">${UI.text('chosenMat','3. WEAPON MATERIAL',{max:36, ph:'Steel, cold iron, silver, ash wood, obsidian…'})}
+          <div><label class="fl">PROTECTIVE GEAR</label><button type="button" class="tile ${S.chosenProt?'sel':''}" data-act="toggleProt"><span class="no">${S.chosenProt?'✓':'+'}</span>Protective gear (1-armour)</button></div></div>
+          <div class="msgs" style="margin-top:.8rem"><div class="msg ok"><b>Forged Profile:</b> ${esc(chosenWeaponSummary())}</div></div>`;
+      }
+      const grps = currentGearGroups();
+      return UI.head(`${p.name}: Starting Gear & Weapons`, 'Pick your starting weapons, detectors, vehicles, or protective kit.') +
+        grps.map((g,idx)=>{
+          const cur = g.auto ? g.items : (S.gearPicks[idx] || []);
+          return `<h4>${g.label} (${cur.length}/${g.pick})</h4>
+            <div class="spec-grid">${g.items.map(it=>{
+              const on = cur.includes(it);
+              if(g.auto) return `<div class="spec locked"><span class="sn">${esc(it)}<span class="sug lock">✓ INCLUDED</span></span></div>`;
+              return `<button type="button" class="spec ${on?'sel':''}" data-act="toggleGear" data-arg="${idx}|${g.pick}|${esc(it)}"><span class="sn">${esc(it)}</span></button>`;
+            }).join('')}</div>`;
+        }).join('') +
+        UI.text('extraGearNote', 'ADDITIONAL EVERYDAY GEAR / TEAM CUSTOMIZATION (optional)', {max:110, ph:'Flashlight, salt canisters, burner phone, first-aid pouch…'});
+    }
+  },
+  {
+    id:'identity', label:'Name, Look & History',
+    status:()=> (S.name.trim() && S.bonds.some(b=>b.text.trim())) ? 'done' : ((S.name.trim()||S.bonds.some(b=>b.text.trim()))?'warn':'todo'),
+    render:()=>{
+      const p = pb();
+      return UI.head('Introductions: Name, Look & Team History', 'Pick one Look descriptor from each list (or write your own), then choose History bonds connecting you to your fellow hunters.') +
+        `<div class="grid2">${UI.text('name','HUNTER NAME',{max:44, ph:'e.g. Samira Cole'})}${UI.text('pronouns','PRONOUNS (optional)',{max:24, ph:'e.g. she/her'})}</div>` +
+        p.looks.map(([cat, opts], idx)=>`<h4>Look: ${cat}</h4><div class="tiles">${opts.map(o=>`<button type="button" class="tile ${S.lookChoices[idx]===o?'sel':''}" data-act="pickLook" data-arg="${idx}|${esc(o)}"><span class="no">•</span>${o}</button>`).join('')}</div>`).join('') +
+        UI.text('customLook', 'CUSTOM LOOK DETAILS (optional)', {max:90, ph:'Signature jacket, amulet, scars, or vibe'}) +
+        `<h4>History With Fellow Hunters (Click a prompt to add a bond row)</h4>
+        <div class="tiles" style="margin-bottom:.8rem">${p.history.map(h=>`<button type="button" class="tile" data-act="addHistoryPrompt" data-arg="${esc(h)}"><span class="no">+</span>${esc(h)}</button>`).join('')}</div>
+        <div class="list-edit">${S.bonds.map((b,i)=>`<div class="li"><input type="text" data-field="bonds.${i}.who" maxlength="36" value="${esc(b.who)}" placeholder="Teammate's Hunter Name"><input type="text" data-field="bonds.${i}.text" maxlength="110" value="${esc(b.text)}" placeholder="Shared history bond"><button type="button" class="btn small ghost" data-act="delBond" data-arg="${i}">✕</button></div>`).join('')}</div>
+        <div class="inline-actions"><button type="button" class="btn small" data-act="addBond">+ Blank History Row</button></div>`;
+    }
+  },
+  {id:'review', label:'Playbook Sheet & PDF'}
+];
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+const acts = {
+  team(id){ S.teamConcept = id; },
+  playbook(id){
+    if(S.playbook !== id){
+      S.playbook = id; S.ratingIdx = 0; S.moves = []; S.gearPicks = {}; S.lookChoices = {};
+    }
+  },
+  rating(i){ S.ratingIdx = +i; },
+  weirdMove(id){ S.weirdMove = id; },
+  setVal(arg){ const [k, v] = arg.split('|'); S[k] = v; },
+  toggleArr(arg){
+    const [k, maxStr, val] = arg.split('|'), max = +maxStr;
+    const arr = S[k] || [];
+    if(arr.includes(val)) S[k] = arr.filter(x=>x!==val);
+    else if(arr.length < max) S[k] = [...arr, val];
+    else S[k] = [...arr.slice(1), val];
+  },
+  monPreset(arg){
+    const [b, c, a] = arg.split('^');
+    S.monOrigin = `${b} breed`; S.monCurse = c; S.monAttacks = a.split('|');
+    toast(`${b} preset loaded—customize freely.`);
+  },
+  toggleMove(nm){
+    const max = pb().pickMoves;
+    if(S.moves.includes(nm)) S.moves = S.moves.filter(x=>x!==nm);
+    else if(S.moves.length < max) S.moves = [...S.moves, nm];
+    else toast(`You already picked ${max} move${max>1?'s':''}—unselect one first.`);
+  },
+  toggleProt(){ S.chosenProt = !S.chosenProt; },
+  toggleGear(arg){
+    const [idx, maxStr, item] = arg.split('|'), max = +maxStr;
+    const cur = S.gearPicks[idx] || [];
+    if(cur.includes(item)) S.gearPicks[idx] = cur.filter(x=>x!==item);
+    else if(cur.length < max) S.gearPicks[idx] = [...cur, item];
+    else if(max === 1) S.gearPicks[idx] = [item];
+    else toast(`Pick up to ${max} items in this category.`);
+  },
+  pickLook(arg){ const [idx, val] = arg.split('|'); S.lookChoices[idx] = val; },
+  addHistoryPrompt(txt){
+    const empty = S.bonds.find(b=>!b.text.trim());
+    if(empty) empty.text = txt;
+    else S.bonds.push({who:'', text:txt});
+  },
+  addBond(){ S.bonds.push({who:'', text:''}); },
+  delBond(i){ S.bonds.splice(+i,1); if(!S.bonds.length) S.bonds.push({who:'', text:''}); }
+};
+
+/* =========================================================
+   DOSSIER & US LETTER SHEET
+   ========================================================= */
+function dossier(){
+  const p = pb(), r = activeRatings();
+  return `<span class="who">${esc(S.name.trim() || 'Unnamed Hunter')}</span>
+    <span><span class="k">PLAYBOOK</span> <span class="v">${p.name}</span></span>
+    <span class="sep"></span>
+    <span><span class="k">CHARM</span> <span class="v">${fmtSign(r.charm)}</span></span>
+    <span><span class="k">COOL</span> <span class="v">${fmtSign(r.cool)}</span></span>
+    <span><span class="k">SHARP</span> <span class="v">${fmtSign(r.sharp)}</span></span>
+    <span><span class="k">TOUGH</span> <span class="v">${fmtSign(r.tough)}</span></span>
+    <span><span class="k">WEIRD</span> <span class="v">${fmtSign(r.weird)}</span></span>`;
+}
+
+function sheet(){
+  const p = pb(), r = activeRatings();
+  const tc = TEAM_CONCEPTS.find(t=>t.id===S.teamConcept);
+  const wm = WEIRD_MOVES.find(w=>w.id===S.weirdMove) || WEIRD_MOVES[0];
+  const lookParts = [...Object.values(S.lookChoices), S.customLook.trim()].filter(Boolean).join(' · ');
+
+  const allMoves = [
+    ...p.fixedMoves.map(([n,d])=>`• ${n}: ${d}`),
+    ...p.moves.filter(([n])=>S.moves.includes(n)).map(([n,d])=>`• ${n}: ${d}`),
+    wm.id!=='usemagic' ? `• [Weird] ${wm.n}: ${wm.d}` : ''
+  ].filter(Boolean).join('\n');
+
+  let gearLines = [];
+  if(p.id==='chosen'){
+    gearLines.push('• ' + chosenWeaponSummary());
+    if(S.chosenProt) gearLines.push('• Protective gear (1-armour)');
+  } else {
+    if(p.id==='initiate') gearLines.push('• Old-fashioned armour (1-armour heavy)');
+    if(p.id==='wronged') gearLines.push('• Protective wear (1-armour)');
+    if(p.id==='snoop') gearLines.push('• Laptop computer');
+    if(p.id==='spooktacular') gearLines.push('• Show paraphernalia (cards, dice, props, tickets, costume kit)');
+    currentGearGroups().forEach((g,idx)=>{
+      const items = g.auto ? g.items : (S.gearPicks[idx] || []);
+      items.forEach(it=>gearLines.push('• ' + it));
+    });
+  }
+  if(S.extraGearNote.trim()) gearLines.push('• ' + S.extraGearNote.trim());
+
+  const histLines = S.bonds.filter(b=>b.who.trim()||b.text.trim()).map(b=>`• ${b.who.trim()?b.who.trim()+': ':''}${b.text.trim()}`).join('\n');
+  const impLines = p.imps.map(im=>`[ ] ${im}`).join('\n');
+
+  return `<div class="sheet motwsheet"><div class="sh">
+    <div class="top">
+      <div class="t">MONSTER OF THE WEEK <span>// ${esc(p.name.toUpperCase())}</span></div>
+      <div class="s">HARDCOVER EDITION · HUNTER PLAYBOOK</div>
+    </div>
+
+    <div class="id">
+      <div><div class="lbl">Hunter Name</div><div class="f one">${esc(S.name)}</div></div>
+      <div><div class="lbl">Pronouns</div><div class="f one">${esc(S.pronouns)}</div></div>
+      <div><div class="lbl">Team Concept</div><div class="f one">${esc([tc?tc.n:'', S.teamNote.trim()].filter(Boolean).join(' — '))}</div></div>
+      <div style="grid-column:span 3"><div class="lbl">Look</div><div class="f one">${esc(lookParts)}</div></div>
+    </div>
+
+    <div class="ratings">
+      <div class="rbox"><div class="rn">Charm</div><div class="rv">${fmtSign(r.charm)}</div><div class="rh">Manipulate Someone</div></div>
+      <div class="rbox"><div class="rn">Cool</div><div class="rv">${fmtSign(r.cool)}</div><div class="rh">Act Under Pressure · Help Out</div></div>
+      <div class="rbox"><div class="rn">Sharp</div><div class="rv">${fmtSign(r.sharp)}</div><div class="rh">Investigate · Read Bad Situation</div></div>
+      <div class="rbox"><div class="rn">Tough</div><div class="rv">${fmtSign(r.tough)}</div><div class="rh">Kick Some Ass · Protect Someone</div></div>
+      <div class="rbox"><div class="rn">Weird</div><div class="rv">${fmtSign(r.weird)}</div><div class="rh">${esc(wm.n.replace(' (Default)',''))}</div></div>
+    </div>
+
+    <div class="tracks">
+      <div class="tbox">
+        <h6><span>HARM (4+ = UNSTABLE)</span><span>UNSTABLE [ ]</span></h6>
+        <div class="chkrow"><span>Okay</span><i></i><i></i><i></i><b class="div"></b><i></i><i></i><i></i><i></i><span>Dying</span></div>
+      </div>
+      <div class="tbox">
+        <h6><span>LUCK (RETROACTIVE 12 OR 0-HARM)</span></h6>
+        <div class="chkrow"><span>Okay</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Doomed</span></div>
+        <div class="lucknote"><b>${esc(p.name)} Special:</b> ${esc(p.luckSpecial)}</div>
+      </div>
+      <div class="tbox">
+        <h6><span>EXPERIENCE (ON 6−)</span></h6>
+        <div class="chkrow"><i></i><i></i><i></i><i></i><i></i><span>→ Level Up</span></div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="col">
+        <div class="sec-h">${esc(p.name)} Moves &amp; Weird Ability</div>
+        <div class="txt fit" style="height:215px">${esc(allMoves)}</div>
+
+        <div class="sec-h">Playbook Background &amp; Signature Feature</div>
+        <div class="txt fit" style="height:135px">${esc(featureSummaryText())}</div>
+
+        <div class="sec-h">Team History &amp; Relationships</div>
+        <div class="txt fit" style="flex:1">${esc(histLines)}</div>
+      </div>
+
+      <div class="col">
+        <div class="sec-h">Weapons, Armour &amp; Hunting Gear</div>
+        <div class="txt fit" style="height:195px">${esc(gearLines.join('\n'))}</div>
+
+        <div class="sec-h">Improvements (Mark 1 Per 5 XP)</div>
+        <div class="txt fit" style="height:145px">${esc(impLines)}</div>
+
+        <div class="sec-h">Case Notes, Holds &amp; Allies</div>
+        <div class="txt" style="flex:1"></div>
+      </div>
+    </div>
+
+    <div class="bstrip">
+      <b>8 Basic Hunter Moves (2d6 + Rating · 10+ Full Hit · 7–9 Mixed · 6− Miss &amp; Mark XP):</b>
+      Act Under Pressure (+Cool) · Help Out (+Cool) · Investigate a Mystery (+Sharp) · Kick Some Ass (+Tough) · Manipulate Someone (+Charm) · Protect Someone (+Tough) · Read a Bad Situation (+Sharp) · ${esc(wm.n.replace(' (Default)',''))} (+Weird).
+    </div>
+
+    <div class="foot"><span>MONSTER OF THE WEEK HARDCOVER EDITION © MICHAEL SANDS · EVIL HAT PRODUCTIONS</span><span>CREATED FOR CLASSROOM USE</span></div>
+  </div></div>`;
+}
+
+/* =========================================================
+   RENDERING, EXPORT & EVENTS
+   ========================================================= */
+function renderRail(){
+  $('#rail').innerHTML = STEPS.map((st,i)=>{
+    const s = st.id==='review' ? '' : st.status();
+    return `<li><button type="button" data-act="goto" data-arg="${i}" class="${i===S.step?'cur':''}" ${i===S.step?'aria-current="step"':''}>
+      <span class="n">${String(i+1).padStart(2,'0')}</span><span class="lbl">${st.label}</span>
+      ${st.id==='review' ? '' : `<span class="st ${s}">${s==='done'?'✓':(s==='warn'?'!':'')}</span>`}
+    </button></li>`;
+  }).join('');
+}
+function renderNav(){
+  const last = S.step === STEPS.length-1;
+  $('#stepnav').innerHTML = `<button type="button" class="btn ghost" data-act="back" ${S.step===0?'disabled':''}>← Back</button>
+    ${last ? '' : `<button type="button" class="btn primary" data-act="next">${S.step===STEPS.length-2 ? 'Review Playbook Sheet →' : 'Next →'}</button>`}`;
+}
+function renderReview(){
+  const missing = STEPS.slice(0,-1).map((st,i)=>({st,i,s:st.status()})).filter(x=>x.s!=='done');
+  return UI.head('Your Hunter Playbook Sheet', 'Download your finished Monster of the Week sheet as a US Letter PDF or PNG, print it directly, or save an editable JSON file.') +
+    (missing.length ? `<div class="msgs"><div class="msg warn"><b>Still incomplete:</b> ${missing.map(x=>`<button type="button" class="btn small" data-act="goto" data-arg="${x.i}" style="margin:.15rem .2rem">${x.st.label}</button>`).join('')}</div></div>`
+                    : `<div class="msgs"><div class="msg ok">Hunter ready! Grab the fireplace poker—that monster's going down.</div></div>`) +
+    `<div class="export-bar">
+      <button type="button" class="btn primary" data-act="pdf">⬇ Download PDF</button>
+      <button type="button" class="btn" data-act="png">⬇ Download PNG</button>
+      <button type="button" class="btn" data-act="print">Print</button>
+      <button type="button" class="btn ghost" data-act="saveJson">Save editable file</button>
+    </div>
+    <div id="sheetWraps"><div class="sheet-wrap">${sheet()}</div></div>`;
+}
+
+function fitSheet(root){
+  root.querySelectorAll('.one').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && fs > 7 && g++ < 25){ fs -= .5; el.style.fontSize = fs + 'px'; }
+  });
+  root.querySelectorAll('.fit').forEach(el=>{
+    let fs = parseFloat(getComputedStyle(el).fontSize || 9.6), lh = Math.round(fs * 1.34), g = 0;
+    while(el.scrollHeight > el.clientHeight + 1 && fs > 6.2 && g++ < 40){
+      fs = +(fs - .4).toFixed(1); lh = Math.max(7.2, Math.round(fs * 1.28));
+      el.style.fontSize = fs + 'px'; el.style.lineHeight = lh + 'px';
+    }
+  });
+}
+function scaleSheet(){
+  $$('#sheetWraps .sheet-wrap').forEach(wrap=>{
+    const sh = wrap.querySelector('.sheet'); if(!sh) return;
+    const sc = Math.min(1, wrap.clientWidth / 816);
+    sh.style.transform = `scale(${sc})`; wrap.style.height = (1056 * sc) + 'px';
+  });
+}
+
+function render(focusTop){
+  S.step = clamp(S.step|0, 0, STEPS.length-1);
+  const st = STEPS[S.step];
+  $('#panel').innerHTML = st.id === 'review' ? renderReview() : st.render();
+  renderRail(); $('#dossier').innerHTML = dossier(); renderNav();
+  if(st.id === 'review'){
+    const go = () => { $$('#sheetWraps .sheet').forEach(fitSheet); scaleSheet(); };
+    go(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if($('#sheetWraps')) go(); });
+  }
+  if(focusTop) window.scrollTo({top:0, behavior:'smooth'});
+  save();
+}
+function refreshLight(){ renderRail(); $('#dossier').innerHTML = dossier(); save(); }
+
+const LIBS = {
+  h2c:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+};
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    if(document.querySelector(`script[data-src="${src}"]`)) return res();
+    const s = document.createElement('script'); s.src = src; s.dataset.src = src;
+    s.onload = res; s.onerror = () => { s.remove(); rej(new Error('load')); };
+    document.head.appendChild(s);
+  });
+}
+function fileBase(){
+  return ((S.name||pb().name||'motw-hunter').trim()).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'motw-hunter';
+}
+function buildExportSheet(){
+  const stage = $('#exportStage'); stage.innerHTML = sheet();
+  const el = stage.querySelector('.sheet'); fitSheet(el); return el;
+}
+async function exportPDF(){
+  toast('Printing your playbook PDF…');
+  try{
+    await loadScript(LIBS.h2c); await loadScript(LIBS.pdf);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    const doc = new window.jspdf.jsPDF({unit:'pt', format:'letter', orientation:'portrait'});
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 612, 792);
+    doc.save(fileBase() + '-sheet.pdf'); toast('PDF downloaded.');
+  }catch(e){ toast('Use Print → "Save as PDF" if offline.', 4500); }
+}
+async function exportPNG(){
+  toast('Rendering your playbook PNG…');
+  try{
+    await loadScript(LIBS.h2c);
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await window.html2canvas(buildExportSheet(), {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:1200});
+    canvas.toBlob(b=>download(b, fileBase() + '-sheet.png'), 'image/png'); toast('PNG downloaded.');
+  }catch(e){ toast('Could not build PNG here; try Print instead.', 4500); }
+}
+function preparePrint(){ const pa=$('#printArea'); pa.innerHTML=''; pa.appendChild(buildExportSheet().cloneNode(true)); }
+function download(blob, name){
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u), 1500);
+}
+
+let toastT;
+function toast(m, ms=2600){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'), ms); }
+
+S = fresh();
+try{ const raw = localStorage.getItem(STORE_KEY); if(raw) S = deepMerge(fresh(), JSON.parse(raw)); }catch(e){}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if(!b || b.disabled) return;
+  const act = b.dataset.act, arg = b.dataset.arg;
+  if(act==='goto'){ S.step=+arg; render(true); return; }
+  if(act==='next'){ S.step++; render(true); return; }
+  if(act==='back'){ S.step--; render(true); return; }
+  if(act==='pdf'){ exportPDF(); return; }
+  if(act==='png'){ exportPNG(); return; }
+  if(act==='print'){ preparePrint(); setTimeout(()=>window.print(), 60); return; }
+  if(act==='saveJson'){ download(new Blob([JSON.stringify({system:'monster-of-the-week', version:1, character:S}, null, 2)], {type:'application/json'}), fileBase()+'.json'); toast('Hunter file saved.'); return; }
+  if(act==='loadJson'){ $('#loadFile').click(); return; }
+  if(act==='reset'){ if(confirm('Start over and clear this Hunter from your browser?')){ S=fresh(); render(true); toast('Fresh playbook opened.'); } return; }
+  if(acts[act]){ if(acts[act](arg, b) !== false) render(); }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.field){ setPath(el.dataset.field, el.value); refreshLight(); }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.id==='loadFile' && el.files[0]){
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(d.system!=='monster-of-the-week' || !d.character) throw new Error('bad');
+        S = deepMerge(fresh(), d.character); S.step = STEPS.length-1; save(); render(); toast('Hunter loaded.');
+      }catch(err){ toast('That file is not a Monster of the Week character from this page.', 4000); }
+    };
+    rd.readAsText(el.files[0]); el.value='';
+  }
+});
+
+window.addEventListener('resize', scaleSheet);
+window.addEventListener('beforeprint', preparePrint);
+render();
+</script>
+</body>
+</html>
